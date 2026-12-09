@@ -1,0 +1,74 @@
+import '../app/settings.dart';
+import '../verses/verse_ref.dart';
+
+class NoteSummary {
+  const NoteSummary({
+    required this.id,
+    required this.title,
+    required this.excerpt,
+    required this.updatedAt,
+    this.verses = const [],
+    this.categoryName,
+    this.themeNames = const [],
+    this.bookmarked = false,
+  });
+
+  final String id;
+
+  /// Stored title, else the first non-empty line; '' means "Untitled".
+  final String title;
+  final String excerpt;
+  final DateTime updatedAt;
+  final List<VerseRef> verses;
+  final String? categoryName;
+  final List<String> themeNames;
+  final bool bookmarked;
+}
+
+class NoteDetail {
+  const NoteDetail({
+    required this.id,
+    required this.title,
+    required this.plainText,
+    required this.paper,
+    this.categoryId,
+    this.eventLabel,
+    this.themeIds = const [],
+    this.speakerIds = const [],
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  final String id;
+  final String title;
+  final String plainText;
+  final Paper paper;
+  final String? categoryId;
+  final String? eventLabel;
+  final List<String> themeIds;
+  final List<String> speakerIds;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+}
+
+/// Library filter; category and theme filters include their descendants.
+class NoteFilter {
+  const NoteFilter({
+    this.categoryId,
+    this.themeId,
+    this.speakerId,
+    this.verseBook,
+    this.verseChapter,
+    this.bookmarkedOnly = false,
+  });
+
+  final String? categoryId;
+  final String? themeId;
+  final String? speakerId;
+  final String? verseBook;
+  final int? verseChapter;
+  final bool bookmarkedOnly;
+
+  bool get isEmpty =>
+      categoryId == null && themeId == null && speakerId == null && verseBook == null && !bookmarkedOnly;
+}

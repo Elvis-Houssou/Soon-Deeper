@@ -1,2 +1,14 @@
-// Data-layer providers are added here from Task 3 on.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/database.dart';
+import '../data/note_repository.dart';
+
 export 'settings.dart' show settingsProvider;
+
+final databaseProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase.open();
+  ref.onDispose(db.close);
+  return db;
+});
+
+final noteRepositoryProvider = Provider((ref) => NoteRepository(ref.watch(databaseProvider)));
