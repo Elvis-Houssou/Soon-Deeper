@@ -1,0 +1,81 @@
+/// The 66 books, Protestant order. `chapters` uses the larger count where
+/// traditions differ (Joel: 4 in Segond).
+class BibleBook {
+  const BibleBook(this.osis, this.order, this.chapters);
+  final String osis;
+  final int order;
+  final int chapters;
+}
+
+const List<BibleBook> bibleBooks = [
+  BibleBook('GEN', 1, 50),
+  BibleBook('EXO', 2, 40),
+  BibleBook('LEV', 3, 27),
+  BibleBook('NUM', 4, 36),
+  BibleBook('DEU', 5, 34),
+  BibleBook('JOS', 6, 24),
+  BibleBook('JDG', 7, 21),
+  BibleBook('RUT', 8, 4),
+  BibleBook('1SA', 9, 31),
+  BibleBook('2SA', 10, 24),
+  BibleBook('1KI', 11, 22),
+  BibleBook('2KI', 12, 25),
+  BibleBook('1CH', 13, 29),
+  BibleBook('2CH', 14, 36),
+  BibleBook('EZR', 15, 10),
+  BibleBook('NEH', 16, 13),
+  BibleBook('EST', 17, 10),
+  BibleBook('JOB', 18, 42),
+  BibleBook('PSA', 19, 150),
+  BibleBook('PRO', 20, 31),
+  BibleBook('ECC', 21, 12),
+  BibleBook('SNG', 22, 8),
+  BibleBook('ISA', 23, 66),
+  BibleBook('JER', 24, 52),
+  BibleBook('LAM', 25, 5),
+  BibleBook('EZK', 26, 48),
+  BibleBook('DAN', 27, 12),
+  BibleBook('HOS', 28, 14),
+  BibleBook('JOL', 29, 4),
+  BibleBook('AMO', 30, 9),
+  BibleBook('OBA', 31, 1),
+  BibleBook('JON', 32, 4),
+  BibleBook('MIC', 33, 7),
+  BibleBook('NAM', 34, 3),
+  BibleBook('HAB', 35, 3),
+  BibleBook('ZEP', 36, 3),
+  BibleBook('HAG', 37, 2),
+  BibleBook('ZEC', 38, 14),
+  BibleBook('MAL', 39, 4),
+  BibleBook('MAT', 40, 28),
+  BibleBook('MRK', 41, 16),
+  BibleBook('LUK', 42, 24),
+  BibleBook('JHN', 43, 21),
+  BibleBook('ACT', 44, 28),
+  BibleBook('ROM', 45, 16),
+  BibleBook('1CO', 46, 16),
+  BibleBook('2CO', 47, 13),
+  BibleBook('GAL', 48, 6),
+  BibleBook('EPH', 49, 6),
+  BibleBook('PHP', 50, 4),
+  BibleBook('COL', 51, 4),
+  BibleBook('1TH', 52, 5),
+  BibleBook('2TH', 53, 3),
+  BibleBook('1TI', 54, 6),
+  BibleBook('2TI', 55, 4),
+  BibleBook('TIT', 56, 3),
+  BibleBook('PHM', 57, 1),
+  BibleBook('HEB', 58, 13),
+  BibleBook('JAS', 59, 5),
+  BibleBook('1PE', 60, 5),
+  BibleBook('2PE', 61, 3),
+  BibleBook('1JN', 62, 5),
+  BibleBook('2JN', 63, 1),
+  BibleBook('3JN', 64, 1),
+  BibleBook('JUD', 65, 1),
+  BibleBook('REV', 66, 22),
+];
+
+final Map<String, BibleBook> _byOsis = {for (final b in bibleBooks) b.osis: b};
+
+BibleBook? bookByOsis(String osis) => _byOsis[osis];
