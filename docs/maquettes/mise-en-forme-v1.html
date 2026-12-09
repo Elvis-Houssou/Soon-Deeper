@@ -1,0 +1,298 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Kalam:wght@400;700&family=Space+Mono&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+  .sd{font-family:Manrope,system-ui,sans-serif;color:#0B1530}
+  .sd h2{font-family:Outfit;font-weight:500}
+  .sec{margin:34px 0 6px;font-family:Outfit;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#0E7C70;font-weight:600}
+  .note{font-size:13px;color:#33415a;margin:0 0 14px;line-height:1.5}
+  /* tablette */
+  .tab{border-radius:26px;background:#fff;box-shadow:0 12px 34px rgba(11,21,48,.14);overflow:hidden;border:1px solid #e3e9ef}
+  .modes{display:flex;gap:6px;padding:10px 14px;background:#F3F7FA;border-bottom:1px solid #e3e9ef;align-items:center}
+  .mode{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;color:#33415a}
+  .mode.on{background:#0B1530;color:#fff}
+  .tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid #e3e9ef}
+  .btn{min-width:34px;height:34px;padding:0 10px;border-radius:9px;border:1px solid #e3e9ef;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:#fff;gap:6px}
+  .btn.on{background:#E6F5F2;border-color:#0E7C70;color:#0E7C70}
+  .sep{width:1px;height:26px;background:#e3e9ef;margin:0 4px}
+  .dot{width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #d5dde3}
+  .dot.on{box-shadow:0 0 0 2px #0B1530}
+  .preset{padding:6px 12px;border-radius:9px;border:1px solid #e3e9ef;font-size:13px;background:#fff}
+  .work{display:grid;grid-template-columns:1fr 250px;min-height:340px}
+  .page{padding:22px 26px;background-image:linear-gradient(#EEF3F7 1px,transparent 1px),linear-gradient(90deg,#EEF3F7 1px,transparent 1px);background-size:18px 18px;position:relative}
+  .panel{border-left:1px solid #e3e9ef;padding:16px;background:#FBFCFD;font-size:13px}
+  .panel h5{margin:0 0 8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#4b5a70}
+  .panel .grp{margin-bottom:16px}
+  .sel{outline:2px dashed #0E7C70;outline-offset:4px;border-radius:4px}
+  .pens{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;border-bottom:1px solid #e3e9ef;flex-wrap:wrap}
+  .pen{display:flex;flex-direction:column;align-items:center;font-size:11.5px;gap:4px;color:#33415a;padding:6px 8px;border-radius:10px}
+  .pen.on{background:#E6F5F2;color:#0E7C70}
+  .pen svg{display:block}
+  .bgopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+  .bgo{height:72px;border-radius:10px;border:1px solid #e3e9ef;position:relative;overflow:hidden}
+  .bgo span{position:absolute;left:6px;bottom:5px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.88);padding:1px 6px;border-radius:6px}
+  /* galerie versets */
+  .vgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .vc{border:2px solid transparent;border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(11,21,48,.07);cursor:pointer;overflow:hidden}
+  .vc.selected{border-color:#0E7C70}
+  .vc .stage{padding:20px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+  .vc .lbl{padding:10px 14px;border-top:1px solid #eef2f6;font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+  .vc .lbl span{font-weight:500;color:#4b5a70;font-size:12px}
+  .r{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  /* créateur */
+  .builder{display:grid;grid-template-columns:320px 1fr;gap:0;border-radius:20px;overflow:hidden;box-shadow:0 12px 34px rgba(11,21,48,.14);background:#fff;border:1px solid #e3e9ef}
+  .ctrl{padding:18px;background:#FBFCFD;border-right:1px solid #e3e9ef;font-size:13px}
+  .ctrl label{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4b5a70;margin:14px 0 6px}
+  .ctrl select,.ctrl input[type=range]{width:100%}
+  .ctrl select{padding:7px;border-radius:8px;border:1px solid #d5dde3;font-size:13px;background:#fff}
+  .chipset{display:flex;flex-wrap:wrap;gap:6px}
+  .chipset button{border:1px solid #d5dde3;background:#fff;border-radius:18px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .chipset button.on{background:#0B1530;color:#fff;border-color:#0B1530}
+  .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9d3dc;cursor:pointer;padding:0}
+  .sw.on{box-shadow:0 0 0 2px #0B1530}
+  .prev{padding:40px 36px;display:flex;align-items:center;justify-content:center;background-image:linear-gradient(#EEF3F7 1px,transparent 1px),linear-gradient(90deg,#EEF3F7 1px,transparent 1px);background-size:18px 18px;min-height:380px}
+  #vbox{max-width:460px;width:100%;transition:all .25s}
+  .save{margin-top:18px;width:100%;padding:11px;border-radius:12px;border:none;background:#0B1530;color:#fff;font-weight:700;font-family:inherit;font-size:14px}
+</style>
+
+<div class="sd">
+<h2>Soon Deeper : mise en forme et styles de versets</h2>
+<p class="subtitle">Comment on met en forme une page, et toutes les façons d'afficher un verset, y compris les styles créés par l'utilisateur.</p>
+
+<!-- ============ 1. PALETTE TEXTE ============ -->
+<div class="sec">1 · Palette « Texte » (clavier)</div>
+<p class="note">Une barre en haut de la page, toujours visible. Les <b>styles rapides</b> appliquent en un geste une mise en forme enregistrée. Quand on sélectionne un élément, le panneau de droite affiche tous ses réglages.</p>
+<div class="tab">
+  <div class="modes"><span class="mode on">Aa Texte</span><span class="mode">✎ Stylet</span><span class="mode">＋ Insérer</span><span class="mode">▦ Page</span><span style="margin-left:auto;font-size:12.5px;color:#4b5a70">↶ ↷ · 🔖 · ⋯</span></div>
+  <div class="tb">
+    <span class="preset" style="font-family:Outfit;font-weight:600">Titre</span>
+    <span class="preset" style="font-family:Outfit">Sous-titre</span>
+    <span class="preset" style="background:linear-gradient(transparent 55%,rgba(255,138,107,.45) 55%)">Verset</span>
+    <span class="preset" style="font-family:Caveat;font-size:16px;color:#0E7C70">Révélation</span>
+    <span class="preset" style="font-style:italic">Citation</span>
+    <span class="preset">🙏 Prière</span>
+    <span class="preset" style="border-style:dashed;color:#0E7C70">＋ Mes styles</span>
+    <span class="sep"></span>
+    <span class="btn" style="min-width:120px;justify-content:space-between">Manrope <span>▾</span></span>
+    <span class="btn">− 16 +</span>
+    <span class="btn on"><b>B</b></span><span class="btn"><i>I</i></span><span class="btn"><u>U</u></span><span class="btn"><s>S</s></span>
+    <span class="sep"></span>
+    <span class="btn">A <span style="width:14px;height:4px;background:#0E7C70;display:inline-block"></span></span>
+    <span class="btn">🖍 <span style="width:14px;height:8px;background:#FF8A6B;display:inline-block;border-radius:2px"></span></span>
+    <span class="btn">≡</span><span class="btn">•</span><span class="btn">1.</span><span class="btn">☐</span>
+    <span class="btn">⬚ Cadre</span><span class="btn">✦ Effet</span>
+  </div>
+  <div class="work">
+    <div class="page">
+      <div style="font-family:Outfit;font-size:30px;font-weight:600">La paix qui surpasse</div>
+      <div style="font-family:Outfit;font-size:17px;color:#0E7C70;margin:4px 0 14px">Culte du dimanche · Past. Jean K.</div>
+      <div class="sel" style="display:inline-block;padding:2px">
+        <span class="r" style="color:#C2502F">Philippiens 4:7</span>
+        <div style="font-size:15.5px;line-height:1.6;background:linear-gradient(transparent 58%,rgba(255,138,107,.42) 58%)">Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs…</div>
+      </div>
+      <p style="font-size:14px;line-height:1.6;margin-top:16px">La paix n'est pas l'absence de problème : <b>c'est une garde</b> posée sur le cœur.</p>
+      <div style="font-family:Caveat;font-size:22px;color:#0E7C70">→ Relire Ésaïe 26:3</div>
+    </div>
+    <div class="panel">
+      <div class="grp"><h5>Élément sélectionné : verset</h5><div style="font-size:12.5px;color:#4b5a70">Détecté automatiquement · Philippiens 4:7</div></div>
+      <div class="grp"><h5>Style du verset</h5><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="btn on">Surligné</span><span class="btn">Carte</span><span class="btn">Parchemin</span><span class="btn">⋯</span></div></div>
+      <div class="grp"><h5>Couleur</h5><span class="dot on" style="background:#FF8A6B"></span> <span class="dot" style="background:#F6B93B"></span> <span class="dot" style="background:#8FBF9F"></span> <span class="dot" style="background:#A99BE6"></span> <span class="dot" style="background:#2F7CF6"></span> <span class="dot" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></span></div>
+      <div class="grp"><h5>Police</h5><span class="btn" style="width:100%;justify-content:space-between">Manrope <span>▾</span></span></div>
+      <div class="grp"><h5>Actions</h5><div style="display:flex;flex-direction:column;gap:6px"><span class="btn" style="justify-content:flex-start">💾 Enregistrer comme style</span><span class="btn" style="justify-content:flex-start">🔁 Appliquer à tous les versets</span><span class="btn" style="justify-content:flex-start">🔗 Voir les notes avec Phil 4</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. PALETTE STYLET ============ -->
+<div class="sec">2 · Palette « Stylet » (dessin et écriture à la main)</div>
+<p class="note">Comme une trousse : chaque outil garde sa couleur et son épaisseur. On peut épingler ses outils préférés. Le lasso sert à déplacer ou recolorer un dessin, ou à <b>transformer l'écriture manuscrite en texte</b>.</p>
+<div class="tab">
+  <div class="modes"><span class="mode">Aa Texte</span><span class="mode on">✎ Stylet</span><span class="mode">＋ Insérer</span><span class="mode">▦ Page</span></div>
+  <div class="pens">
+    <div class="pen on"><svg width="20" height="46" viewBox="0 0 20 46"><path d="M6 2h8v30l-4 12-4-12z" fill="#0B1530"/><path d="M6 32h8" stroke="#5EE6D0" stroke-width="2"/></svg>Plume</div>
+    <div class="pen"><svg width="20" height="46" viewBox="0 0 20 46"><rect x="6" y="2" width="8" height="32" rx="3" fill="#2F7CF6"/><path d="M6 34h8l-4 10z" fill="#2F7CF6"/></svg>Stylo</div>
+    <div class="pen"><svg width="20" height="46" viewBox="0 0 20 46"><rect x="5" y="2" width="10" height="28" rx="2" fill="#F6B93B"/><path d="M5 30h10l-2 10H7z" fill="#e8c27a"/></svg>Crayon</div>
+    <div class="pen"><svg width="22" height="46" viewBox="0 0 22 46"><rect x="6" y="2" width="10" height="26" rx="2" fill="#A99BE6"/><path d="M6 28h10l1 8c-2 6-10 6-12 0z" fill="#A99BE6"/></svg>Pinceau</div>
+    <div class="pen"><svg width="24" height="46" viewBox="0 0 24 46"><rect x="5" y="2" width="14" height="28" rx="3" fill="#FF8A6B"/><path d="M5 30h14v8H5z" fill="#ffb9a6"/></svg>Surligneur</div>
+    <div class="pen"><svg width="24" height="46" viewBox="0 0 24 46"><rect x="4" y="14" width="16" height="26" rx="4" fill="#F3B4C4"/><rect x="4" y="34" width="16" height="6" rx="2" fill="#d98aa0"/></svg>Gomme</div>
+    <div class="pen"><svg width="30" height="46" viewBox="0 0 30 46"><path d="M5 24c0-10 20-12 20-2s-16 10-16 4" fill="none" stroke="#33415a" stroke-width="2" stroke-dasharray="3 3"/></svg>Lasso</div>
+    <div class="pen"><svg width="30" height="46" viewBox="0 0 30 46"><rect x="4" y="14" width="10" height="10" fill="none" stroke="#33415a" stroke-width="2"/><circle cx="21" cy="28" r="6" fill="none" stroke="#33415a" stroke-width="2"/></svg>Formes</div>
+    <div class="pen"><svg width="30" height="46" viewBox="0 0 30 46"><path d="M3 30l24-14" stroke="#33415a" stroke-width="5" stroke-linecap="round"/></svg>Règle</div>
+    <div class="pen"><svg width="30" height="46" viewBox="0 0 30 46"><text x="2" y="30" font-size="14" font-family="Caveat" fill="#33415a">ab→</text></svg>Écrit→Texte</div>
+    <span class="sep" style="height:46px"></span>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#4b5a70">
+      <div>Épaisseur <input type="range" min="1" max="10" value="4" style="vertical-align:middle;width:110px"></div>
+      <div>Opacité &nbsp;&nbsp;<input type="range" min="10" max="100" value="100" style="vertical-align:middle;width:110px"></div>
+    </div>
+    <span class="sep" style="height:46px"></span>
+    <div><span class="dot on" style="background:#0B1530"></span> <span class="dot" style="background:#FF8A6B"></span> <span class="dot" style="background:#F6B93B"></span> <span class="dot" style="background:#8FBF9F"></span> <span class="dot" style="background:#A99BE6"></span> <span class="dot" style="background:#2F7CF6"></span> <span class="dot" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></span></div>
+  </div>
+  <div class="page" style="min-height:190px;background-image:none;background:#fff">
+    <svg width="100%" height="170" viewBox="0 0 700 170" aria-hidden="true">
+      <path d="M40 120 C90 60,130 140,180 90 S260 40,300 100" fill="none" stroke="#2F7CF6" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 140 C120 130,220 150,300 135" fill="none" stroke="#5EE6D0" stroke-width="12" stroke-linecap="round" opacity=".5"/>
+      <circle cx="200" cy="50" r="22" fill="none" stroke="#F6B93B" stroke-width="4"/>
+      <path d="M200 18v-10M200 92v-10M168 50h-10M242 50h-10" stroke="#F6B93B" stroke-width="3" stroke-linecap="round"/>
+      <text x="360" y="70" font-family="Caveat" font-size="34" fill="#0B1530">Le fleuve de vie</text>
+      <path d="M360 82 C420 92,500 76,560 86" fill="none" stroke="#FF8A6B" stroke-width="3" stroke-linecap="round"/>
+      <text x="360" y="125" font-family="Caveat" font-size="22" fill="#4b5a70">Ézéchiel 47 : l'eau monte… jusqu'aux chevilles, aux genoux, aux reins</text>
+      <rect x="352" y="100" width="330" height="38" rx="8" fill="none" stroke="#0E7C70" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="560" y="158" font-family="Manrope" font-size="12" fill="#0E7C70" font-weight="700">↳ Lasso : convertir en texte · recolorer · déplacer</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ============ 3. INSÉRER & PAGE ============ -->
+<div class="sec">3 · Palettes « Insérer » et « Page »</div>
+<p class="note"><b>Insérer :</b> 📷 photo ou image (avec recadrage, filtres et annotation), ✦ autocollants et pictos chrétiens (croix, colombe, flamme, couronne…), ▭ encadrés, ― séparateurs décoratifs, 📖 verset (on tape la référence, puis on colle ou écrit le texte), 🎙 orateur, 🔗 lien vers une autre note.<br><b>Page :</b> le papier, le fond et l'ambiance sonore.</p>
+<div class="bgopts">
+  <div class="bgo" style="background:#fff"><span>Blanche</span></div>
+  <div class="bgo" style="background-image:linear-gradient(#E3EAF0 1px,transparent 1px),linear-gradient(90deg,#E3EAF0 1px,transparent 1px);background-size:12px 12px"><span>Petits carreaux</span></div>
+  <div class="bgo" style="background-image:linear-gradient(#E3EAF0 1px,transparent 1px);background-size:100% 14px"><span>Lignée</span></div>
+  <div class="bgo" style="background-image:radial-gradient(#C9D3DC 1.2px,transparent 1.2px);background-size:12px 12px"><span>Pointillés</span></div>
+  <div class="bgo" style="background:#F5EEDF"><span>Parchemin</span></div>
+  <div class="bgo" style="background:linear-gradient(160deg,#0B1530,#0F3B4C)"><span>Abysse</span></div>
+  <div class="bgo" style="background:linear-gradient(180deg,#FFE3D3,#FDF2E9 60%,#E6F5F2)"><span>Aube</span></div>
+  <div class="bgo" style="background:radial-gradient(circle at 30% 30%,#8FBF9F,#E3F4EA)"><span>Ma photo</span></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 16px;border-radius:14px;background:#0B1530;color:#E8EEF2;font-size:13px;flex-wrap:wrap">
+  <b>♫ Ambiance :</b>
+  <span class="preset" style="background:#17264A;border-color:#2a3d66;color:#E8EEF2">Piano doux</span>
+  <span class="preset" style="background:#5EE6D0;border-color:#5EE6D0;color:#0B1530">Pluie & prière</span>
+  <span class="preset" style="background:#17264A;border-color:#2a3d66;color:#E8EEF2">Nappes d'adoration</span>
+  <span class="preset" style="background:#17264A;border-color:#2a3d66;color:#E8EEF2">Silence</span>
+  <span class="preset" style="background:#17264A;border-color:#2a3d66;color:#E8EEF2">＋ Ma musique</span>
+  <span style="margin-left:auto">🔉 ━━━━○── </span>
+</div>
+
+<!-- ============ 4. GALERIE VERSETS ============ -->
+<div class="sec">4 · Styles de versets proposés (12 styles intégrés)</div>
+<p class="note">Clique sur tes favoris (plusieurs choix possibles). Chaque style peut ensuite être modifié, et l'utilisateur peut créer les siens (section 5).</p>
+<div class="vgal" data-multiselect>
+
+  <div class="vc" data-choice="v-surligne" onclick="toggleSelect(this)"><div class="stage">
+    <span class="r" style="color:#C2502F">Philippiens 4:7</span>
+    <div style="font-size:15px;line-height:1.55;background:linear-gradient(transparent 58%,rgba(255,138,107,.45) 58%)">Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs.</div>
+  </div><div class="lbl">Surligné <span>(Atelier)</span></div></div>
+
+  <div class="vc" data-choice="v-abysse" onclick="toggleSelect(this)"><div class="stage" style="background:#0E1A36">
+    <div style="background:rgba(255,138,107,.12);border:1px solid rgba(255,138,107,.4);border-radius:10px;padding:12px;color:#FFD3C6;font-size:14.5px;line-height:1.5"><span class="r" style="color:#FF8A6B;display:block;margin-bottom:4px">Philippiens 4:7</span>Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs.</div>
+  </div><div class="lbl">Halo <span>(Abysse)</span></div></div>
+
+  <div class="vc" data-choice="v-carte" onclick="toggleSelect(this)"><div class="stage">
+    <div style="background:linear-gradient(140deg,#0F3B4C,#2F7CF6);color:#fff;border-radius:14px;padding:16px;box-shadow:0 8px 20px rgba(47,124,246,.3)"><div style="font-family:Outfit;font-size:16px;line-height:1.45">« Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs. »</div><div class="r" style="margin-top:8px;color:#5EE6D0">Philippiens 4:7</div></div>
+  </div><div class="lbl">Carte dégradée <span>partageable</span></div></div>
+
+  <div class="vc" data-choice="v-parchemin" onclick="toggleSelect(this)"><div class="stage" style="background:#FBF7EE">
+    <div style="background:#F5EEDF;border:1px solid #e3d6b8;border-radius:4px;padding:14px 16px;font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.4;color:#3b2f1e;box-shadow:inset 0 0 18px rgba(160,130,80,.18)"><span style="font-family:'Playfair Display';font-size:34px;float:left;line-height:.9;margin-right:6px;color:#B83A2E">E</span>t la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs.<div style="text-align:right;font-style:italic;font-size:15px;color:#B83A2E">Philippiens 4:7</div></div>
+  </div><div class="lbl">Parchemin <span>lettrine</span></div></div>
+
+  <div class="vc" data-choice="v-grandecitation" onclick="toggleSelect(this)"><div class="stage" style="text-align:center">
+    <div style="font-family:'Playfair Display';font-size:46px;line-height:.6;color:#5EE6D0">“</div>
+    <div style="font-family:'Playfair Display';font-style:italic;font-size:19px;line-height:1.35">La paix de Dieu gardera vos cœurs</div>
+    <div class="r" style="color:#0E7C70;margin-top:8px">— Philippiens 4:7</div>
+  </div><div class="lbl">Grande citation <span>centrée</span></div></div>
+
+  <div class="vc" data-choice="v-postit" onclick="toggleSelect(this)"><div class="stage" style="align-items:center">
+    <div style="background:#FFF1B8;padding:16px 16px 18px;width:210px;transform:rotate(-2.5deg);box-shadow:0 8px 14px rgba(0,0,0,.12);font-family:Kalam;font-size:15px;line-height:1.35;color:#3a3220"><b style="font-family:Kalam">Phil 4:7</b><br>La paix de Dieu… gardera vos cœurs ♡</div>
+  </div><div class="lbl">Post-it <span>manuscrit</span></div></div>
+
+  <div class="vc" data-choice="v-ruban" onclick="toggleSelect(this)"><div class="stage">
+    <div style="display:inline-block;background:#6B5BC4;color:#fff;padding:4px 14px;border-radius:0 20px 20px 0;margin-left:-18px;font-weight:700;font-size:12.5px;letter-spacing:.06em;width:max-content">📖 PHILIPPIENS 4:7</div>
+    <div style="font-size:15px;line-height:1.55;margin-top:10px;color:#2a2550">Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs.</div>
+  </div><div class="lbl">Ruban <span>étiquette</span></div></div>
+
+  <div class="vc" data-choice="v-bulle" onclick="toggleSelect(this)"><div class="stage">
+    <div style="background:#E6F5F2;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:#0b3d37;position:relative">Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs.</div>
+    <div class="r" style="color:#0E7C70;margin-top:6px">🕊 Philippiens 4:7</div>
+  </div><div class="lbl">Bulle <span>« Dieu me parle »</span></div></div>
+
+  <div class="vc" data-choice="v-neon" onclick="toggleSelect(this)"><div class="stage" style="background:#070D1F;text-align:center">
+    <div style="font-family:Outfit;font-weight:600;font-size:20px;color:#5EE6D0;text-shadow:0 0 8px rgba(94,230,208,.8),0 0 22px rgba(94,230,208,.5)">LA PAIX DE DIEU</div>
+    <div style="color:#c9f7ef;font-size:13px;margin-top:6px">gardera vos cœurs · Phil 4:7</div>
+  </div><div class="lbl">Lumière <span>néon</span></div></div>
+
+  <div class="vc" data-choice="v-cadre" onclick="toggleSelect(this)"><div class="stage">
+    <div style="border:2px solid #F6B93B;border-radius:4px;padding:14px;position:relative;outline:1px solid #F6B93B;outline-offset:4px;text-align:center"><div style="font-family:'Cormorant Garamond';font-size:18px;line-height:1.35">Et la paix de Dieu gardera vos cœurs</div><div class="r" style="color:#7d5306;margin-top:6px">✦ Philippiens 4:7 ✦</div></div>
+  </div><div class="lbl">Double cadre <span>doré</span></div></div>
+
+  <div class="vc" data-choice="v-machine" onclick="toggleSelect(this)"><div class="stage" style="background:#F7F5F0">
+    <div style="font-family:'Space Mono',monospace;font-size:13px;line-height:1.6;color:#2b2622"><span style="background:#2b2622;color:#F7F5F0;padding:1px 6px">PHIL 4:7</span><br>Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs_</div>
+  </div><div class="lbl">Machine à écrire <span>journal</span></div></div>
+
+  <div class="vc" data-choice="v-affiche" onclick="toggleSelect(this)"><div class="stage" style="background:linear-gradient(180deg,#FFE3D3,#FDF2E9 60%,#E6F5F2);text-align:center">
+    <div style="font-family:'Abril Fatface';font-size:30px;line-height:1;color:#0B1530">PAIX</div>
+    <div style="font-family:Caveat;font-size:21px;color:#C2502F;margin-top:2px">qui surpasse toute intelligence</div>
+    <div class="r" style="color:#0E7C70;margin-top:6px">Philippiens 4:7</div>
+  </div><div class="lbl">Affiche <span>mot-clé géant</span></div></div>
+</div>
+
+<!-- ============ 5. CRÉATEUR ============ -->
+<div class="sec">5 · « Créer mon style » : l'utilisateur fabrique le sien (essaie !)</div>
+<p class="note">Ici, c'est interactif : change les réglages et regarde le verset se transformer. Une fois enregistré, le style apparaît dans « Mes styles » et peut devenir le style par défaut de tous les versets détectés.</p>
+<div class="builder">
+  <div class="ctrl">
+    <label>Point de départ</label>
+    <div class="chipset" id="base">
+      <button data-v="surl" class="on">Surligné</button><button data-v="carte">Carte</button><button data-v="bulle">Bulle</button><button data-v="cadre">Cadre</button><button data-v="aucun">Simple</button>
+    </div>
+    <label>Police du verset</label>
+    <select id="font">
+      <option value="Manrope">Manrope (moderne)</option><option value="'Playfair Display'">Playfair (élégante)</option><option value="'Cormorant Garamond'">Cormorant (classique)</option><option value="Caveat">Caveat (manuscrite)</option><option value="Kalam">Kalam (crayon)</option><option value="Outfit">Outfit (épurée)</option><option value="'Space Mono'">Space Mono (machine)</option>
+    </select>
+    <label>Taille : <span id="sizev">16</span> px</label>
+    <input type="range" id="size" min="12" max="30" value="16">
+    <label>Couleur principale</label>
+    <div class="chipset" id="col">
+      <button class="sw on" data-v="#FF8A6B" style="background:#FF8A6B"></button><button class="sw" data-v="#F6B93B" style="background:#F6B93B"></button><button class="sw" data-v="#8FBF9F" style="background:#8FBF9F"></button><button class="sw" data-v="#A99BE6" style="background:#A99BE6"></button><button class="sw" data-v="#2F7CF6" style="background:#2F7CF6"></button><button class="sw" data-v="#0E7C70" style="background:#0E7C70"></button><button class="sw" data-v="#0B1530" style="background:#0B1530"></button>
+    </div>
+    <label>Référence</label>
+    <div class="chipset" id="ref"><button data-v="top" class="on">Au-dessus</button><button data-v="bottom">En dessous</button><button data-v="badge">Badge</button></div>
+    <label>Alignement</label>
+    <div class="chipset" id="align"><button data-v="left" class="on">Gauche</button><button data-v="center">Centré</button></div>
+    <label>Icône</label>
+    <div class="chipset" id="icon"><button data-v="" class="on">Aucune</button><button data-v="📖 ">📖</button><button data-v="🕊 ">🕊</button><button data-v="✝ ">✝</button><button data-v="🔥 ">🔥</button><button data-v="👑 ">👑</button></div>
+    <label>Effets</label>
+    <div class="chipset" id="fx"><button data-v="italic">Italique</button><button data-v="shadow">Ombre</button><button data-v="tilt">Incliné</button><button data-v="glow">Lueur</button></div>
+    <button class="save" type="button">💾 Enregistrer « Mon style »</button>
+  </div>
+  <div class="prev"><div id="vbox"></div></div>
+</div>
+</div>
+
+<script>
+(function(){
+  const st={base:'surl',font:'Manrope',size:16,col:'#FF8A6B',ref:'top',align:'left',icon:'',fx:new Set()};
+  const txt='Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.';
+  function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`;}
+  function render(){
+    const c=st.col, box=document.getElementById('vbox'); if(!box)return;
+    const refEl=st.ref==='badge'
+      ? `<span style="display:inline-block;background:${c};color:#fff;border-radius:20px;padding:3px 12px;font:700 12px Manrope;letter-spacing:.06em;margin-bottom:8px">${st.icon}PHILIPPIENS 4:7</span>`
+      : `<div style="font:700 12px Manrope;letter-spacing:.08em;text-transform:uppercase;color:${st.base==='carte'?'#fff':c};margin:${st.ref==='top'?'0 0 6px':'8px 0 0'}">${st.icon}Philippiens 4:7</div>`;
+    let tStyle=`font-family:${st.font};font-size:${st.size}px;line-height:1.5;`;
+    if(st.fx.has('italic'))tStyle+='font-style:italic;';
+    if(st.fx.has('glow'))tStyle+=`text-shadow:0 0 10px ${hexA(c,.7)};`;
+    let wrap='padding:14px 16px;border-radius:14px;';
+    let inner=`<span style="${tStyle}">${txt}</span>`;
+    if(st.base==='surl'){inner=`<span style="${tStyle}background:linear-gradient(transparent 58%,${hexA(c,.45)} 58%);">${txt}</span>`;wrap='padding:4px 0;';}
+    if(st.base==='carte')wrap+=`background:linear-gradient(140deg,${c},${hexA(c,.7)});color:#fff;`;
+    if(st.base==='bulle')wrap+=`background:${hexA(c,.15)};border-radius:20px 20px 20px 4px;`;
+    if(st.base==='cadre')wrap+=`border:2px solid ${c};outline:1px solid ${c};outline-offset:4px;border-radius:4px;`;
+    if(st.fx.has('shadow'))wrap+='box-shadow:0 12px 26px rgba(11,21,48,.18);';
+    if(st.fx.has('tilt'))wrap+='transform:rotate(-2deg);';
+    wrap+=`text-align:${st.align};`;
+    box.innerHTML=`<div style="${wrap}">${st.ref==='bottom'?'':refEl}<div>${inner}</div>${st.ref==='bottom'?refEl:''}</div>`;
+  }
+  function group(id,key,multi){
+    const g=document.getElementById(id); if(!g)return;
+    g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+      if(multi){b.classList.toggle('on');b.classList.contains('on')?st.fx.add(b.dataset.v):st.fx.delete(b.dataset.v);}
+      else{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;}
+      render();});
+  }
+  group('base','base');group('col','col');group('ref','ref');group('align','align');group('icon','icon');group('fx','fx',true);
+  const f=document.getElementById('font'); if(f)f.addEventListener('change',()=>{st.font=f.value;render();});
+  const s=document.getElementById('size'); if(s)s.addEventListener('input',()=>{st.size=s.value;document.getElementById('sizev').textContent=s.value;render();});
+  render();
+})();
+</script>

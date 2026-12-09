@@ -1,0 +1,188 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --abyss:#0B1530; --deep:#0F3B4C; --aqua:#5EE6D0; --teal:#0E7C70; --blue:#2F7CF6;
+    --coral:#FF8A6B; --saffron:#F6B93B; --sage:#8FBF9F; --lilac:#A99BE6;
+  }
+  .sd{font-family:Manrope,system-ui,sans-serif;color:#0B1530}
+  .sd h2{font-family:Outfit,sans-serif;font-weight:500}
+  .sec{margin:34px 0 10px;font-family:Outfit;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#0E7C70;font-weight:600}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .tile{border-radius:18px;padding:22px;display:flex;align-items:center;justify-content:center;gap:14px;min-height:150px}
+  .wm{line-height:1;font-family:Outfit}
+  .wm small{display:block;font-size:13px;letter-spacing:.42em;margin-bottom:5px;opacity:.8}
+  .wm b{font-size:42px;font-weight:300;letter-spacing:.02em}
+  .cap{font-size:12px;color:#4b5a70;margin-top:8px;text-align:center}
+  .icon{width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center}
+  .pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+  .sw{border-radius:12px;overflow:hidden;border:1px solid #e3e9ef;background:#fff}
+  .sw div{height:58px}
+  .sw p{margin:0;padding:8px 10px;font-size:12px;line-height:1.35}
+  .sw p b{display:block;font-size:12.5px}
+  .typo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .tcard{border:1px solid #e3e9ef;border-radius:14px;padding:16px;background:#fff}
+  /* écrans */
+  .screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+  .scr{border-radius:26px;padding:18px 18px 70px;position:relative;overflow:hidden;min-height:470px;box-shadow:0 10px 30px rgba(11,21,48,.12)}
+  .bar{display:flex;justify-content:space-between;font-size:12px;margin-bottom:14px}
+  .ttl{font-family:Outfit;font-weight:500;font-size:27px;margin:0 0 10px;line-height:1.15}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .meta span{font-size:11.5px;padding:4px 10px;border-radius:20px;font-weight:600}
+  .vref{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:14px 0 3px}
+  .vtxt{font-size:14.5px;line-height:1.55;padding:0 2px}
+  .hand{font-family:Caveat,cursive;font-size:21px;line-height:1.25;margin:14px 0 4px}
+  .body{font-size:13.5px;line-height:1.6}
+  .h-title{font-family:Outfit;font-weight:600;font-size:19px;margin:16px 0 4px}
+  .dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:9px 16px;border-radius:40px}
+  .dock i{width:18px;height:18px;border-radius:50%;display:block}
+  .dock .sep{width:1px;height:18px;opacity:.3;background:currentColor}
+  .dock em{font-style:normal;font-size:12px;font-weight:700}
+  /* bibliothèque */
+  .lib{border-radius:22px;overflow:hidden;display:grid;grid-template-columns:230px 1fr;min-height:430px;box-shadow:0 10px 30px rgba(11,21,48,.12);background:#fff}
+  .side{background:#F3F7FA;padding:18px 14px;font-size:13px}
+  .side h5{margin:16px 0 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#4b5a70}
+  .side .it{padding:6px 10px;border-radius:9px;display:flex;justify-content:space-between}
+  .side .it.on{background:#0B1530;color:#fff}
+  .side .sub{padding-left:22px;color:#33415a}
+  .main{padding:20px 22px}
+  .search{border:1px solid #dbe4ec;border-radius:12px;padding:10px 14px;font-size:13px;color:#4b5a70;margin-bottom:16px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+  .nc{border:1px solid #e3e9ef;border-radius:14px;padding:12px;min-height:120px}
+  .nc h6{font-family:Outfit;font-size:15px;font-weight:500;margin:0 0 6px}
+  .nc p{font-size:12px;color:#4b5a70;margin:0 0 8px;line-height:1.4}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;margin:2px 2px 0 0;font-weight:600}
+</style>
+
+<div class="sd">
+<h2>Soon Deeper : identité fusionnée (B + C)</h2>
+<p class="subtitle">Logo et couleurs d'Abysse (B), versets surlignés et écriture libre d'Atelier (C). Thème clair par défaut, thème sombre au choix (ou automatique selon l'appareil).</p>
+
+<!-- LOGO -->
+<div class="sec">1 · Logo</div>
+<div class="row">
+  <div>
+    <div class="tile" style="background:#FFFFFF;border:1px solid #e3e9ef;color:#0B1530">
+      <svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#2F7CF6"/></linearGradient></defs>
+        <path d="M32 4 C44 20 52 30 52 40 A20 20 0 0 1 12 40 C12 30 20 20 32 4 Z" fill="none" stroke="url(#l1)" stroke-width="3.2"/>
+        <path d="M20 40 Q32 34 44 40" fill="none" stroke="#0E7C70" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M23 47 Q32 42 41 47" fill="none" stroke="#0E7C70" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>
+        <path d="M27 53 Q32 50 37 53" fill="none" stroke="#0E7C70" stroke-width="1.9" stroke-linecap="round" opacity=".45"/></svg>
+      <div class="wm"><small>soon</small><b>deeper</b></div>
+    </div>
+    <div class="cap">Sur fond clair (version principale)</div>
+  </div>
+  <div>
+    <div class="tile" style="background:linear-gradient(160deg,#0B1530,#0F3B4C);color:#E8EEF2">
+      <svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EE6D0"/><stop offset="1" stop-color="#2F7CF6"/></linearGradient></defs>
+        <path d="M32 4 C44 20 52 30 52 40 A20 20 0 0 1 12 40 C12 30 20 20 32 4 Z" fill="none" stroke="url(#l2)" stroke-width="3.2"/>
+        <path d="M20 40 Q32 34 44 40" fill="none" stroke="#5EE6D0" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M23 47 Q32 42 41 47" fill="none" stroke="#5EE6D0" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>
+        <path d="M27 53 Q32 50 37 53" fill="none" stroke="#5EE6D0" stroke-width="1.9" stroke-linecap="round" opacity=".45"/></svg>
+      <div class="wm"><small>soon</small><b>deeper</b></div>
+    </div>
+    <div class="cap">Sur fond sombre</div>
+  </div>
+  <div>
+    <div class="tile" style="background:#F3F7FA;gap:22px">
+      <div class="icon" style="background:linear-gradient(160deg,#0B1530,#0F3B4C)">
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 C44 20 52 30 52 40 A20 20 0 0 1 12 40 C12 30 20 20 32 4 Z" fill="none" stroke="url(#l2)" stroke-width="3.6"/><path d="M20 40 Q32 34 44 40" fill="none" stroke="#5EE6D0" stroke-width="3" stroke-linecap="round"/><path d="M24 47 Q32 42 40 47" fill="none" stroke="#5EE6D0" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>
+      </div>
+      <div class="icon" style="background:#FFFFFF;border:1px solid #e3e9ef">
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 C44 20 52 30 52 40 A20 20 0 0 1 12 40 C12 30 20 20 32 4 Z" fill="none" stroke="url(#l1)" stroke-width="3.6"/><path d="M20 40 Q32 34 44 40" fill="none" stroke="#0E7C70" stroke-width="3" stroke-linecap="round"/><path d="M24 47 Q32 42 40 47" fill="none" stroke="#0E7C70" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>
+      </div>
+    </div>
+    <div class="cap">Icônes d'application (stores, écran d'accueil)</div>
+  </div>
+</div>
+
+<!-- COULEURS -->
+<div class="sec">2 · Couleurs</div>
+<div class="pal">
+  <div class="sw"><div style="background:#0B1530"></div><p><b>Abysse</b>#0B1530 · texte, fond sombre</p></div>
+  <div class="sw"><div style="background:#0F3B4C"></div><p><b>Profondeur</b>#0F3B4C · dégradés</p></div>
+  <div class="sw"><div style="background:#5EE6D0"></div><p><b>Aqua</b>#5EE6D0 · accent (sombre)</p></div>
+  <div class="sw"><div style="background:#0E7C70"></div><p><b>Sarcelle</b>#0E7C70 · accent (clair)</p></div>
+  <div class="sw"><div style="background:#F7FAFC;border-bottom:1px solid #e3e9ef"></div><p><b>Écume</b>#F7FAFC · fond clair</p></div>
+</div>
+<p style="font-size:13px;margin:16px 0 8px;color:#33415a"><b>Surligneurs</b> (versets, mise en valeur, encre du stylet). L'utilisateur choisit sa couleur de verset par défaut :</p>
+<div class="pal">
+  <div class="sw"><div style="background:#FF8A6B"></div><p><b>Corail</b>#FF8A6B · verset par défaut</p></div>
+  <div class="sw"><div style="background:#F6B93B"></div><p><b>Safran</b>#F6B93B</p></div>
+  <div class="sw"><div style="background:#8FBF9F"></div><p><b>Sauge</b>#8FBF9F</p></div>
+  <div class="sw"><div style="background:#A99BE6"></div><p><b>Lilas</b>#A99BE6</p></div>
+  <div class="sw"><div style="background:#2F7CF6"></div><p><b>Bleu</b>#2F7CF6</p></div>
+</div>
+
+<!-- TYPO -->
+<div class="sec">3 · Typographies</div>
+<div class="typo">
+  <div class="tcard"><div style="font-family:Outfit;font-size:30px;font-weight:500">La paix qui surpasse</div><p style="font-size:12.5px;color:#4b5a70;margin:6px 0 0"><b>Outfit</b> : titres, logo, navigation</p></div>
+  <div class="tcard"><div style="font-size:15px;line-height:1.55">Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs.</div><p style="font-size:12.5px;color:#4b5a70;margin:6px 0 0"><b>Manrope</b> : texte, versets, interface</p></div>
+  <div class="tcard"><div style="font-family:Caveat;font-size:26px">Garde posée sur le cœur ♡</div><p style="font-size:12.5px;color:#4b5a70;margin:6px 0 0"><b>Caveat</b> : style « manuscrit » proposé (+ polices au choix de l'utilisateur)</p></div>
+</div>
+
+<!-- ÉCRANS NOTE -->
+<div class="sec">4 · Une page de méditation, en clair et en sombre</div>
+<div class="screens">
+  <!-- CLAIR -->
+  <div class="scr" style="background:#FFFFFF;color:#0B1530;background-image:linear-gradient(#EEF3F7 1px,transparent 1px),linear-gradient(90deg,#EEF3F7 1px,transparent 1px);background-size:18px 18px">
+    <div class="bar" style="color:#4b5a70"><span>Méditations › Paix › Philippiens</span><span>9 déc. · 🔖</span></div>
+    <h4 class="ttl">La paix qui surpasse</h4>
+    <div class="meta"><span style="background:#0B1530;color:#fff">🎙 Past. Jean K.</span><span style="background:#E3F4EA;color:#24553a">Thème : Paix</span><span style="background:#EEEAFB;color:#3f3478">Culte du dimanche</span></div>
+    <span class="vref" style="color:#C2502F">Philippiens 4:7</span>
+    <div class="vtxt" style="background:linear-gradient(transparent 58%,rgba(255,138,107,.42) 58%)">Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.</div>
+    <div class="h-title">1. Une garde, pas une absence</div>
+    <p class="body">La paix n'est pas l'absence de problème : c'est Dieu qui monte la garde sur le cœur.</p>
+    <div class="hand" style="color:#0E7C70">→ Relire Ésaïe 26:3 cette semaine</div>
+    <svg width="190" height="40" viewBox="0 0 190 40" aria-hidden="true"><path d="M6 28 C30 4,52 36,78 18 S120 6,140 24 S170 30,184 10" fill="none" stroke="#A99BE6" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <div class="dock" style="background:#0B1530;color:#fff"><em>Aa</em><em>✎</em><span class="sep"></span><i style="background:#FF8A6B"></i><i style="background:#F6B93B"></i><i style="background:#8FBF9F"></i><i style="background:#A99BE6"></i><span class="sep"></span><em>🖼</em><em>♫</em></div>
+  </div>
+  <!-- SOMBRE -->
+  <div class="scr" style="background:#0B1530;color:#E8EEF2">
+    <div class="bar" style="color:#9fb0c6"><span>Méditations › Paix › Philippiens</span><span>9 déc. · 🔖</span></div>
+    <h4 class="ttl">La paix qui surpasse</h4>
+    <div class="meta"><span style="background:#5EE6D0;color:#0B1530">🎙 Past. Jean K.</span><span style="background:#1E3A40;color:#BFE3CC">Thème : Paix</span><span style="background:#2A2650;color:#D6CEF7">Culte du dimanche</span></div>
+    <span class="vref" style="color:#FF8A6B">Philippiens 4:7</span>
+    <div class="vtxt" style="background:linear-gradient(transparent 58%,rgba(255,138,107,.32) 58%)">Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.</div>
+    <div class="h-title">1. Une garde, pas une absence</div>
+    <p class="body" style="color:#C9D4E1">La paix n'est pas l'absence de problème : c'est Dieu qui monte la garde sur le cœur.</p>
+    <div class="hand" style="color:#5EE6D0">→ Relire Ésaïe 26:3 cette semaine</div>
+    <svg width="190" height="40" viewBox="0 0 190 40" aria-hidden="true"><path d="M6 28 C30 4,52 36,78 18 S120 6,140 24 S170 30,184 10" fill="none" stroke="#A99BE6" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <div class="dock" style="background:#17264A;color:#E8EEF2"><em>Aa</em><em>✎</em><span class="sep"></span><i style="background:#FF8A6B"></i><i style="background:#F6B93B"></i><i style="background:#8FBF9F"></i><i style="background:#A99BE6"></i><span class="sep"></span><em>🖼</em><em>♫</em></div>
+  </div>
+</div>
+<p style="font-size:12.5px;color:#4b5a70;margin-top:10px">Barre d'outils flottante : <b>Aa</b> clavier · <b>✎</b> stylet · couleurs · <b>🖼</b> image/fond · <b>♫</b> musique d'ambiance. Le verset est détecté automatiquement (« Philippiens 4:7 ») et reçoit le style par défaut, modifiable ensuite.</p>
+
+<!-- BIBLIOTHÈQUE -->
+<div class="sec">5 · Le rangement (tablette / ordinateur, thème clair)</div>
+<div class="lib">
+  <div class="side">
+    <div style="font-family:Outfit;font-weight:500;font-size:17px;margin-bottom:6px">soon deeper</div>
+    <h5>Catégories</h5>
+    <div class="it on"><span>Méditations</span><span>42</span></div>
+    <div class="it sub"><span>Paix</span><span>8</span></div>
+    <div class="it sub"><span>Foi</span><span>11</span></div>
+    <div class="it"><span>Enseignements</span><span>27</span></div>
+    <div class="it"><span>Révélations & dessins</span><span>9</span></div>
+    <h5>Orateurs</h5>
+    <div class="it"><span>Past. Jean K.</span><span>14</span></div>
+    <div class="it"><span>Apôtre M. D.</span><span>6</span></div>
+    <h5>Versets</h5>
+    <div class="it"><span>Philippiens 4</span><span>5</span></div>
+    <div class="it"><span>Romains 8</span><span>7</span></div>
+    <h5>Marque-pages</h5>
+    <div class="it"><span>🔖 À relire</span><span>3</span></div>
+  </div>
+  <div class="main">
+    <div class="search">🔎 Rechercher dans les notes, les versets, l'écriture manuscrite…</div>
+    <div style="font-family:Outfit;font-size:20px;font-weight:500;margin-bottom:12px">Méditations</div>
+    <div class="cards">
+      <div class="nc"><h6>La paix qui surpasse</h6><p>La paix n'est pas l'absence de problème…</p><span class="tag" style="background:#FFE6DE;color:#9a3a1f">Phil 4:7</span><span class="tag" style="background:#E3F4EA;color:#24553a">Paix</span></div>
+      <div class="nc"><h6>Plus que vainqueurs</h6><p>Rien ne peut nous séparer de l'amour…</p><span class="tag" style="background:#FFE6DE;color:#9a3a1f">Rom 8:37</span><span class="tag" style="background:#FFF1D6;color:#7a5410">Foi</span></div>
+      <div class="nc" style="background:linear-gradient(160deg,#0B1530,#0F3B4C);color:#E8EEF2;border:none"><h6>Vision du fleuve</h6><p style="color:#C9D4E1">Dessin reçu pendant la prière ✎</p><span class="tag" style="background:#2A2650;color:#D6CEF7">Révélation</span></div>
+      <div class="nc"><h6>Le repos du cœur</h6><p>« Venez à moi, vous tous qui êtes fatigués »</p><span class="tag" style="background:#FFE6DE;color:#9a3a1f">Mat 11:28</span><span class="tag" style="background:#E3F4EA;color:#24553a">Paix</span></div>
+    </div>
+  </div>
+</div>
+</div>
