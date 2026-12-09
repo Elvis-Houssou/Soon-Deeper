@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/database.dart';
 import '../data/note_repository.dart';
+import '../data/taxonomy_repository.dart';
 
 export 'settings.dart' show settingsProvider;
 
@@ -12,3 +13,5 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 });
 
 final noteRepositoryProvider = Provider((ref) => NoteRepository(ref.watch(databaseProvider)));
+
+final taxonomyRepositoryProvider = Provider((ref) => TaxonomyRepository(ref.watch(databaseProvider)));
