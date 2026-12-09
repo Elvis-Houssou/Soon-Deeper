@@ -75,7 +75,8 @@ List<VerseMatch> findVerseRefs(String text) {
     final start = m[3] == null ? null : int.parse(m[3]!);
     final end = m[4] == null ? null : int.parse(m[4]!);
     if (chapter < 1 || chapter > book.chapters) continue;
-    if (start == null && _needsVerse.contains(alias)) continue;
+    // Everyday-word aliases ("est", "is") need a verse and a capital: "Est 4:14", not "il est 10:30".
+    if (_needsVerse.contains(alias) && (start == null || text[m.start] == text[m.start].toLowerCase())) continue;
     if (start == 0 || (end != null && end < start!)) continue;
     out.add(VerseMatch(VerseRef(book.osis, chapter, start, end), m.start, m.end));
   }

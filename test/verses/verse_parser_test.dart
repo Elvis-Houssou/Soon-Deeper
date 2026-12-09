@@ -43,6 +43,13 @@ void main() {
     expect(refs('Jean 0:1'), isEmpty);
     expect(refs('il est 3 fois venu'), isEmpty); // « est » n'est Esther qu'avec un verset
     expect(refs('Jean 3:18-16'), isEmpty);
+    expect(refs('Il est 10:30, on prie'), isEmpty);
+    expect(refs('il est 3,5 fois plus grand'), isEmpty);
+    expect(refs('The service is 10:30'), isEmpty);
+  });
+  test('alias courts ambigus acceptés avec majuscule et verset', () {
+    expect(refs('Est 4:14'), [r('EST', 4, 14)]);
+    expect(refs('Es 26:3'), [r('ISA', 26, 3)]);
   });
   test('plusieurs références et positions', () {
     final m = findVerseRefs('Voir Jean 3:16 et Rm 8:1.');

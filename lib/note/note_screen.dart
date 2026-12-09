@@ -1,3 +1,5 @@
+import 'dart:ui' show AppExitResponse;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,10 +36,17 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   NoteDetail? _note;
   List<VerseRef> _verses = const [];
 
+  // Desktop window close can skip inactive/paused: save before exiting.
+  late final _exitListener = AppLifecycleListener(onExitRequested: () async {
+    await _editor.flush();
+    return AppExitResponse.exit;
+  });
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _exitListener;
     _load();
   }
 
@@ -71,6 +80,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _exitListener.dispose();
     _editor.dispose();
     // A new note left without typing anything goes to the trash, not the library.
     if (widget.isNew && !_editor.hasEdits) _repo.trashNote(widget.noteId);

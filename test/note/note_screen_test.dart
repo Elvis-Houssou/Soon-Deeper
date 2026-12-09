@@ -42,4 +42,16 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Sans titre'), findsNothing);
   });
+
+  testWidgets('fermer la fenêtre (bureau) enregistre le texte', (t) async {
+    final app = testApp(locale: const Locale('fr'));
+    await t.pumpWidget(app);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('newNote')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('noteBody')), 'Psaume 91');
+    await t.binding.handleRequestAppExit();
+    await t.pump();
+    expect((await searchIn(app, 'Psaume')).length, 1);
+  });
 }
