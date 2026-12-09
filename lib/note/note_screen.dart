@@ -1,0 +1,204 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../app/providers.dart';
+import '../data/models.dart';
+import '../data/note_repository.dart';
+import '../l10n/app_localizations.dart';
+import '../library/library_controller.dart';
+import '../verses/verse_parser.dart';
+import '../verses/verse_ref.dart';
+import 'note_editor_controller.dart';
+import 'note_metadata_sheet.dart';
+import 'paper_background.dart';
+
+class NoteScreen extends ConsumerStatefulWidget {
+  const NoteScreen({super.key, required this.noteId, this.isNew = false});
+
+  final String noteId;
+
+  /// A note just created with "+": the cursor starts in the text.
+  final bool isNew;
+
+  @override
+  ConsumerState<NoteScreen> createState() => _NoteScreenState();
+}
+
+class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObserver {
+  final _title = TextEditingController();
+  final _body = TextEditingController();
+  final _bodyFocus = FocusNode();
+  late final NoteRepository _repo = ref.read(noteRepositoryProvider);
+  late final NoteEditorController _editor = NoteEditorController(_repo, widget.noteId);
+  NoteDetail? _note;
+  List<VerseRef> _verses = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _load();
+  }
+
+  Future<void> _load() async {
+    final n = await _repo.getNote(widget.noteId);
+    if (!mounted || n == null) return;
+    _title.text = n.title;
+    _body.text = n.plainText;
+    setState(() {
+      _note = n;
+      _verses = _detect();
+    });
+  }
+
+  List<VerseRef> _detect() {
+    final seen = <VerseRef>{};
+    return [for (final m in findVerseRefs('${_title.text}\n${_body.text}')) if (seen.add(m.ref)) m.ref];
+  }
+
+  void _changed() {
+    _editor.onChanged(title: _title.text, plainText: _body.text);
+    final v = _detect();
+    if (v.length != _verses.length || !v.indexed.every((e) => _verses[e.$1] == e.$2)) setState(() => _verses = v);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) _editor.flush();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _editor.dispose();
+    // A new note left without typing anything goes to the trash, not the library.
+    if (widget.isNew && !_editor.hasEdits) _repo.trashNote(widget.noteId);
+    _title.dispose();
+    _body.dispose();
+    _bodyFocus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openInfo() async {
+    await _editor.flush();
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => NoteMetadataSheet(noteId: widget.noteId),
+    );
+    final n = await _repo.getNote(widget.noteId);
+    if (mounted && n != null) setState(() => _note = n);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final marks = ref.watch(bookmarksProvider).value ?? const [];
+    final noteMarks = marks.where((m) => m.noteId == widget.noteId).toList();
+    final note = _note;
+
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            tooltip: l.bookmark,
+            icon: Icon(noteMarks.isEmpty ? Icons.bookmark_outline : Icons.bookmark),
+            onPressed: () async {
+              final repo = ref.read(bookmarkRepositoryProvider);
+              if (noteMarks.isEmpty) {
+                await repo.addBookmark(widget.noteId);
+              } else {
+                for (final m in noteMarks) {
+                  await repo.removeBookmark(m.id);
+                }
+              }
+            },
+          ),
+          IconButton(tooltip: l.info, icon: const Icon(Icons.info_outline), onPressed: _openInfo),
+          PopupMenuButton<void>(
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                onTap: () async {
+                  await _editor.flush();
+                  await _repo.trashNote(widget.noteId);
+                  if (context.mounted) context.pop();
+                },
+                child: Text(l.moveToTrash),
+              ),
+            ],
+          ),
+        ],
+      ),
+      body: note == null
+          ? const SizedBox.shrink()
+          : PaperBackground(
+              paper: note.paper,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                child: Column(children: [
+                  TextField(
+                    controller: _title,
+                    onChanged: (_) => _changed(),
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => _bodyFocus.requestFocus(),
+                    style: theme.textTheme.headlineMedium?.copyWith(fontSize: 28, fontWeight: FontWeight.w500),
+                    decoration: InputDecoration.collapsed(hintText: l.noteTitleHint),
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: TextField(
+                      key: const Key('noteBody'),
+                      controller: _body,
+                      focusNode: _bodyFocus,
+                      autofocus: widget.isNew,
+                      onChanged: (_) => _changed(),
+                      maxLines: null,
+                      expands: true,
+                      textAlignVertical: TextAlignVertical.top,
+                      keyboardType: TextInputType.multiline,
+                      style: theme.textTheme.bodyLarge?.copyWith(height: 1.6),
+                      decoration: InputDecoration.collapsed(hintText: l.noteBodyHint),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+      bottomNavigationBar: _verses.isEmpty
+          ? null
+          : SafeArea(
+              child: SizedBox(
+                height: 52,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  children: [
+                    for (final v in _verses)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ActionChip(
+                          label: Text(formatVerseRef(v, lang)),
+                          backgroundColor: const Color(0xFFFFE6DE),
+                          labelStyle: const TextStyle(color: Color(0xFF9A3A1F), fontWeight: FontWeight.w600),
+                          side: BorderSide.none,
+                          onPressed: () {
+                            ref.read(libraryFilterProvider.notifier).select(
+                                  NoteFilter(verseBook: v.book, verseChapter: v.chapter),
+                                  title: formatVerseRef(VerseRef(v.book, v.chapter), lang),
+                                );
+                            context.go('/');
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}
+

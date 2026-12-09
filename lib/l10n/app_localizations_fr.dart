@@ -54,4 +54,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get newNote => 'Nouvelle note';
+
+  @override
+  String get noteTitleHint => 'Titre';
+
+  @override
+  String get noteBodyHint => 'Écris ta méditation…';
+
+  @override
+  String get info => 'Infos';
+
+  @override
+  String get moveToTrash => 'Mettre à la corbeille';
+
+  @override
+  String get bookmark => 'Marque-page';
+
+  @override
+  String get category => 'Catégorie';
+
+  @override
+  String get noCategory => 'Aucune';
+
+  @override
+  String get event => 'Événement';
+
+  @override
+  String get eventHint => 'Conférence, culte du dimanche…';
+
+  @override
+  String get paper => 'Papier';
+
+  @override
+  String get paperGrid => 'Quadrillé';
+
+  @override
+  String get paperBlank => 'Blanc';
+
+  @override
+  String get add => 'Ajouter';
+
+  @override
+  String get newCategory => 'Nouvelle catégorie';
+
+  @override
+  String get newTheme => 'Nouveau thème';
+
+  @override
+  String get newSpeaker => 'Nouvel orateur';
+
+  @override
+  String get name => 'Nom';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get ok => 'OK';
 }

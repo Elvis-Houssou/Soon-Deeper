@@ -1,0 +1,45 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers.dart';
+
+void main() {
+  testWidgets('« + » ouvre une note prête à écrire', (t) async {
+    await t.pumpWidget(testApp(locale: const Locale('fr')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('newNote')));
+    await t.pumpAndSettle();
+    final body = t.widget<TextField>(find.byKey(const Key('noteBody')));
+    expect(body.focusNode!.hasFocus, isTrue);
+  });
+
+  testWidgets('mise en arrière-plan enregistre le texte', (t) async {
+    final app = testApp(locale: const Locale('fr'));
+    await t.pumpWidget(app);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('newNote')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('noteBody')), 'Psaume 23');
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await t.pump();
+    expect((await searchIn(app, 'Psaume')).length, 1);
+  });
+
+  testWidgets('les versets détectés apparaissent en puces', (t) async {
+    final app = testApp(locale: const Locale('fr'));
+    final id = await seedNote(app, title: 'Paix', plainText: 'Philippiens 4:7');
+    await t.pumpWidget(app);
+    await openNote(t, id);
+    expect(find.widgetWithText(ActionChip, 'Philippiens 4:7'), findsOneWidget);
+  });
+
+  testWidgets('quitter une note neuve jamais écrite ne laisse pas de « Sans titre »', (t) async {
+    await t.pumpWidget(testApp(locale: const Locale('fr')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('newNote')));
+    await t.pumpAndSettle();
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    expect(find.text('Sans titre'), findsNothing);
+  });
+}

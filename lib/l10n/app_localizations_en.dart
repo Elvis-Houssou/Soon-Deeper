@@ -53,4 +53,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newNote => 'New note';
+
+  @override
+  String get noteTitleHint => 'Title';
+
+  @override
+  String get noteBodyHint => 'Write your meditation…';
+
+  @override
+  String get info => 'Info';
+
+  @override
+  String get moveToTrash => 'Move to trash';
+
+  @override
+  String get bookmark => 'Bookmark';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get noCategory => 'None';
+
+  @override
+  String get event => 'Event';
+
+  @override
+  String get eventHint => 'Conference, Sunday service…';
+
+  @override
+  String get paper => 'Paper';
+
+  @override
+  String get paperGrid => 'Grid';
+
+  @override
+  String get paperBlank => 'Blank';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get newTheme => 'New theme';
+
+  @override
+  String get newSpeaker => 'New speaker';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get ok => 'OK';
 }
