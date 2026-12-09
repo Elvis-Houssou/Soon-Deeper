@@ -33,5 +33,20 @@
   "newSpeaker": "New speaker",
   "name": "Name",
   "cancel": "Cancel",
-  "ok": "OK"
+  "ok": "OK",
+  "searchHint": "Search notes, verses, speakers…",
+  "noResults": "No results.",
+  "theme": "Theme",
+  "themeAuto": "Automatic",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "languageDevice": "Device",
+  "defaultPaper": "Default paper",
+  "restore": "Restore",
+  "deleteForever": "Delete permanently",
+  "deleteForeverConfirm": "Delete this note permanently? This cannot be undone.",
+  "delete": "Delete",
+  "trashEmpty": "The trash is empty.",
+  "trashInfo": "Notes are deleted permanently after 30 days."
 }

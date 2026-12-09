@@ -69,4 +69,13 @@ void main() {
     expect(await notes.search('"foi*'), hasLength(1));
     expect(await notes.search('   '), isEmpty);
   });
+
+  test('suppression définitive : seulement depuis la corbeille', () async {
+    final id = await notes.createNote();
+    await notes.deleteTrashedNote(id);
+    expect(await notes.getNote(id), isNotNull);
+    await notes.trashNote(id);
+    await notes.deleteTrashedNote(id);
+    expect(await notes.getNote(id), isNull);
+  });
 }

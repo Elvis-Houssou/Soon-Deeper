@@ -110,4 +110,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ok => 'OK';
+
+  @override
+  String get searchHint => 'Search notes, verses, speakers…';
+
+  @override
+  String get noResults => 'No results.';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeAuto => 'Automatic';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageDevice => 'Device';
+
+  @override
+  String get defaultPaper => 'Default paper';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get deleteForever => 'Delete permanently';
+
+  @override
+  String get deleteForeverConfirm =>
+      'Delete this note permanently? This cannot be undone.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get trashEmpty => 'The trash is empty.';
+
+  @override
+  String get trashInfo => 'Notes are deleted permanently after 30 days.';
 }

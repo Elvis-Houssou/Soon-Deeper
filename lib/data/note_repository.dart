@@ -207,14 +207,26 @@ class NoteRepository {
         final ids = await (db.select(db.notes)..where((t) => t.trashedAt.isSmallerThanValue(cutoff)))
             .map((n) => n.id)
             .get();
-        if (ids.isEmpty) return 0;
-        await db.customUpdate(
-          'DELETE FROM notes_fts WHERE note_id IN (${List.filled(ids.length, '?').join(',')})',
-          variables: [for (final i in ids) Variable(i)],
-          updates: {db.notes},
-        );
-        return (db.delete(db.notes)..where((t) => t.id.isIn(ids))).go();
+        return _deleteForever(ids);
       });
+
+  /// Permanently deletes one note, only if it is in the trash.
+  Future<void> deleteTrashedNote(String id) => db.transaction(() async {
+        final ids = await (db.select(db.notes)..where((t) => t.id.equals(id) & t.trashedAt.isNotNull()))
+            .map((n) => n.id)
+            .get();
+        await _deleteForever(ids);
+      });
+
+  Future<int> _deleteForever(List<String> ids) async {
+    if (ids.isEmpty) return 0;
+    await db.customUpdate(
+      'DELETE FROM notes_fts WHERE note_id IN (${List.filled(ids.length, '?').join(',')})',
+      variables: [for (final i in ids) Variable(i)],
+      updates: {db.notes},
+    );
+    return (db.delete(db.notes)..where((t) => t.id.isIn(ids))).go();
+  }
 
   Future<List<NoteSummary>> _summaries(List<Note> notes) async {
     if (notes.isEmpty) return [];

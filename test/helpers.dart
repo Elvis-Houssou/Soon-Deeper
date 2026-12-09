@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:soon_deeper/app/app.dart';
+export 'package:soon_deeper/app/providers.dart';
 import 'package:soon_deeper/app/providers.dart';
 import 'package:soon_deeper/app/settings.dart';
 import 'package:soon_deeper/data/database.dart';

@@ -33,5 +33,20 @@
   "newSpeaker": "Nouvel orateur",
   "name": "Nom",
   "cancel": "Annuler",
-  "ok": "OK"
+  "ok": "OK",
+  "searchHint": "Rechercher dans les notes, les versets, les orateurs…",
+  "noResults": "Aucun résultat.",
+  "theme": "Thème",
+  "themeAuto": "Automatique",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "language": "Langue",
+  "languageDevice": "Appareil",
+  "defaultPaper": "Papier par défaut",
+  "restore": "Restaurer",
+  "deleteForever": "Supprimer définitivement",
+  "deleteForeverConfirm": "Supprimer définitivement cette note ? Cette action est irréversible.",
+  "delete": "Supprimer",
+  "trashEmpty": "La corbeille est vide.",
+  "trashInfo": "Les notes sont supprimées définitivement après 30 jours."
 }

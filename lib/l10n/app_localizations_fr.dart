@@ -111,4 +111,52 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ok => 'OK';
+
+  @override
+  String get searchHint =>
+      'Rechercher dans les notes, les versets, les orateurs…';
+
+  @override
+  String get noResults => 'Aucun résultat.';
+
+  @override
+  String get theme => 'Thème';
+
+  @override
+  String get themeAuto => 'Automatique';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get language => 'Langue';
+
+  @override
+  String get languageDevice => 'Appareil';
+
+  @override
+  String get defaultPaper => 'Papier par défaut';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get deleteForever => 'Supprimer définitivement';
+
+  @override
+  String get deleteForeverConfirm =>
+      'Supprimer définitivement cette note ? Cette action est irréversible.';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get trashEmpty => 'La corbeille est vide.';
+
+  @override
+  String get trashInfo =>
+      'Les notes sont supprimées définitivement après 30 jours.';
 }
