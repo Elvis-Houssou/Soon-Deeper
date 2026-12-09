@@ -1,5 +1,18 @@
 {
   "@@locale": "en",
   "appName": "Soon Deeper",
-  "libraryTitle": "My notes"
+  "libraryTitle": "My notes",
+  "untitled": "Untitled",
+  "allNotes": "All notes",
+  "categories": "Categories",
+  "themes": "Themes",
+  "speakers": "Speakers",
+  "verses": "Verses",
+  "bookmarks": "Bookmarks",
+  "trash": "Trash",
+  "emptyLibrary": "No notes yet. Tap + to start.",
+  "noNotesHere": "No notes here.",
+  "search": "Search",
+  "settings": "Settings",
+  "newNote": "New note"
 }

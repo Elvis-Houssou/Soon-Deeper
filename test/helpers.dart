@@ -18,3 +18,11 @@ UncontrolledProviderScope testApp({Locale? locale}) {
 }
 
 ProviderContainer containerOf(Widget app) => (app as UncontrolledProviderScope).container;
+
+/// Creates a note through the app's repository.
+Future<String> seedNote(Widget app, {required String title, required String plainText}) async {
+  final repo = containerOf(app).read(noteRepositoryProvider);
+  final id = await repo.createNote();
+  await repo.saveContent(id, title: title, plainText: plainText);
+  return id;
+}
