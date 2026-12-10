@@ -77,7 +77,12 @@ class InkLayer {
 
   bool get isEmpty => strokes.isEmpty;
 
-  Rect get bounds => strokes.isEmpty ? Rect.zero : strokes.map((s) => s.bounds).reduce((a, b) => a.expandToInclude(b));
+  /// Computed once per layer (layers are immutable).
+  Rect get bounds => _bounds[this] ??= strokes.isEmpty
+      ? Rect.zero
+      : strokes.map((s) => s.bounds).reduce((a, b) => a.expandToInclude(b));
+
+  static final _bounds = Expando<Rect>();
 
   InkLayer withStrokes(List<InkStroke> s, {double? frameWidth}) =>
       InkLayer(strokes: s, frameWidth: this.frameWidth ?? frameWidth);

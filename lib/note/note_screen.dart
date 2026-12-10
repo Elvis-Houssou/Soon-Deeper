@@ -165,6 +165,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
         setState(() => _verses = v);
       }
     });
+    _updatePad(); // deleting text must not leave ink beyond the page end
   }
 
   void _inkChanged() {

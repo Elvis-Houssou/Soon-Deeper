@@ -95,7 +95,132 @@ InkStroke stroke(int i, List<Offset> pts) => InkStroke(
   points: [for (final p in pts) InkPoint(p.dx, p.dy)],
 );
 
+void ptr(
+  WidgetTester t,
+  String what,
+  int id,
+  Offset at, {
+  PointerDeviceKind kind = PointerDeviceKind.touch,
+  Offset delta = Offset.zero,
+}) => t.binding.handlePointerEvent(switch (what) {
+  'down' => PointerDownEvent(position: at, pointer: id, kind: kind),
+  'move' => PointerMoveEvent(position: at, pointer: id, kind: kind, delta: delta),
+  _ => PointerUpEvent(position: at, pointer: id, kind: kind),
+});
+
+ScrollPosition scrollOf(WidgetTester t) =>
+    t.widget<SuperEditor>(find.byKey(const Key('noteBody'))).scrollController!.position;
+
+/// Makes the page scrollable by drawing near its bottom.
+Future<void> extendPage(WidgetTester t) async {
+  final r = bodyRect(t);
+  await draw(t, Offset(r.left + 50, r.bottom - 20), Offset(r.left + 60, r.bottom - 20));
+  await t.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('défilement à deux doigts puis tracé : le dessin repart', (t) async {
+    await newNote(t);
+    await stylusMode(t);
+    final c = bodyRect(t).center;
+    ptr(t, 'down', 1, c);
+    ptr(t, 'down', 2, c + const Offset(80, 0));
+    ptr(t, 'move', 1, c + const Offset(0, -30), delta: const Offset(0, -30));
+    ptr(t, 'up', 1, c);
+    ptr(t, 'up', 2, c);
+    await t.pump();
+    await draw(t, c, c + const Offset(150, 40));
+    expect(inkOf(t).layer.strokes, hasLength(1));
+    await unmountApp(t);
+  });
+
+  testWidgets('paume posée pendant un trait au stylet : trait gardé, dessin continue', (t) async {
+    await newNote(t);
+    await stylusMode(t);
+    final c = bodyRect(t).center;
+    const s = PointerDeviceKind.stylus;
+    ptr(t, 'down', 1, c, kind: s);
+    ptr(t, 'move', 1, c + const Offset(40, 0), kind: s, delta: const Offset(40, 0));
+    ptr(t, 'down', 2, c + const Offset(0, 200));
+    ptr(t, 'move', 2, c + const Offset(0, 170), delta: const Offset(0, -30));
+    ptr(t, 'move', 1, c + const Offset(120, 10), kind: s, delta: const Offset(80, 10));
+    ptr(t, 'up', 1, c + const Offset(120, 10), kind: s);
+    ptr(t, 'up', 2, c);
+    await t.pump();
+    expect(inkOf(t).layer.strokes, hasLength(1));
+    expect(inkOf(t).layer.strokes.single.points.length, greaterThanOrEqualTo(3));
+    await draw(t, c + const Offset(0, 60), c + const Offset(100, 60), kind: s);
+    expect(inkOf(t).layer.strokes, hasLength(2));
+    await unmountApp(t);
+  });
+
+  testWidgets('paume qui bouge pendant un trait au stylet : la page ne défile pas', (t) async {
+    await newNote(t);
+    await stylusMode(t);
+    await extendPage(t);
+    final c = bodyRect(t).center;
+    const s = PointerDeviceKind.stylus;
+    ptr(t, 'down', 9, c, kind: s);
+    ptr(t, 'up', 9, c, kind: s); // stylus seen
+    ptr(t, 'down', 2, c + const Offset(0, 200));
+    ptr(t, 'down', 1, c, kind: s);
+    final before = scrollOf(t).pixels;
+    ptr(t, 'move', 2, c + const Offset(0, 100), delta: const Offset(0, -100));
+    ptr(t, 'move', 1, c + const Offset(100, 0), kind: s, delta: const Offset(100, 0));
+    expect(scrollOf(t).pixels, before);
+    ptr(t, 'up', 1, c, kind: s);
+    ptr(t, 'up', 2, c);
+    await t.pump();
+    await unmountApp(t);
+  });
+
+  testWidgets('pavé tactile : deux doigts font défiler en mode Stylet', (t) async {
+    await newNote(t);
+    await stylusMode(t);
+    await extendPage(t);
+    final c = bodyRect(t).center;
+    t.binding.handlePointerEvent(PointerPanZoomStartEvent(position: c, pointer: 40));
+    t.binding.handlePointerEvent(
+      PointerPanZoomUpdateEvent(position: c, pointer: 40, pan: const Offset(0, -80), panDelta: const Offset(0, -80)),
+    );
+    t.binding.handlePointerEvent(PointerPanZoomEndEvent(position: c, pointer: 40));
+    await t.pump();
+    expect(scrollOf(t).pixels, greaterThan(0));
+    await unmountApp(t);
+  });
+
+  testWidgets('texte effacé : le dessin du bas reste accessible', (t) async {
+    await newNote(t);
+    await typeInBody(t, List.filled(60, 'ligne').join('\n'));
+    await t.pump(const Duration(seconds: 1));
+    await stylusMode(t);
+    final pos = scrollOf(t);
+    pos.jumpTo(pos.maxScrollExtent);
+    await t.pump();
+    final r = bodyRect(t);
+    await draw(t, Offset(r.left + 100, r.bottom - 100), Offset(r.left + 200, r.bottom - 100));
+    await t.pumpAndSettle();
+    final scale = inkScale(inkOf(t).layer, r.width);
+    final inkBottom = inkOf(t).layer.bounds.bottom * scale;
+    final ed = t.widget<SuperEditor>(find.byKey(const Key('noteBody'))).editor;
+    final doc = ed.context.document;
+    ed.execute([
+      ChangeSelectionRequest(
+        DocumentSelection(
+          base: DocumentPosition(nodeId: doc.first.id, nodePosition: doc.first.beginningPosition),
+          extent: DocumentPosition(nodeId: doc.last.id, nodePosition: doc.last.endPosition),
+        ),
+        SelectionChangeType.expandSelection,
+        SelectionReason.userInteraction,
+      ),
+      DeleteSelectionRequest(TextAffinity.downstream),
+    ]);
+    await t.pump(const Duration(seconds: 1));
+    await t.pumpAndSettle();
+    final p = scrollOf(t);
+    expect(p.maxScrollExtent + p.viewportDimension, greaterThanOrEqualTo(inkBottom));
+    await unmountApp(t);
+  });
   testWidgets('mode Stylet : un glisser au doigt trace un trait enregistré', (t) async {
     final app = await newNote(t);
     await stylusMode(t);

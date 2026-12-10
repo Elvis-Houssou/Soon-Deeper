@@ -1,3 +1,5 @@
+import 'package:flutter/gestures.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +56,24 @@ Future<void> setSlider(WidgetTester t, String key, double fraction) async {
 }
 
 void main() {
+  testWidgets('stylet vu : le doigt déplace encore la règle', (t) async {
+    await openStylus(t);
+    await tapKey(t, 'tool-ruler');
+    final r = bodyRect(t);
+    final c = r.topLeft + t.widget<InkCanvas>(find.byType(InkCanvas)).ruler!.center;
+    t.binding.handlePointerEvent(
+      PointerDownEvent(position: r.center + const Offset(0, 200), pointer: 90, kind: PointerDeviceKind.stylus),
+    );
+    t.binding.handlePointerEvent(
+      PointerUpEvent(position: r.center + const Offset(0, 200), pointer: 90, kind: PointerDeviceKind.stylus),
+    );
+    await t.pump();
+    await trace(t, line(c, c + const Offset(0, 120), 6));
+    final moved = t.widget<InkCanvas>(find.byType(InkCanvas)).ruler!.center;
+    expect(moved.dy, closeTo(c.dy - r.top + 120, 1));
+    await unmountApp(t);
+  });
+
   testWidgets('règle sur téléphone : poignée de rotation visible', (t) async {
     await openStylus(t);
     t.view.physicalSize = const Size(411, 900);

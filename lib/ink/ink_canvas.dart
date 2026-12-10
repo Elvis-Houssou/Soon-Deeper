@@ -56,7 +56,7 @@ const defaultPens = <InkTool, InkPen>{
   InkTool.lasso: InkPen(tool: InkTool.lasso, color: SdColors.abyss, width: 2, opacity: 1),
 };
 
-enum _Gesture { none, draw, erase, lasso, move, scale, rulerMove, rulerRotate, scroll }
+enum _Gesture { none, draw, erase, lasso, move, scale, rulerMove, rulerRotate }
 
 /// The free layer over the note body. Inactive (text mode): visible, catches
 /// nothing. Active (stylus mode): stylus, mouse and finger draw; once a stylus
@@ -93,6 +93,8 @@ class InkCanvasState extends State<InkCanvas> {
   _Gesture _g = _Gesture.none;
   bool _stylusSeen = false;
   final _touches = <int, Offset>{};
+  PointerDeviceKind? _kind;
+  Ruler? _dragRuler; // several moves can arrive before the parent rebuilds
   Offset _last = Offset.zero;
   Offset _anchor = Offset.zero;
   double _width = 1;
@@ -131,6 +133,7 @@ class InkCanvasState extends State<InkCanvas> {
   void _reset() {
     _g = _Gesture.none;
     _pointer = null;
+    _kind = null;
     _live = [];
     _lasso = [];
     _liveTool = null;
@@ -151,40 +154,57 @@ class InkCanvasState extends State<InkCanvas> {
     s.jumpTo((s.offset - dy).clamp(0.0, s.position.maxScrollExtent));
   }
 
+  _Gesture? _rulerHit(Offset p) {
+    final r = widget.ruler;
+    if (r == null) return null;
+    final rel = p - r.center;
+    final along = rel.dx * r.direction.dx + rel.dy * r.direction.dy;
+    final across = rel.dx * r.normal.dx + rel.dy * r.normal.dy;
+    if ((p - (r.center + r.direction * (r.length / 2 + 22))).distance < 22) return _Gesture.rulerRotate;
+    if (along.abs() <= r.length / 2 && across.abs() < Ruler.thickness / 4) return _Gesture.rulerMove;
+    return null;
+  }
+
+  /// A finger joined a one-finger gesture: it was the start of a two-finger scroll.
+  void _cancelGesture() {
+    switch (_g) {
+      case _Gesture.erase || _Gesture.move || _Gesture.scale:
+        _c.endTransform();
+      default:
+        break;
+    }
+    _reset();
+    _tick();
+  }
+
   void _down(PointerDownEvent e) {
     final p = e.localPosition;
+    final pen = e.kind != PointerDeviceKind.touch;
     if (e.kind == PointerDeviceKind.stylus || e.kind == PointerDeviceKind.invertedStylus) _stylusSeen = true;
-    if (e.kind == PointerDeviceKind.touch) {
-      _touches[e.pointer] = p;
-      if (_stylusSeen || _touches.length >= 2) {
-        if (_g != _Gesture.scroll && _g != _Gesture.none) {
-          // A second finger: the stroke was the start of a two-finger scroll.
-          _g = _Gesture.none;
-          _live = [];
-          _lasso = [];
-          _c.endTransform();
-          _tick();
+    if (!pen) {
+      // Palm while the pen is down: ignored, it neither scrolls nor cancels.
+      if (_pointer != null && _kind != PointerDeviceKind.touch) return;
+      final ruler = _pointer == null && _touches.isEmpty ? _rulerHit(p) : null;
+      if (ruler == null) {
+        _touches[e.pointer] = p;
+        if (_stylusSeen || _touches.length >= 2) {
+          if (_pointer != null) {
+            _touches[_pointer!] = _last;
+            _cancelGesture();
+          }
+          return;
         }
-        _g = _Gesture.scroll;
-        return;
       }
     }
     if (_pointer != null) return;
     _pointer = e.pointer;
+    _kind = e.kind;
     _last = p;
-    final r = widget.ruler;
-    if (r != null) {
-      final rel = p - r.center;
-      final along = rel.dx * r.direction.dx + rel.dy * r.direction.dy;
-      final across = rel.dx * r.normal.dx + rel.dy * r.normal.dy;
-      if ((p - (r.center + r.direction * (r.length / 2 + 22))).distance < 22) {
-        _g = _Gesture.rulerRotate;
-        return;
-      }
-      if (along.abs() <= r.length / 2 && across.abs() < Ruler.thickness / 4) {
-        _g = _Gesture.rulerMove;
-        return;
-      }
+    final ruler = _rulerHit(p);
+    if (ruler != null) {
+      _g = ruler;
+      _dragRuler = widget.ruler;
+      return;
     }
     final sel = _selectionView;
     if (sel != null) {
@@ -223,8 +243,9 @@ class InkCanvasState extends State<InkCanvas> {
 
   void _move(PointerMoveEvent e) {
     final p = e.localPosition;
-    if (_g == _Gesture.scroll && _touches.containsKey(e.pointer)) {
-      _scrollBy(e.delta.dy / _touches.length);
+    if (_touches.containsKey(e.pointer) && e.pointer != _pointer) {
+      // Touch scrolling, never while the pen is drawing.
+      if (_pointer == null) _scrollBy(e.delta.dy / _touches.length);
       _touches[e.pointer] = p;
       return;
     }
@@ -243,9 +264,11 @@ class InkCanvasState extends State<InkCanvas> {
         final before = (_last - a).distance, after = (p - a).distance;
         if (before > 4) _c.scaleSelection(after / before, _anchor);
       case _Gesture.rulerMove:
-        widget.onRulerChanged?.call(widget.ruler!.copyWith(center: widget.ruler!.center + (p - _last)));
+        _dragRuler = _dragRuler!.copyWith(center: _dragRuler!.center + (p - _last));
+        widget.onRulerChanged?.call(_dragRuler!);
       case _Gesture.rulerRotate:
-        widget.onRulerChanged?.call(widget.ruler!.copyWith(angle: (p - widget.ruler!.center).direction));
+        _dragRuler = _dragRuler!.copyWith(angle: (p - _dragRuler!.center).direction);
+        widget.onRulerChanged?.call(_dragRuler!);
       default:
         break;
     }
@@ -255,10 +278,6 @@ class InkCanvasState extends State<InkCanvas> {
 
   void _up(PointerEvent e) {
     _touches.remove(e.pointer);
-    if (_g == _Gesture.scroll) {
-      if (_touches.isEmpty) _g = _Gesture.none;
-      return;
-    }
     if (e.pointer != _pointer) return;
     switch (_g) {
       case _Gesture.draw:
@@ -330,6 +349,7 @@ class InkCanvasState extends State<InkCanvas> {
             onPointerSignal: (s) {
               if (s is PointerScrollEvent) _scrollBy(-s.scrollDelta.dy);
             },
+            onPointerPanZoomUpdate: (e) => _scrollBy(e.panDelta.dy),
             child: ListenableBuilder(
               listenable: Listenable.merge([_c, widget.scroll]),
               builder: (context, _) {
