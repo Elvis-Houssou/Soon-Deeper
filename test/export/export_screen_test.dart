@@ -8,6 +8,8 @@ import 'package:soon_deeper/app/app.dart';
 import 'package:soon_deeper/backup/file_io.dart';
 import 'package:soon_deeper/data/models.dart';
 import 'package:soon_deeper/export/export_screen.dart';
+import 'package:soon_deeper/export/note_export_view.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:soon_deeper/library/library_controller.dart';
 
 import '../helpers.dart';
@@ -138,5 +140,50 @@ void main() {
     expect(pdfFileName('Culte de Pâques : « Il est vivant »', d), 'culte-de-paques-il-est-vivant-2026-03-09.pdf');
     expect(pdfFileName('', d), 'soon-deeper-2026-03-09.pdf');
     expect(pdfFileName('ÉÉÉ' * 30, d).length, lessThanOrEqualTo(40 + '-2026-03-09.pdf'.length));
+  });
+
+  testWidgets('carnet : chaque note imprime son propre texte', (t) async {
+    final saved = Saved();
+    late String cultes;
+    final app = await start(t, saved, (app) async {
+      final c = containerOf(app);
+      cultes = await c.read(taxonomyRepositoryProvider).addCategory('Cultes');
+      for (final title in ['Un', 'Deux']) {
+        await c
+            .read(noteRepositoryProvider)
+            .setCategory(await seedNote(app, title: title, plainText: 'corps $title'), cultes);
+      }
+    });
+    containerOf(app).read(libraryFilterProvider.notifier).select(NoteFilter(categoryId: cultes), title: 'Cultes');
+    await settleIo(t);
+    await tapWithIo(t, 'exportNotebook');
+    final mismatches = <String>[];
+    var checked = 0;
+    await tapStart(t);
+    await pumpUntil(t, () {
+      final view = find.byType(NoteExportView);
+      if (find.text('Note 2 sur 2').evaluate().isNotEmpty && view.evaluate().isNotEmpty) {
+        final title = t.widget<NoteExportView>(view).note.title;
+        final body = find.descendant(of: view, matching: find.textContaining('corps $title', findRichText: true));
+        checked++;
+        if (body.evaluate().isEmpty) mismatches.add(title);
+      }
+      return saved.bytes != null;
+    });
+    expect(checked, greaterThan(0));
+    expect(mismatches, isEmpty);
+    await unmountApp(t);
+  });
+
+  testWidgets('un enregistrement interrompu est signalé au lancement suivant', (t) async {
+    t.view.physicalSize = const Size(1280, 900);
+    addTearDown(t.view.reset);
+    final app = testApp(locale: const Locale('fr'));
+    SharedPreferences.setMockInitialValues({unfinishedSaveKey: 'cultes-2026-12-10.pdf'});
+    await t.pumpWidget(app);
+    await settleIo(t);
+    expect(find.textContaining('cultes-2026-12-10.pdf'), findsOneWidget);
+    expect((await SharedPreferences.getInstance()).getString(unfinishedSaveKey), isNull);
+    await unmountApp(t);
   });
 }

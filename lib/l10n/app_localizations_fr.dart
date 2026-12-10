@@ -556,6 +556,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce fichier n\'est pas une sauvegarde Soon Deeper.';
 
   @override
+  String get backupWriteFailed =>
+      'Impossible d\'écrire sur l\'appareil (espace plein ?). Vos notes n\'ont pas été modifiées.';
+
+  @override
+  String unfinishedSave(String name) {
+    return 'L\'enregistrement de « $name » ne s\'est pas terminé. Recommencez-le.';
+  }
+
+  @override
   String get backupDamaged =>
       'Cette sauvegarde est abîmée. Rien n\'a été modifié.';
 

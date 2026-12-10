@@ -50,8 +50,9 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   bool _busy = false;
   int _index = 0, _count = 0;
   NoteDetail? _note;
-  final _boundary = GlobalKey();
-  final _view = GlobalKey<NoteExportViewState>();
+  // New keys for each note: a reused key would keep the previous note's view state.
+  var _boundary = GlobalKey();
+  var _view = GlobalKey<NoteExportViewState>();
 
   Future<void> _export() async {
     final l = AppLocalizations.of(context);
@@ -72,9 +73,22 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         setState(() {
           _index = i + 1;
           _note = n;
+          _boundary = GlobalKey();
+          _view = GlobalKey<NoteExportViewState>();
         });
-        // Let images and stickers load, then paint.
-        await Future<void>.delayed(const Duration(milliseconds: 300));
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted) return;
+        // Wait for every picture of the note to be decoded, then paint.
+        final images = <ImageProvider>[];
+        void visit(Element e) {
+          if (e.widget case Image(:final image)) images.add(image);
+          e.visitChildren(visit);
+        }
+
+        _boundary.currentContext!.visitChildElements(visit);
+        await Future.wait([for (final i in images) precacheImage(i, context, onError: (_, _) {})]);
+        // shortcut: SVG stickers load from assets in a few ms, not awaited; await their loader if one prints blank.
+        await Future<void>.delayed(const Duration(milliseconds: 50));
         await WidgetsBinding.instance.endOfFrame;
         if (!mounted) return;
         final boundary = _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;

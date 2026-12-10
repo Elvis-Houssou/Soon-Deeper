@@ -1121,6 +1121,18 @@ abstract class AppLocalizations {
   /// **'This file is not a Soon Deeper backup.'**
   String get backupNotABackup;
 
+  /// No description provided for @backupWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not write to the device (storage full?). Your notes were not changed.'**
+  String get backupWriteFailed;
+
+  /// No description provided for @unfinishedSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving “{name}” did not finish. Please do it again.'**
+  String unfinishedSave(String name);
+
   /// No description provided for @backupDamaged.
   ///
   /// In en, this message translates to:

@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart' show compute;
 
 import 'package:archive/archive.dart';
 import 'package:drift/drift.dart';
@@ -17,7 +20,7 @@ class RestoreSummary {
   final int added, updated, kept;
 }
 
-enum BackupError { notABackup, newerVersion, damaged }
+enum BackupError { notABackup, newerVersion, damaged, writeFailed }
 
 class BackupException implements Exception {
   const BackupException(this.error);
@@ -41,7 +44,6 @@ Future<Uint8List> createBackup(AppDatabase db, ImageStore store, {DateTime? now}
     'bookmarks': rows(await db.select(db.bookmarks).get()),
     'verseStyles': rows(await db.select(db.verseStyles).get()),
   };
-  final archive = Archive();
   final json = utf8.encode(
     jsonEncode({
       'format': backupFormat,
@@ -50,29 +52,50 @@ Future<Uint8List> createBackup(AppDatabase db, ImageStore store, {DateTime? now}
       'tables': tables,
     }),
   );
-  archive.addFile(ArchiveFile('backup.json', json.length, json));
-  for (final ref in await store.listRefs()) {
-    final bytes = await store.fileFor(ref).readAsBytes();
+  final images = [for (final ref in await store.listRefs()) (ref, store.fileFor(ref).path)];
+  // Images are read and zipped on a background isolate: the screen stays responsive, memory is freed there.
+  return compute(_zip, (json, images));
+}
+
+Uint8List _zip((Uint8List, List<(String, String)>) args) {
+  final (json, images) = args;
+  final archive = Archive()..addFile(ArchiveFile('backup.json', json.length, json));
+  for (final (ref, path) in images) {
+    final bytes = File(path).readAsBytesSync();
     archive.addFile(ArchiveFile('images/$ref', bytes.length, bytes));
   }
-  return Uint8List.fromList(ZipEncoder().encode(archive));
+  final out = ZipEncoder().encode(archive);
+  return out is Uint8List ? out : Uint8List.fromList(out);
+}
+
+/// `backup.json` and the `images/` entries of a zip, unzipped on a background isolate; null when not a zip.
+(List<int>?, List<(String, Uint8List)>)? _unzip(Uint8List bytes) {
+  final Archive archive;
+  try {
+    archive = ZipDecoder().decodeBytes(bytes);
+  } catch (_) {
+    return null;
+  }
+  return (
+    archive.findFile('backup.json')?.content,
+    [
+      for (final f in archive.files)
+        if (f.isFile && f.name.startsWith('images/')) (f.name.substring('images/'.length), f.content),
+    ],
+  );
 }
 
 /// Merges [bytes] into the device: adds what is missing, replaces a note only
 /// when the backup copy is more recent, never deletes anything.
 Future<RestoreSummary> restoreBackup(AppDatabase db, ImageStore store, Uint8List bytes) async {
   // 1. Read and validate everything before writing anything.
-  final Archive archive;
-  try {
-    archive = ZipDecoder().decodeBytes(bytes);
-  } catch (_) {
-    throw const BackupException(BackupError.notABackup);
-  }
-  final manifestFile = archive.findFile('backup.json');
-  if (manifestFile == null) throw const BackupException(BackupError.notABackup);
+  final unzipped = await compute(_unzip, bytes);
+  if (unzipped == null) throw const BackupException(BackupError.notABackup);
+  final (manifestBytes, imageFiles) = unzipped;
+  if (manifestBytes == null) throw const BackupException(BackupError.notABackup);
   final Map<String, dynamic> manifest;
   try {
-    manifest = jsonDecode(utf8.decode(manifestFile.content as List<int>)) as Map<String, dynamic>;
+    manifest = jsonDecode(utf8.decode(manifestBytes)) as Map<String, dynamic>;
   } catch (_) {
     throw const BackupException(BackupError.damaged);
   }
@@ -109,14 +132,16 @@ Future<RestoreSummary> restoreBackup(AppDatabase db, ImageStore store, Uint8List
   }
 
   // 2. Images: only `images/<valid ref>` entries; anything else is ignored.
-  for (final f in archive.files) {
-    if (!f.isFile || !f.name.startsWith('images/')) continue;
-    final ref = f.name.substring('images/'.length);
-    if (!isValidImageRef(ref)) continue;
-    final data = f.content as List<int>;
-    final existing = store.fileFor(ref);
-    if (await existing.exists() && await existing.length() == data.length) continue;
-    await store.writeFile(ref, data);
+  // A failed write (disk full) stops before any note is touched.
+  try {
+    for (final (ref, data) in imageFiles) {
+      if (!isValidImageRef(ref)) continue;
+      final existing = store.fileFor(ref);
+      if (await existing.exists() && await existing.length() == data.length) continue;
+      await store.writeFile(ref, data);
+    }
+  } catch (_) {
+    throw const BackupException(BackupError.writeFailed);
   }
 
   // 3. Rows, in one transaction.

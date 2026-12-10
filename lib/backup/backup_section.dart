@@ -67,6 +67,7 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
             BackupError.notABackup => l.backupNotABackup,
             BackupError.newerVersion => l.backupNewer,
             BackupError.damaged => l.backupDamaged,
+            BackupError.writeFailed => l.backupWriteFailed,
           });
         }
       }

@@ -537,6 +537,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupNotABackup => 'This file is not a Soon Deeper backup.';
 
   @override
+  String get backupWriteFailed =>
+      'Could not write to the device (storage full?). Your notes were not changed.';
+
+  @override
+  String unfinishedSave(String name) {
+    return 'Saving “$name” did not finish. Please do it again.';
+  }
+
+  @override
   String get backupDamaged => 'This backup is damaged. Nothing was changed.';
 
   @override

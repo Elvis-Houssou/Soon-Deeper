@@ -17,4 +17,8 @@ void main() {
   test('aucun bloc trop tôt', () {
     expect(pageBreaks(blockBottoms: [50, 900], pageHeight: 500, total: 900), [0, 500]);
   });
+
+  test('un bloc de 2/3 de page commençant tôt passe entier à la page suivante', () {
+    expect(pageBreaks(blockBottoms: [100, 550], pageHeight: 500, total: 550), [0, 100]);
+  });
 }

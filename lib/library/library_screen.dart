@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/logo.dart';
 import '../app/providers.dart';
 import '../app/theme.dart';
+import '../backup/file_io.dart';
 import '../data/models.dart';
 import '../export/export_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -30,6 +31,11 @@ class LibraryScreen extends ConsumerWidget {
     final wide = MediaQuery.sizeOf(context).width >= wideLayout;
     final filter = ref.watch(libraryFilterProvider);
     final title = ref.read(libraryFilterProvider.notifier).title ?? l.libraryTitle;
+    ref.listen(unfinishedSaveProvider, (_, next) {
+      if (next.value case final name?) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.unfinishedSave(name))));
+      }
+    });
     final notes = ref.watch(libraryNotesProvider);
     final count = notes.value?.length;
 

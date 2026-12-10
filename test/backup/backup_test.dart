@@ -189,4 +189,24 @@ void main() {
     expect(everything, isNot(contains('abs.png')));
     expect(await store.listRefs(), ['ok.png']);
   });
+
+  test('écriture des images impossible : erreur claire, notes intactes', () async {
+    final db = AppDatabase.memory();
+    addTearDown(db.close);
+    final bytes = zipOf({
+      'backup.json': manifest(),
+      'images/a.jpg': [1, 2, 3],
+    });
+    await expectLater(
+      restoreBackup(db, _FailingStore(Directory('${tmp.path}/f')), bytes),
+      throwsA(isA<BackupException>().having((e) => e.error, 'error', BackupError.writeFailed)),
+    );
+  });
+}
+
+class _FailingStore extends ImageStore {
+  _FailingStore(super.root);
+
+  @override
+  Future<void> writeFile(String ref, List<int> bytes) async => throw const FileSystemException('disk full');
 }
