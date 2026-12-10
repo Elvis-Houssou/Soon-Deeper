@@ -145,7 +145,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteForever => 'Delete permanently';
 
   @override
-  String get deleteForeverConfirm => 'Delete this note permanently? This cannot be undone.';
+  String get deleteForeverConfirm =>
+      'Delete this note permanently? This cannot be undone.';
 
   @override
   String get delete => 'Delete';
@@ -359,4 +360,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sampleVerse =>
       'And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.';
+
+  @override
+  String get modeText => 'Text';
+
+  @override
+  String get modeStylus => 'Stylus';
 }

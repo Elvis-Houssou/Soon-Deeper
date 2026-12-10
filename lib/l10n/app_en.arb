@@ -141,5 +141,7 @@
     }
   },
   "edit": "Edit",
-  "sampleVerse": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."
+  "sampleVerse": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+  "modeText": "Text",
+  "modeStylus": "Stylus"
 }

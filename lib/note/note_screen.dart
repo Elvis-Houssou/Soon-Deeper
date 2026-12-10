@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +18,9 @@ import '../editor/note_document.dart';
 import '../editor/text_palette.dart';
 import '../editor/verse_auto_format.dart';
 import '../editor/verse_block.dart';
+import '../ink/ink_canvas.dart';
+import '../ink/ink_controller.dart';
+import '../ink/ink_model.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 import '../verses/verse_parser.dart';
@@ -24,6 +29,9 @@ import '../verses/verse_style.dart';
 import 'note_editor_controller.dart';
 import 'note_metadata_sheet.dart';
 import 'paper_background.dart';
+
+/// Texte: typing edits the text; Stylet: the free layer catches pointers.
+enum NoteMode { text, stylus }
 
 class NoteScreen extends ConsumerStatefulWidget {
   const NoteScreen({super.key, required this.noteId, this.isNew = false});
@@ -44,6 +52,16 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   final _composer = MutableDocumentComposer();
   Editor? _ed;
   VerseAutoFormatter? _autoFormat;
+  InkController? _ink;
+  final _scroll = ScrollController();
+  final _canvasKey = GlobalKey<InkCanvasState>();
+  final _stylusFocus = FocusNode();
+  NoteMode _mode = NoteMode.text;
+  double _bottomPad = 120;
+  double _bodyWidth = 1;
+
+  /// Once the note has had ink, an empty layer is saved as '' (cleared).
+  bool _hadInk = false;
 
   /// Verse block holding the caret, if any: its panel is shown.
   String? _verseNodeId;
@@ -75,6 +93,11 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final doc = documentFromNote(documentJson: n.documentJson, plainText: n.plainText)..addListener((_) => _changed());
     _ed = createDefaultDocumentEditor(document: doc, composer: _composer, isHistoryEnabled: true);
     _autoFormat = VerseAutoFormatter(_ed!);
+    final ink = InkController(inkFromJson(n.inkJson));
+    _hadInk = !ink.layer.isEmpty;
+    ink.addListener(_inkChanged);
+    _ink = ink;
+    _updatePad();
     _composer.selectionNotifier.addListener(_selectionChanged);
     if (widget.isNew) {
       final first = doc.first;
@@ -121,7 +144,12 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final doc = _doc;
     if (doc == null) return;
     _editor.onChangedDeferred(
-      () => (title: _title.text, plainText: plainTextOf(doc), documentJson: documentToJson(doc), inkJson: null),
+      () => (
+        title: _title.text,
+        plainText: plainTextOf(doc),
+        documentJson: documentToJson(doc),
+        inkJson: _ink?.toJson() ?? (_hadInk ? '' : null),
+      ),
     );
     _selectionChanged(); // the block under the caret may have stopped being a verse
     // Verse chips: detected after the typing pause, never on each keystroke.
@@ -135,9 +163,49 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     });
   }
 
+  void _inkChanged() {
+    if (!(_ink?.layer.isEmpty ?? true)) _hadInk = true;
+    _changed();
+    _updatePad();
+  }
+
+  /// The page always reaches 300 px below the lowest stroke, plus 600 px of
+  /// blank page in stylus mode.
+  void _updatePad() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted || !_scroll.hasClients || _ink == null) return;
+    final pos = _scroll.position;
+    final base = _mode == NoteMode.stylus ? 600.0 : 120.0;
+    final layer = _ink!.layer;
+    final inkBottom = layer.isEmpty ? 0.0 : layer.bounds.bottom * inkScale(layer, _bodyWidth);
+    double need;
+    if (inkBottom + 300 <= pos.viewportDimension && pos.maxScrollExtent == 0) {
+      need = base;
+    } else if (pos.maxScrollExtent == 0) {
+      need = math.max(base, inkBottom + 300);
+    } else {
+      final textHeight = pos.maxScrollExtent + pos.viewportDimension - _bottomPad;
+      need = math.max(base, inkBottom + 300 - textHeight);
+    }
+    if ((need - _bottomPad).abs() > 1) setState(() => _bottomPad = need);
+  });
+
+  void _setMode(NoteMode m) {
+    if (m == _mode) return;
+    setState(() => _mode = m);
+    if (m == NoteMode.stylus) {
+      _bodyFocus.unfocus();
+      _stylusFocus.requestFocus();
+    } else {
+      _canvasKey.currentState?.commitLive();
+      _ink?.clearSelection();
+    }
+    _updatePad();
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      _canvasKey.currentState?.commitLive();
       _editor.flush();
     }
   }
@@ -153,6 +221,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     _detectTimer?.cancel();
     _composer.selectionNotifier.removeListener(_selectionChanged);
     _autoFormat?.dispose();
+    _ink?.removeListener(_inkChanged);
+    _ink?.dispose();
+    _scroll.dispose();
+    _stylusFocus.dispose();
     _ed?.dispose();
     _composer.dispose();
     _bodyFocus.dispose();
@@ -228,7 +300,35 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
           ? const SizedBox.shrink()
           : Column(
               children: [
-                TextPalette(editor: _ed!, customStyles: customStyles),
+                Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: SegmentedButton<NoteMode>(
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: NoteMode.text,
+                            icon: const Icon(Icons.text_fields, key: Key('mode-text')),
+                            tooltip: l.modeText,
+                          ),
+                          ButtonSegment(
+                            value: NoteMode.stylus,
+                            icon: const Icon(Icons.draw_outlined, key: Key('mode-stylus')),
+                            tooltip: l.modeStylus,
+                          ),
+                        ],
+                        selected: {_mode},
+                        onSelectionChanged: (s) => _setMode(s.single),
+                      ),
+                    ),
+                    Expanded(
+                      child: _mode == NoteMode.text
+                          ? TextPalette(editor: _ed!, customStyles: customStyles)
+                          : const SizedBox(height: 56),
+                    ),
+                  ],
+                ),
                 Expanded(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -253,23 +353,69 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                 ),
                                 const SizedBox(height: 12),
                                 Expanded(
-                                  child: SuperEditor(
-                                    key: const Key('noteBody'),
-                                    editor: _ed!,
-                                    focusNode: _bodyFocus,
-                                    autofocus: widget.isNew,
-                                    stylesheet: noteStylesheet(theme, verseStyle: styleFor),
-                                    componentBuilders: [
-                                      VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
-                                      const BoxedParagraphComponentBuilder(),
-                                      ...defaultComponentBuilders,
-                                    ],
-                                    selectionStyle: noteSelectionStyle(theme),
-                                    // The palette's menus take focus: keep the selection they act on.
-                                    selectionPolicies: const SuperEditorSelectionPolicies(
-                                      clearSelectionWhenEditorLosesFocus: false,
-                                      clearSelectionWhenImeConnectionCloses: false,
-                                    ),
+                                  child: LayoutBuilder(
+                                    builder: (context, box) {
+                                      _bodyWidth = box.maxWidth;
+                                      return CallbackShortcuts(
+                                        bindings: {
+                                          if (_mode == NoteMode.stylus) ...{
+                                            const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () =>
+                                                _ink!.undo(),
+                                            const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): () =>
+                                                _ink!.undo(),
+                                            const SingleActivator(LogicalKeyboardKey.keyY, control: true): () =>
+                                                _ink!.redo(),
+                                            const SingleActivator(
+                                              LogicalKeyboardKey.keyZ,
+                                              control: true,
+                                              shift: true,
+                                            ): () =>
+                                                _ink!.redo(),
+                                          },
+                                        },
+                                        child: Focus(
+                                          focusNode: _stylusFocus,
+                                          child: Stack(
+                                            children: [
+                                              Positioned.fill(
+                                                child: SuperEditor(
+                                                  key: const Key('noteBody'),
+                                                  editor: _ed!,
+                                                  focusNode: _bodyFocus,
+                                                  scrollController: _scroll,
+                                                  autofocus: widget.isNew,
+                                                  stylesheet: noteStylesheet(
+                                                    theme,
+                                                    verseStyle: styleFor,
+                                                    bottomPadding: _bottomPad,
+                                                  ),
+                                                  componentBuilders: [
+                                                    VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
+                                                    const BoxedParagraphComponentBuilder(),
+                                                    ...defaultComponentBuilders,
+                                                  ],
+                                                  selectionStyle: noteSelectionStyle(theme),
+                                                  // The palette's menus take focus: keep the selection they act on.
+                                                  selectionPolicies: const SuperEditorSelectionPolicies(
+                                                    clearSelectionWhenEditorLosesFocus: false,
+                                                    clearSelectionWhenImeConnectionCloses: false,
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned.fill(
+                                                child: InkCanvas(
+                                                  key: _canvasKey,
+                                                  controller: _ink!,
+                                                  scroll: _scroll,
+                                                  pen: defaultPens[InkTool.fountain]!,
+                                                  active: _mode == NoteMode.stylus,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
                                 if (_verses.isNotEmpty)

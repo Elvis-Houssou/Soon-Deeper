@@ -140,7 +140,12 @@ class InkController extends ChangeNotifier {
     _inTransform = true;
   }
 
-  void endTransform() => _inTransform = false;
+  void endTransform() {
+    if (!_inTransform) return;
+    _inTransform = false;
+    // Nothing changed during the gesture: no empty undo step.
+    if (_undo.isNotEmpty && identical(_undo.last, _layer)) _undo.removeLast();
+  }
 
   void moveSelection(Offset delta) => _mapSelection(
     (s) => s.copyWith(points: [for (final p in s.points) InkPoint(p.x + delta.dx, p.y + delta.dy, p.p)]),

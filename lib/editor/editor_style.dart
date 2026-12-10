@@ -9,11 +9,15 @@ import '../verses/verse_view.dart';
 /// Editor look: Manrope 16 with 1.6 line height on a transparent page, so the
 /// note's paper shows through; Outfit headings as in the mockups.
 /// [verseStyle] gives the style of a verse block from its `styleId`.
-Stylesheet noteStylesheet(ThemeData theme, {required VerseStyle Function(String? styleId) verseStyle}) {
+Stylesheet noteStylesheet(
+  ThemeData theme, {
+  required VerseStyle Function(String? styleId) verseStyle,
+  double bottomPadding = 120,
+}) {
   final scheme = theme.colorScheme;
   final accent = scheme.brightness == Brightness.light ? SdColors.teal : SdColors.aqua;
   return defaultStylesheet.copyWith(
-    documentPadding: const EdgeInsets.only(bottom: 120),
+    documentPadding: EdgeInsets.only(bottom: bottomPadding),
     rules: [
       StyleRule(
         BlockSelector.all,

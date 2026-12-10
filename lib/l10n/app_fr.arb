@@ -141,5 +141,7 @@
     }
   },
   "edit": "Modifier",
-  "sampleVerse": "Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ."
+  "sampleVerse": "Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.",
+  "modeText": "Texte",
+  "modeStylus": "Stylet"
 }
