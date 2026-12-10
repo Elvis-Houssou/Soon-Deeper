@@ -8,7 +8,12 @@ import '../verses/verse_ref.dart';
 import 'note_document.dart';
 
 class VerseConversion {
-  const VerseConversion({required this.match, required this.refText, required this.verseText, required this.consumesNext});
+  const VerseConversion({
+    required this.match,
+    required this.refText,
+    required this.verseText,
+    required this.consumesNext,
+  });
 
   final VerseMatch match;
 
@@ -54,20 +59,19 @@ ParagraphNode verseNode({
   required AttributedText text,
   String? styleId,
   String? id,
-}) =>
-    ParagraphNode(
-      id: id ?? const Uuid().v4(),
-      text: text,
-      metadata: {
-        'blockType': verseAttribution,
-        'refText': refText,
-        'book': ref.book,
-        'chapter': ref.chapter,
-        'verseStart': ?ref.verseStart,
-        'verseEnd': ?ref.verseEnd,
-        'styleId': ?styleId,
-      },
-    );
+}) => ParagraphNode(
+  id: id ?? const Uuid().v4(),
+  text: text,
+  metadata: {
+    'blockType': verseAttribution,
+    'refText': refText,
+    'book': ref.book,
+    'chapter': ref.chapter,
+    'verseStart': ?ref.verseStart,
+    'verseEnd': ?ref.verseEnd,
+    'styleId': ?styleId,
+  },
+);
 
 bool _isPlainParagraph(DocumentNode? n) =>
     n is ParagraphNode && (n.getMetadataValue('blockType') ?? paragraphAttribution) == paragraphAttribution;
@@ -110,7 +114,8 @@ class VerseAutoFormatter {
     _declined.add(nodeId);
     final verse = verseNode(ref: c.match.ref, refText: c.refText, text: AttributedText(c.verseText));
     // "Jean 3:16" + Enter: drop the new empty line and write inside the verse.
-    final intoVerse = !c.consumesNext &&
+    final intoVerse =
+        !c.consumesNext &&
         c.verseText.isEmpty &&
         next != null &&
         next.id == caretNodeId &&
@@ -121,7 +126,9 @@ class VerseAutoFormatter {
       if (c.consumesNext || intoVerse) DeleteNodeRequest(nodeId: next!.id),
       if (intoVerse)
         ChangeSelectionRequest(
-          DocumentSelection.collapsed(position: DocumentPosition(nodeId: verse.id, nodePosition: verse.endPosition)),
+          DocumentSelection.collapsed(
+            position: DocumentPosition(nodeId: verse.id, nodePosition: verse.endPosition),
+          ),
           SelectionChangeType.placeCaret,
           SelectionReason.userInteraction,
         ),

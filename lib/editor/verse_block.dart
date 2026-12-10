@@ -55,15 +55,17 @@ class VerseComponentViewModel extends ParagraphComponentViewModel {
   String refLabel;
 
   @override
-  VerseComponentViewModel copy() => internalCopy(VerseComponentViewModel(
-        nodeId: nodeId,
-        text: text.copy(),
-        textStyleBuilder: textStyleBuilder,
-        selectionColor: selectionColor,
-        opacity: opacity,
-        style: style,
-        refLabel: refLabel,
-      )) as VerseComponentViewModel;
+  VerseComponentViewModel copy() => internalCopy(
+    VerseComponentViewModel(
+      nodeId: nodeId,
+      text: text.copy(),
+      textStyleBuilder: textStyleBuilder,
+      selectionColor: selectionColor,
+      opacity: opacity,
+      style: style,
+      refLabel: refLabel,
+    ),
+  ) as VerseComponentViewModel;
 
   @override
   bool operator ==(Object other) =>
@@ -82,7 +84,8 @@ class VerseComponent extends StatefulWidget {
   State<VerseComponent> createState() => _VerseComponentState();
 }
 
-class _VerseComponentState extends State<VerseComponent> with ProxyDocumentComponent<VerseComponent>, ProxyTextComposable {
+class _VerseComponentState extends State<VerseComponent>
+    with ProxyDocumentComponent<VerseComponent>, ProxyTextComposable {
   final _textKey = GlobalKey();
 
   @override
@@ -117,7 +120,9 @@ class _VerseComponentState extends State<VerseComponent> with ProxyDocumentCompo
       child: Stack(
         children: [
           Opacity(opacity: 0, child: editing),
-          IgnorePointer(child: VerseView(style: vm.style, refLabel: vm.refLabel, text: vm.text.toPlainText())),
+          IgnorePointer(
+            child: VerseView(style: vm.style, refLabel: vm.refLabel, text: vm.text.toPlainText()),
+          ),
         ],
       ),
     );

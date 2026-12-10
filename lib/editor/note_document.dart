@@ -28,53 +28,56 @@ final _blockTypes = {
 /// "meta":{..},"indent":n,"done":bool}]}`; `attr` is `{"n":id}` (bold, italics…),
 /// `{"color":argb}`, `{"bg":argb}`, `{"font":family}` or `{"size":px}`.
 String documentToJson(Document doc) => jsonEncode({
-      'v': 1,
-      'nodes': [for (final n in doc) if (n is TextNode) _nodeToJson(n)],
-    });
+  'v': 1,
+  'nodes': [
+    for (final n in doc)
+      if (n is TextNode) _nodeToJson(n),
+  ],
+});
 
 Map<String, Object?> _nodeToJson(TextNode n) => {
-      't': switch (n) {
-        ListItemNode(type: ListItemType.ordered) => 'ol',
-        ListItemNode() => 'ul',
-        TaskNode() => 'task',
-        _ => 'p',
-      },
-      'text': n.text.toPlainText(),
-      'spans': [
-        for (final s in n.text.getAttributionSpansByFilter((_) => true))
-          if (_attrToJson(s.attribution) case final a?) [s.start, s.end, a],
-      ],
-      'meta': {
-        for (final e in n.metadata.entries)
-          if (e.value is Attribution)
-            e.key: (e.value as Attribution).id
-          else if (e.value is String || e.value is num || e.value is bool)
-            e.key: e.value,
-      },
-      'indent': switch (n) {
-        ListItemNode(:final indent) || TaskNode(:final indent) || ParagraphNode(:final indent) => indent,
-        _ => 0,
-      },
-      if (n is TaskNode) 'done': n.isComplete,
-    };
+  't': switch (n) {
+    ListItemNode(type: ListItemType.ordered) => 'ol',
+    ListItemNode() => 'ul',
+    TaskNode() => 'task',
+    _ => 'p',
+  },
+  'text': n.text.toPlainText(),
+  'spans': [
+    for (final s in n.text.getAttributionSpansByFilter((_) => true))
+      if (_attrToJson(s.attribution) case final a?) [s.start, s.end, a],
+  ],
+  'meta': {
+    for (final e in n.metadata.entries)
+      if (e.value is Attribution)
+        e.key: (e.value as Attribution).id
+      else if (e.value is String || e.value is num || e.value is bool)
+        e.key: e.value,
+  },
+  'indent': switch (n) {
+    ListItemNode(:final indent) || TaskNode(:final indent) || ParagraphNode(:final indent) => indent,
+    _ => 0,
+  },
+  if (n is TaskNode) 'done': n.isComplete,
+};
 
 Object? _attrToJson(Attribution a) => switch (a) {
-      ColorAttribution(:final color) => {'color': color.toARGB32()},
-      BackgroundColorAttribution(:final color) => {'bg': color.toARGB32()},
-      FontFamilyAttribution(:final fontFamily) => {'font': fontFamily},
-      FontSizeAttribution(:final fontSize) => {'size': fontSize},
-      NamedAttribution(:final id) => {'n': id},
-      _ => null,
-    };
+  ColorAttribution(:final color) => {'color': color.toARGB32()},
+  BackgroundColorAttribution(:final color) => {'bg': color.toARGB32()},
+  FontFamilyAttribution(:final fontFamily) => {'font': fontFamily},
+  FontSizeAttribution(:final fontSize) => {'size': fontSize},
+  NamedAttribution(:final id) => {'n': id},
+  _ => null,
+};
 
 Attribution? _attrFromJson(Map<String, dynamic> j) => switch (j) {
-      {'color': final int c} => ColorAttribution(Color(c)),
-      {'bg': final int c} => BackgroundColorAttribution(Color(c)),
-      {'font': final String f} => FontFamilyAttribution(f),
-      {'size': final num s} => FontSizeAttribution(s.toDouble()),
-      {'n': final String id} => NamedAttribution(id),
-      _ => null,
-    };
+  {'color': final int c} => ColorAttribution(Color(c)),
+  {'bg': final int c} => BackgroundColorAttribution(Color(c)),
+  {'font': final String f} => FontFamilyAttribution(f),
+  {'size': final num s} => FontSizeAttribution(s.toDouble()),
+  {'n': final String id} => NamedAttribution(id),
+  _ => null,
+};
 
 /// Builds the editor document of a note. Notes saved before the rich editor
 /// (no JSON, or unreadable JSON) open as one paragraph per line of [plainText].
@@ -90,9 +93,9 @@ MutableDocument documentFromNote({String? documentJson, required String plainTex
       // Unreadable JSON: fall back to the plain text, which is always saved too.
     }
   }
-  return MutableDocument(nodes: [
-    for (final line in plainText.split('\n')) ParagraphNode(id: _uuid.v4(), text: AttributedText(line)),
-  ]);
+  return MutableDocument(
+    nodes: [for (final line in plainText.split('\n')) ParagraphNode(id: _uuid.v4(), text: AttributedText(line))],
+  );
 }
 
 DocumentNode _nodeFromJson(Map<String, dynamic> j) {
@@ -109,22 +112,17 @@ DocumentNode _nodeFromJson(Map<String, dynamic> j) {
     'ul' => ListItemNode.unordered(id: id, text: text, indent: indent, metadata: meta),
     'ol' => ListItemNode.ordered(id: id, text: text, indent: indent, metadata: meta),
     'task' => TaskNode(id: id, text: text, isComplete: j['done'] == true, indent: indent, metadata: meta),
-    _ => ParagraphNode(
-        id: id,
-        text: text,
-        indent: indent,
-        metadata: {...meta, 'blockType': ?blockType},
-      ),
+    _ => ParagraphNode(id: id, text: text, indent: indent, metadata: {...meta, 'blockType': ?blockType}),
   };
 }
 
 /// Text used for search and verse detection: one line per block; a verse block
 /// gives its reference line, then its text.
 String plainTextOf(Document doc) => [
-      for (final n in doc)
-        if (n is TextNode)
-          if (n.getMetadataValue('blockType') == verseAttribution)
-            '${n.getMetadataValue('refText') ?? ''}\n${n.text.toPlainText()}'
-          else
-            n.text.toPlainText(),
-    ].join('\n');
+  for (final n in doc)
+    if (n is TextNode)
+      if (n.getMetadataValue('blockType') == verseAttribution)
+        '${n.getMetadataValue('refText') ?? ''}\n${n.text.toPlainText()}'
+      else
+        n.text.toPlainText(),
+].join('\n');

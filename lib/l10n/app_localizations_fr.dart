@@ -159,4 +159,100 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get trashInfo =>
       'Les notes sont supprimées définitivement après 30 jours.';
+
+  @override
+  String get quickTitle => 'Titre';
+
+  @override
+  String get quickSubtitle => 'Sous-titre';
+
+  @override
+  String get quickVerse => 'Verset';
+
+  @override
+  String get quickRevelation => 'Révélation';
+
+  @override
+  String get quickQuote => 'Citation';
+
+  @override
+  String get quickPrayer => 'Prière';
+
+  @override
+  String get myStyles => 'Mes styles';
+
+  @override
+  String get noCustomStyles => 'Aucun style personnel pour l’instant';
+
+  @override
+  String get font => 'Police';
+
+  @override
+  String get textSizeDown => 'Plus petit';
+
+  @override
+  String get textSizeUp => 'Plus grand';
+
+  @override
+  String get bold => 'Gras';
+
+  @override
+  String get italic => 'Italique';
+
+  @override
+  String get underline => 'Souligné';
+
+  @override
+  String get strikethrough => 'Barré';
+
+  @override
+  String get textColor => 'Couleur du texte';
+
+  @override
+  String get highlighter => 'Surligneur';
+
+  @override
+  String get alignment => 'Alignement';
+
+  @override
+  String get alignLeft => 'À gauche';
+
+  @override
+  String get alignCenter => 'Centré';
+
+  @override
+  String get alignRight => 'À droite';
+
+  @override
+  String get bullets => 'Liste à puces';
+
+  @override
+  String get numbers => 'Liste numérotée';
+
+  @override
+  String get checklist => 'Cases à cocher';
+
+  @override
+  String get frame => 'Cadre';
+
+  @override
+  String get effect => 'Effet';
+
+  @override
+  String get effectShadow => 'Ombre';
+
+  @override
+  String get effectGlow => 'Lueur';
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get redo => 'Rétablir';
+
+  @override
+  String get colorNone => 'Aucune';
+
+  @override
+  String get colorCustom => 'Couleur libre';
 }

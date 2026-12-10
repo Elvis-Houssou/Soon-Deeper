@@ -156,4 +156,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trashInfo => 'Notes are deleted permanently after 30 days.';
+
+  @override
+  String get quickTitle => 'Title';
+
+  @override
+  String get quickSubtitle => 'Subtitle';
+
+  @override
+  String get quickVerse => 'Verse';
+
+  @override
+  String get quickRevelation => 'Revelation';
+
+  @override
+  String get quickQuote => 'Quote';
+
+  @override
+  String get quickPrayer => 'Prayer';
+
+  @override
+  String get myStyles => 'My styles';
+
+  @override
+  String get noCustomStyles => 'No custom style yet';
+
+  @override
+  String get font => 'Font';
+
+  @override
+  String get textSizeDown => 'Smaller';
+
+  @override
+  String get textSizeUp => 'Larger';
+
+  @override
+  String get bold => 'Bold';
+
+  @override
+  String get italic => 'Italic';
+
+  @override
+  String get underline => 'Underline';
+
+  @override
+  String get strikethrough => 'Strikethrough';
+
+  @override
+  String get textColor => 'Text color';
+
+  @override
+  String get highlighter => 'Highlighter';
+
+  @override
+  String get alignment => 'Alignment';
+
+  @override
+  String get alignLeft => 'Left';
+
+  @override
+  String get alignCenter => 'Center';
+
+  @override
+  String get alignRight => 'Right';
+
+  @override
+  String get bullets => 'Bulleted list';
+
+  @override
+  String get numbers => 'Numbered list';
+
+  @override
+  String get checklist => 'Checklist';
+
+  @override
+  String get frame => 'Frame';
+
+  @override
+  String get effect => 'Effect';
+
+  @override
+  String get effectShadow => 'Shadow';
+
+  @override
+  String get effectGlow => 'Glow';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get redo => 'Redo';
+
+  @override
+  String get colorNone => 'None';
+
+  @override
+  String get colorCustom => 'Custom color';
 }
