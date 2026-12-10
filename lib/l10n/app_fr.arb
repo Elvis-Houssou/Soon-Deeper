@@ -159,5 +159,18 @@
   "unpinTool": "Retirer des favoris",
   "deleteSelection": "Supprimer la sélection",
   "inkNewerVersion": "Dessin créé par une version plus récente de l'appli",
-  "noteNotFound": "Note introuvable"
+  "noteNotFound": "Note introuvable",
+  "modeInsert": "Insérer",
+  "modePage": "Page",
+  "insertPhoto": "Photo",
+  "insertSticker": "Autocollant",
+  "insertBox": "Encadré",
+  "insertSeparator": "Séparateur",
+  "insertVerse": "Verset",
+  "insertSpeaker": "Orateur",
+  "insertLink": "Lien",
+  "verseReference": "Référence",
+  "photoGallery": "Galerie",
+  "photoCamera": "Appareil photo",
+  "imageMissing": "Image introuvable"
 }

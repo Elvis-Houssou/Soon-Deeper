@@ -48,6 +48,8 @@ dependencies:
   super_editor: ^0.3.0-dev.52
   perfect_freehand: ^2.5.2+1
   path_provider: ^2.1.6
+  image_picker: ^1.2.4
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +71,8 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  assets:
+    - assets/stickers/
   uses-material-design: true
   generate: true
   fonts:

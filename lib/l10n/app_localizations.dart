@@ -886,6 +886,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note not found'**
   String get noteNotFound;
+
+  /// No description provided for @modeInsert.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get modeInsert;
+
+  /// No description provided for @modePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get modePage;
+
+  /// No description provided for @insertPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get insertPhoto;
+
+  /// No description provided for @insertSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticker'**
+  String get insertSticker;
+
+  /// No description provided for @insertBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Box'**
+  String get insertBox;
+
+  /// No description provided for @insertSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'Separator'**
+  String get insertSeparator;
+
+  /// No description provided for @insertVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse'**
+  String get insertVerse;
+
+  /// No description provided for @insertSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker'**
+  String get insertSpeaker;
+
+  /// No description provided for @insertLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get insertLink;
+
+  /// No description provided for @verseReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get verseReference;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get photoGallery;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get photoCamera;
+
+  /// No description provided for @imageMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Image not found'**
+  String get imageMissing;
 }
 
 class _AppLocalizationsDelegate

@@ -414,4 +414,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteNotFound => 'Note not found';
+
+  @override
+  String get modeInsert => 'Insert';
+
+  @override
+  String get modePage => 'Page';
+
+  @override
+  String get insertPhoto => 'Photo';
+
+  @override
+  String get insertSticker => 'Sticker';
+
+  @override
+  String get insertBox => 'Box';
+
+  @override
+  String get insertSeparator => 'Separator';
+
+  @override
+  String get insertVerse => 'Verse';
+
+  @override
+  String get insertSpeaker => 'Speaker';
+
+  @override
+  String get insertLink => 'Link';
+
+  @override
+  String get verseReference => 'Reference';
+
+  @override
+  String get photoGallery => 'Gallery';
+
+  @override
+  String get photoCamera => 'Camera';
+
+  @override
+  String get imageMissing => 'Image not found';
 }

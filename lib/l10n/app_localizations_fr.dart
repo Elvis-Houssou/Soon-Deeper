@@ -418,4 +418,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noteNotFound => 'Note introuvable';
+
+  @override
+  String get modeInsert => 'Insérer';
+
+  @override
+  String get modePage => 'Page';
+
+  @override
+  String get insertPhoto => 'Photo';
+
+  @override
+  String get insertSticker => 'Autocollant';
+
+  @override
+  String get insertBox => 'Encadré';
+
+  @override
+  String get insertSeparator => 'Séparateur';
+
+  @override
+  String get insertVerse => 'Verset';
+
+  @override
+  String get insertSpeaker => 'Orateur';
+
+  @override
+  String get insertLink => 'Lien';
+
+  @override
+  String get verseReference => 'Référence';
+
+  @override
+  String get photoGallery => 'Galerie';
+
+  @override
+  String get photoCamera => 'Appareil photo';
+
+  @override
+  String get imageMissing => 'Image introuvable';
 }

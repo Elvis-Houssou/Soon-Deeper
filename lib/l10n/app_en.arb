@@ -159,5 +159,18 @@
   "unpinTool": "Remove from favorites",
   "deleteSelection": "Delete selection",
   "inkNewerVersion": "Drawing made with a newer version of the app",
-  "noteNotFound": "Note not found"
+  "noteNotFound": "Note not found",
+  "modeInsert": "Insert",
+  "modePage": "Page",
+  "insertPhoto": "Photo",
+  "insertSticker": "Sticker",
+  "insertBox": "Box",
+  "insertSeparator": "Separator",
+  "insertVerse": "Verse",
+  "insertSpeaker": "Speaker",
+  "insertLink": "Link",
+  "verseReference": "Reference",
+  "photoGallery": "Gallery",
+  "photoCamera": "Camera",
+  "imageMissing": "Image not found"
 }

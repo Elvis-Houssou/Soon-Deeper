@@ -25,6 +25,8 @@ import '../ink/ink_model.dart';
 import '../ink/ink_settings.dart';
 import '../ink/ruler.dart';
 import '../ink/stylus_palette.dart';
+import '../insert/insert_palette.dart';
+import '../insert/page_items_view.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 import '../verses/verse_parser.dart';
@@ -35,7 +37,8 @@ import 'note_metadata_sheet.dart';
 import 'paper_background.dart';
 
 /// Texte: typing edits the text; Stylet: the free layer catches pointers.
-enum NoteMode { text, stylus }
+/// Texte: typing; Stylet: ink; Insérer: page items and blocks; Page: background.
+enum NoteMode { text, stylus, insert, page }
 
 class NoteScreen extends ConsumerStatefulWidget {
   const NoteScreen({super.key, required this.noteId, this.isNew = false});
@@ -217,13 +220,16 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   void _setMode(NoteMode m) {
     if (m == _mode) return;
     setState(() => _mode = m);
-    if (m == NoteMode.stylus) {
+    if (m == NoteMode.stylus || m == NoteMode.insert) {
       _bodyFocus.unfocus();
       _stylusFocus.requestFocus();
-    } else {
+    }
+    if (m != NoteMode.stylus) {
       _canvasKey.currentState?.commitLive();
       _ink?.clearSelection();
     }
+    if (m != NoteMode.insert) _ink?.selectItem(null);
+    if (m == NoteMode.text) _bodyFocus.requestFocus();
     _updatePad();
   }
 
@@ -347,6 +353,17 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                             enabled: !_inkLocked,
                             tooltip: _inkLocked ? l.inkNewerVersion : l.modeStylus,
                           ),
+                          ButtonSegment(
+                            value: NoteMode.insert,
+                            icon: const Icon(Icons.add_box_outlined, key: Key('mode-insert')),
+                            enabled: !_inkLocked,
+                            tooltip: _inkLocked ? l.inkNewerVersion : l.modeInsert,
+                          ),
+                          ButtonSegment(
+                            value: NoteMode.page,
+                            icon: const Icon(Icons.wallpaper, key: Key('mode-page')),
+                            tooltip: l.modePage,
+                          ),
                         ],
                         selected: {_mode},
                         onSelectionChanged: (s) => _setMode(s.single),
@@ -356,9 +373,19 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                     Expanded(
                       child: SizedBox(
                         height: 56,
-                        child: _mode == NoteMode.text
-                            ? TextPalette(editor: _ed!, customStyles: customStyles)
-                            : StylusPalette(ink: _ink!),
+                        child: switch (_mode) {
+                          NoteMode.text => TextPalette(editor: _ed!, customStyles: customStyles),
+                          NoteMode.stylus => StylusPalette(ink: _ink!),
+                          NoteMode.insert => InsertPalette(
+                            editor: _ed!,
+                            ink: _ink!,
+                            noteId: widget.noteId,
+                            bodyWidth: _bodyWidth,
+                            scroll: _scroll,
+                            onTextInserted: () => _setMode(NoteMode.text),
+                          ),
+                          NoteMode.page => const SizedBox.shrink(),
+                        },
                       ),
                     ),
                   ],
@@ -392,7 +419,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                       _bodyWidth = box.maxWidth;
                                       return CallbackShortcuts(
                                         bindings: {
-                                          if (_mode == NoteMode.stylus) ...{
+                                          if (_mode == NoteMode.stylus || _mode == NoteMode.insert) ...{
                                             const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () =>
                                                 _ink!.undo(),
                                             const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): () =>
@@ -437,6 +464,15 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                     clearSelectionWhenEditorLosesFocus: false,
                                                     clearSelectionWhenImeConnectionCloses: false,
                                                   ),
+                                                ),
+                                              ),
+                                              Positioned.fill(
+                                                child: PageItemsView(
+                                                  controller: _ink!,
+                                                  scroll: _scroll,
+                                                  width: _bodyWidth,
+                                                  active: _mode == NoteMode.insert,
+                                                  store: ref.read(imageStoreProvider),
                                                 ),
                                               ),
                                               Positioned.fill(

@@ -69,6 +69,19 @@ class SeparatorComponentBuilder implements ComponentBuilder {
   }
 }
 
+/// A separator drawn alone, for menus.
+class SeparatorPreview extends StatelessWidget {
+  const SeparatorPreview({super.key, required this.style});
+
+  final String style;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _SeparatorPainter(style, Theme.of(context).brightness == Brightness.dark ? SdColors.aqua : SdColors.teal),
+    size: const Size(double.infinity, 24),
+  );
+}
+
 class _SeparatorPainter extends CustomPainter {
   _SeparatorPainter(this.style, this.color);
 
