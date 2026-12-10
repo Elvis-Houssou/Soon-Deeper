@@ -13,7 +13,8 @@ ParagraphNode unverseNode(ParagraphNode n, {Attribution blockType = paragraphAtt
   return ParagraphNode(
     id: n.id,
     text: ref.isEmpty ? n.text : AttributedText('$ref ').copyAndAppend(n.text),
-    metadata: {'blockType': blockType},
+    // The user turned the verse off: never auto-convert it back (saved with the note).
+    metadata: {'blockType': blockType, noAutoVerseKey: true},
   );
 }
 

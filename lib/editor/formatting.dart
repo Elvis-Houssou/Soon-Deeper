@@ -1,3 +1,6 @@
+import 'quick_styles.dart';
+import 'note_document.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -102,8 +105,12 @@ void toggleList(Editor ed, ListItemType type) {
         ConvertListItemToParagraphRequest(nodeId: n.id)
       else if (n is ListItemNode)
         ChangeListItemTypeRequest(nodeId: n.id, newType: type)
-      else if (n is ParagraphNode)
+      else if (n is ParagraphNode) ...[
+        // A list item has no metadata: fold the verse reference into the text first.
+        if (n.getMetadataValue('blockType') == verseAttribution)
+          ReplaceNodeRequest(existingNodeId: n.id, newNode: unverseNode(n)),
         ConvertParagraphToListItemRequest(nodeId: n.id, type: type),
+      ],
   ]);
 }
 
@@ -114,8 +121,11 @@ void toggleTodo(Editor ed) {
     for (final n in nodes)
       if (allTasks)
         ConvertTaskToParagraphRequest(nodeId: n.id)
-      else if (n is ParagraphNode)
+      else if (n is ParagraphNode) ...[
+        if (n.getMetadataValue('blockType') == verseAttribution)
+          ReplaceNodeRequest(existingNodeId: n.id, newNode: unverseNode(n)),
         ConvertParagraphToTaskRequest(nodeId: n.id),
+      ],
   ]);
 }
 

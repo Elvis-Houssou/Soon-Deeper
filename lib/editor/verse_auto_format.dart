@@ -73,6 +73,9 @@ ParagraphNode verseNode({
   },
 );
 
+/// Paragraph metadata flag: the user removed the verse style, don't convert again.
+const noAutoVerseKey = 'sdNoAutoVerse';
+
 bool _isPlainParagraph(DocumentNode? n) =>
     n is ParagraphNode && (n.getMetadataValue('blockType') ?? paragraphAttribution) == paragraphAttribution;
 
@@ -82,6 +85,7 @@ bool _isPlainParagraph(DocumentNode? n) =>
 class VerseAutoFormatter {
   VerseAutoFormatter(this.editor) {
     _composer.selectionNotifier.addListener(_onSelection);
+    _doc.addListener(_onDocument);
     _lastNodeId = _composer.selection?.extent.nodeId;
   }
 
@@ -103,7 +107,7 @@ class VerseAutoFormatter {
 
   void _convert(String nodeId, String? caretNodeId) {
     final node = _doc.getNodeById(nodeId);
-    if (!_isPlainParagraph(node)) return;
+    if (!_isPlainParagraph(node) || node!.getMetadataValue(noAutoVerseKey) == true) return;
     final i = _doc.getNodeIndexById(nodeId);
     final next = i + 1 < _doc.nodeCount ? _doc.getNodeAt(i + 1) : null;
     final c = verseConversionFor(
@@ -141,5 +145,53 @@ class VerseAutoFormatter {
     ]);
   }
 
-  void dispose() => _composer.selectionNotifier.removeListener(_onSelection);
+  /// Backspace at the start of a verse makes it a plain paragraph that still
+  /// hides its reference in metadata: put the reference back into the text.
+  void _onDocument(DocumentChangeLog log) {
+    for (final change in log.changes) {
+      if (change is! NodeChangeEvent) continue;
+      final id = change.nodeId;
+      scheduleMicrotask(() => _foldHiddenRef(id));
+    }
+  }
+
+  void _foldHiddenRef(String id) {
+    final n = _doc.getNodeById(id);
+    if (n is! ParagraphNode || n.getMetadataValue('blockType') == verseAttribution) return;
+    final ref = n.getMetadataValue('refText') as String?;
+    if (ref == null) return;
+    final shift = ref.isEmpty ? 0 : ref.length + 1;
+    final ext = _composer.selection?.extent;
+    editor.execute([
+      ReplaceNodeRequest(
+        existingNodeId: id,
+        newNode: ParagraphNode(
+          id: id,
+          text: ref.isEmpty ? n.text : AttributedText('$ref ').copyAndAppend(n.text),
+          metadata: {
+            for (final e in n.metadata.entries)
+              if (!const {'refText', 'book', 'chapter', 'verseStart', 'verseEnd', 'styleId'}.contains(e.key))
+                e.key: e.value,
+            noAutoVerseKey: true,
+          },
+        ),
+      ),
+      if (ext != null && ext.nodeId == id && ext.nodePosition is TextNodePosition)
+        ChangeSelectionRequest(
+          DocumentSelection.collapsed(
+            position: DocumentPosition(
+              nodeId: id,
+              nodePosition: TextNodePosition(offset: (ext.nodePosition as TextNodePosition).offset + shift),
+            ),
+          ),
+          SelectionChangeType.placeCaret,
+          SelectionReason.contentChange,
+        ),
+    ]);
+  }
+
+  void dispose() {
+    _composer.selectionNotifier.removeListener(_onSelection);
+    _doc.removeListener(_onDocument);
+  }
 }

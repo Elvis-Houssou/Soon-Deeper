@@ -1,3 +1,5 @@
+import 'package:soon_deeper/editor/quick_styles.dart';
+import 'package:soon_deeper/editor/formatting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_robots/flutter_test_robots.dart';
 import 'package:material_ui/material_ui.dart';
@@ -124,6 +126,49 @@ void main() {
     expect(t.takeException(), isNull);
     final v = versesIn(t).single as TextNode;
     expect(v.text.toPlainText(), 'Et la paix de Dieu');
+    await unmountApp(t);
+  });
+
+  testWidgets('retour arrière au début d’un verset : la référence revient dans le texte', (t) async {
+    await openNewNote(t);
+    await typeInBody(t, 'Jean 3:16 Car Dieu');
+    await t.pressEnter();
+    await t.pumpAndSettle();
+    final v = versesIn(t).single;
+    await t.placeCaretInParagraph(v.id, 0);
+    await t.pressBackspace();
+    await t.pumpAndSettle();
+    final first = editorOf(t).context.document.first as TextNode;
+    expect(first.getMetadataValue('blockType'), isNot(verseAttribution));
+    expect(first.text.toPlainText(), 'Jean 3:16 Car Dieu');
+    await unmountApp(t);
+  });
+
+  testWidgets('puces sur un verset : la référence reste dans le texte', (t) async {
+    await openNewNote(t);
+    await typeInBody(t, 'Jean 3:16 Car Dieu');
+    await t.pressEnter();
+    await t.pumpAndSettle();
+    final v = versesIn(t).single;
+    await t.placeCaretInParagraph(v.id, 2);
+    toggleList(editorOf(t), ListItemType.unordered);
+    await t.pumpAndSettle();
+    expect((editorOf(t).context.document.first as TextNode).text.toPlainText(), 'Jean 3:16 Car Dieu');
+    await unmountApp(t);
+  });
+
+  testWidgets('style verset retiré : pas reconverti quand le curseur part', (t) async {
+    await openNewNote(t);
+    await typeInBody(t, 'Jean 3:16 Car Dieu');
+    await t.pressEnter();
+    await t.pumpAndSettle();
+    final v = versesIn(t).single;
+    await t.placeCaretInParagraph(v.id, 2);
+    unverse(editorOf(t), v.id);
+    await t.pumpAndSettle();
+    await t.placeCaretInParagraph(editorOf(t).context.document.last.id, 0);
+    await t.pumpAndSettle();
+    expect(versesIn(t), isEmpty);
     await unmountApp(t);
   });
 }
