@@ -121,13 +121,19 @@ class VerseAutoFormatter {
         next.id == caretNodeId &&
         _isPlainParagraph(next) &&
         (next as ParagraphNode).text.isEmpty;
+    // The caret must never stay on the line the verse absorbs: it would point at nothing.
+    final caretInNext = next != null && next.id == caretNodeId && (c.consumesNext || intoVerse);
+    final caretOffset = (_composer.selection?.extent.nodePosition as TextNodePosition?)?.offset ?? 0;
     editor.execute([
       ReplaceNodeRequest(existingNodeId: nodeId, newNode: verse),
       if (c.consumesNext || intoVerse) DeleteNodeRequest(nodeId: next!.id),
-      if (intoVerse)
+      if (caretInNext)
         ChangeSelectionRequest(
           DocumentSelection.collapsed(
-            position: DocumentPosition(nodeId: verse.id, nodePosition: verse.endPosition),
+            position: DocumentPosition(
+              nodeId: verse.id,
+              nodePosition: TextNodePosition(offset: caretOffset.clamp(0, verse.text.length)),
+            ),
           ),
           SelectionChangeType.placeCaret,
           SelectionReason.userInteraction,

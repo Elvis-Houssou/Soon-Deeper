@@ -108,4 +108,22 @@ void main() {
     expect(find.text('Et la paix de Dieu', findRichText: true), findsWidgets);
     await unmountApp(t);
   });
+
+  testWidgets('référence corrigée puis tap sur la ligne suivante : verset sans erreur', (t) async {
+    await openNewNote(t);
+    await typeInBody(t, 'hilippiens 4:7');
+    await t.pressEnter();
+    await t.typeImeText('Et la paix de Dieu');
+    await t.pumpAndSettle();
+    final doc = editorOf(t).context.document;
+    await t.placeCaretInParagraph(doc.first.id, 0);
+    await t.typeImeText('P');
+    await t.pumpAndSettle();
+    await t.placeCaretInParagraph(doc.last.id, 18);
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    final v = versesIn(t).single as TextNode;
+    expect(v.text.toPlainText(), 'Et la paix de Dieu');
+    await unmountApp(t);
+  });
 }
