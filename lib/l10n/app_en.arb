@@ -181,5 +181,12 @@
   "filterCool": "Cool",
   "filterMono": "Black & white",
   "filterSepia": "Sepia",
-  "filterFade": "Faded"
+  "filterFade": "Faded",
+  "paperLined": "Lined",
+  "paperDotted": "Dotted",
+  "paperParchment": "Parchment",
+  "paperAbyss": "Abyss",
+  "paperDawn": "Dawn",
+  "paperPhoto": "My photo",
+  "paperColor": "Solid color"
 }

@@ -1018,6 +1018,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Faded'**
   String get filterFade;
+
+  /// No description provided for @paperLined.
+  ///
+  /// In en, this message translates to:
+  /// **'Lined'**
+  String get paperLined;
+
+  /// No description provided for @paperDotted.
+  ///
+  /// In en, this message translates to:
+  /// **'Dotted'**
+  String get paperDotted;
+
+  /// No description provided for @paperParchment.
+  ///
+  /// In en, this message translates to:
+  /// **'Parchment'**
+  String get paperParchment;
+
+  /// No description provided for @paperAbyss.
+  ///
+  /// In en, this message translates to:
+  /// **'Abyss'**
+  String get paperAbyss;
+
+  /// No description provided for @paperDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get paperDawn;
+
+  /// No description provided for @paperPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'My photo'**
+  String get paperPhoto;
+
+  /// No description provided for @paperColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid color'**
+  String get paperColor;
 }
 
 class _AppLocalizationsDelegate

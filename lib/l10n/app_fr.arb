@@ -25,8 +25,8 @@
   "event": "Événement",
   "eventHint": "Conférence, culte du dimanche…",
   "paper": "Papier",
-  "paperGrid": "Quadrillé",
-  "paperBlank": "Blanc",
+  "paperGrid": "Quadrillée",
+  "paperBlank": "Blanche",
   "add": "Ajouter",
   "newCategory": "Nouvelle catégorie",
   "newTheme": "Nouveau thème",
@@ -181,5 +181,12 @@
   "filterCool": "Froid",
   "filterMono": "Noir et blanc",
   "filterSepia": "Sépia",
-  "filterFade": "Pâli"
+  "filterFade": "Pâli",
+  "paperLined": "Lignée",
+  "paperDotted": "Pointillée",
+  "paperParchment": "Parchemin",
+  "paperAbyss": "Abysse",
+  "paperDawn": "Aube",
+  "paperPhoto": "Ma photo",
+  "paperColor": "Couleur unie"
 }

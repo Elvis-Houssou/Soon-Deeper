@@ -86,10 +86,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paper => 'Papier';
 
   @override
-  String get paperGrid => 'Quadrillé';
+  String get paperGrid => 'Quadrillée';
 
   @override
-  String get paperBlank => 'Blanc';
+  String get paperBlank => 'Blanche';
 
   @override
   String get add => 'Ajouter';
@@ -484,4 +484,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get filterFade => 'Pâli';
+
+  @override
+  String get paperLined => 'Lignée';
+
+  @override
+  String get paperDotted => 'Pointillée';
+
+  @override
+  String get paperParchment => 'Parchemin';
+
+  @override
+  String get paperAbyss => 'Abysse';
+
+  @override
+  String get paperDawn => 'Aube';
+
+  @override
+  String get paperPhoto => 'Ma photo';
+
+  @override
+  String get paperColor => 'Couleur unie';
 }

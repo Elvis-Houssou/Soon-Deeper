@@ -480,4 +480,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterFade => 'Faded';
+
+  @override
+  String get paperLined => 'Lined';
+
+  @override
+  String get paperDotted => 'Dotted';
+
+  @override
+  String get paperParchment => 'Parchment';
+
+  @override
+  String get paperAbyss => 'Abyss';
+
+  @override
+  String get paperDawn => 'Dawn';
+
+  @override
+  String get paperPhoto => 'My photo';
+
+  @override
+  String get paperColor => 'Solid color';
 }

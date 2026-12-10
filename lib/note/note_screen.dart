@@ -34,6 +34,8 @@ import '../verses/verse_ref.dart';
 import '../verses/verse_style.dart';
 import 'note_editor_controller.dart';
 import 'note_metadata_sheet.dart';
+import '../app/theme.dart';
+import 'page_palette.dart';
 import 'paper_background.dart';
 
 /// Texte: typing edits the text; Stylet: the free layer catches pointers.
@@ -274,6 +276,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
       showDragHandle: true,
       builder: (_) => NoteMetadataSheet(noteId: widget.noteId),
     );
+    await _reloadNote();
+  }
+
+  Future<void> _reloadNote() async {
     final n = await _repo.getNote(widget.noteId);
     if (mounted && n != null) setState(() => _note = n);
   }
@@ -281,11 +287,15 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final note = _note;
+    final outer = Theme.of(context);
+    final outerDark = outer.brightness == Brightness.dark;
+    // A fixed-tone background (Abysse, Parchemin…) gets the theme that keeps its text readable.
+    final pageDark = note == null ? outerDark : paperIsDark(note.paper, note.paperColor, outer.brightness);
+    final theme = pageDark == outerDark ? outer : (pageDark ? buildDarkTheme() : buildLightTheme());
     final lang = Localizations.localeOf(context).languageCode;
     final marks = ref.watch(bookmarksProvider).value ?? const [];
     final noteMarks = marks.where((m) => m.noteId == widget.noteId).toList();
-    final note = _note;
     final wide = MediaQuery.sizeOf(context).width >= 840;
     final customStyles = ref.watch(customVerseStylesProvider).value ?? const <VerseStyle>[];
     final defaultStyle = ref.watch(settingsProvider.select((s) => s.defaultVerseStyleId));
@@ -384,7 +394,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                             scroll: _scroll,
                             onTextInserted: () => _setMode(NoteMode.text),
                           ),
-                          NoteMode.page => const SizedBox.shrink(),
+                          NoteMode.page => PagePalette(note: note, onChanged: _reloadNote),
                         },
                       ),
                     ),
@@ -397,6 +407,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                       Expanded(
                         child: PaperBackground(
                           paper: note.paper,
+                          color: note.paperColor,
+                          photo: note.paperPhoto,
+                          store: ref.read(imageStoreProvider),
+                          theme: theme,
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                             child: Column(

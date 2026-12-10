@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/settings.dart';
+import '../note/page_palette.dart' show paperName;
 import '../l10n/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -46,10 +47,29 @@ class SettingsScreen extends ConsumerWidget {
             ('fr', 'Français'),
             ('en', 'English'),
           ], (code) => n.setLocale(code.isEmpty ? null : Locale(code))),
-          section(l.defaultPaper, s.defaultPaper, [
-            (Paper.grid, l.paperGrid),
-            (Paper.blank, l.paperBlank),
-          ], n.setDefaultPaper),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.defaultPaper, style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final p in const [Paper.blank, Paper.grid, Paper.lined, Paper.dotted, Paper.parchment])
+                      ChoiceChip(
+                        key: Key('defaultPaper-${p.name}'),
+                        label: Text(paperName(l, p)),
+                        selected: s.defaultPaper == p,
+                        onSelected: (_) => n.setDefaultPaper(p),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
           ListTile(
             key: const Key('myVerseStyles'),

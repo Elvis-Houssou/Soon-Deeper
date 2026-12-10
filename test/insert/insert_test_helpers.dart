@@ -66,7 +66,7 @@ Future<void> tapWithIo(WidgetTester t, String key) async {
       await Future<void>.delayed(const Duration(milliseconds: 50));
     }
   });
-  await t.pumpAndSettle();
+  await settleIo(t);
 }
 
 InkController inkOf(WidgetTester t) => t.widget<InkCanvas>(find.byType(InkCanvas)).controller;

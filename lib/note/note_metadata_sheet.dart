@@ -2,13 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
-import '../app/settings.dart';
 import '../data/models.dart';
 import '../data/taxonomy_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 
-/// Category, themes, speakers (created on the fly), event and paper.
+/// Category, themes, speakers (created on the fly) and event. The background is in mode Page.
 /// Every change is saved immediately.
 class NoteMetadataSheet extends ConsumerStatefulWidget {
   const NoteMetadataSheet({super.key, required this.noteId});
@@ -194,20 +193,6 @@ class _NoteMetadataSheetState extends ConsumerState<NoteMetadataSheet> {
                 controller: _event,
                 decoration: InputDecoration(hintText: l.eventHint, border: const OutlineInputBorder()),
                 onChanged: (v) => notes.setEventLabel(note.id, v.trim().isEmpty ? null : v.trim()),
-              ),
-            ),
-            section(
-              l.paper,
-              SegmentedButton<Paper>(
-                segments: [
-                  ButtonSegment(value: Paper.grid, label: Text(l.paperGrid), icon: const Icon(Icons.grid_4x4)),
-                  ButtonSegment(value: Paper.blank, label: Text(l.paperBlank), icon: const Icon(Icons.crop_portrait)),
-                ],
-                selected: {note.paper},
-                onSelectionChanged: (s) async {
-                  await notes.setPaper(note.id, s.first);
-                  _reload();
-                },
               ),
             ),
           ],
