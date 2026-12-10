@@ -85,7 +85,19 @@ class Bookmarks extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Notes, Categories, Themes, Speakers, NoteThemes, NoteSpeakers, NoteVerses, Bookmarks])
+/// Custom verse styles; `json` is [VerseStyle.toJson].
+@DataClassName('VerseStyleRow')
+class VerseStyles extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get json => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [Notes, Categories, Themes, Speakers, NoteThemes, NoteSpeakers, NoteVerses, Bookmarks, VerseStyles])
 class AppDatabase extends _$AppDatabase {
   AppDatabase._(super.e);
 
@@ -97,7 +109,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.open() => AppDatabase._(driftDatabase(name: 'soon_deeper'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -108,6 +120,9 @@ class AppDatabase extends _$AppDatabase {
             "CREATE VIRTUAL TABLE notes_fts USING fts5(note_id UNINDEXED, title, plain_text, "
             "tokenize='unicode61 remove_diacritics 2')",
           );
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await m.createTable(verseStyles);
         },
         beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
       );
