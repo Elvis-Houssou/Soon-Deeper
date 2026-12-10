@@ -880,6 +880,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drawing made with a newer version of the app'**
   String get inkNewerVersion;
+
+  /// No description provided for @noteNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Note not found'**
+  String get noteNotFound;
 }
 
 class _AppLocalizationsDelegate

@@ -158,5 +158,6 @@
   "pinTool": "Pin tool",
   "unpinTool": "Remove from favorites",
   "deleteSelection": "Delete selection",
-  "inkNewerVersion": "Drawing made with a newer version of the app"
+  "inkNewerVersion": "Drawing made with a newer version of the app",
+  "noteNotFound": "Note not found"
 }

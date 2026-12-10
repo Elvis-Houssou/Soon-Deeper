@@ -35,6 +35,7 @@ class NoteDetail {
     this.documentJson,
     this.inkJson,
     required this.paper,
+    this.trashed = false,
     this.paperColor,
     this.paperPhoto,
     this.categoryId,
@@ -51,6 +52,9 @@ class NoteDetail {
   final String? documentJson;
   final String? inkJson;
   final Paper paper;
+
+  /// In the trash (links to it show "note not found").
+  final bool trashed;
 
   /// Set when [paper] is [Paper.color].
   final Color? paperColor;

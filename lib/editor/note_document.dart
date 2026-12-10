@@ -10,6 +10,17 @@ const verseAttribution = NamedAttribution('verse');
 
 const _uuid = Uuid();
 
+/// Links between notes: `soondeeper://note/<id>`.
+const noteLinkScheme = 'soondeeper';
+
+String noteLinkUrl(String noteId) => '$noteLinkScheme://note/$noteId';
+
+String? noteIdFromLink(String url) {
+  final u = Uri.tryParse(url);
+  if (u == null || u.scheme != noteLinkScheme || u.host != 'note' || u.pathSegments.length != 1) return null;
+  return u.pathSegments.single;
+}
+
 /// Block types a paragraph can carry, by id.
 final _blockTypes = {
   for (final a in [
@@ -17,6 +28,9 @@ final _blockTypes = {
     header1Attribution,
     header2Attribution,
     header3Attribution,
+    header4Attribution,
+    header5Attribution,
+    header6Attribution,
     blockquoteAttribution,
     verseAttribution,
   ])
@@ -26,12 +40,16 @@ final _blockTypes = {
 /// Note document stored in `notes.documentJson`. Format (version 1):
 /// `{"v":1,"nodes":[{"t":"p|ul|ol|task","text":..,"spans":[[start,end,attr]],
 /// "meta":{..},"indent":n,"done":bool}]}`; `attr` is `{"n":id}` (bold, italics…),
-/// `{"color":argb}`, `{"bg":argb}`, `{"font":family}` or `{"size":px}`.
+/// `{"color":argb}`, `{"bg":argb}`, `{"font":family}`, `{"size":px}` or `{"link":url}`.
+/// A separator is `{"t":"hr","sep":"line|dots|ornament|wave"}`.
 String documentToJson(Document doc) => jsonEncode({
   'v': 1,
   'nodes': [
     for (final n in doc)
-      if (n is TextNode) _nodeToJson(n),
+      if (n is TextNode)
+        _nodeToJson(n)
+      else if (n is HorizontalRuleNode)
+        {'t': 'hr', 'sep': n.getMetadataValue('sepStyle') ?? 'line'},
   ],
 });
 
@@ -66,6 +84,7 @@ Object? _attrToJson(Attribution a) => switch (a) {
   BackgroundColorAttribution(:final color) => {'bg': color.toARGB32()},
   FontFamilyAttribution(:final fontFamily) => {'font': fontFamily},
   FontSizeAttribution(:final fontSize) => {'size': fontSize},
+  LinkAttribution(:final plainTextUri) => {'link': plainTextUri},
   NamedAttribution(:final id) => {'n': id},
   _ => null,
 };
@@ -75,6 +94,7 @@ Attribution? _attrFromJson(Map<String, dynamic> j) => switch (j) {
   {'bg': final int c} => BackgroundColorAttribution(Color(c)),
   {'font': final String f} => FontFamilyAttribution(f),
   {'size': final num s} => FontSizeAttribution(s.toDouble()),
+  {'link': final String url} => LinkAttribution.fromUri(Uri.parse(url)),
   {'n': final String id} => NamedAttribution(id),
   _ => null,
 };
@@ -99,6 +119,7 @@ MutableDocument documentFromNote({String? documentJson, required String plainTex
 }
 
 DocumentNode _nodeFromJson(Map<String, dynamic> j) {
+  if (j['t'] == 'hr') return HorizontalRuleNode(id: _uuid.v4(), metadata: {'sepStyle': j['sep'] as String? ?? 'line'});
   final text = AttributedText(j['text'] as String? ?? '');
   for (final s in (j['spans'] as List? ?? const [])) {
     final a = _attrFromJson((s as List)[2] as Map<String, dynamic>);

@@ -15,6 +15,7 @@ import '../editor/editor_style.dart';
 import '../editor/block_effects.dart';
 import '../editor/element_panel.dart';
 import '../editor/note_document.dart';
+import '../editor/separator_block.dart';
 import '../editor/text_palette.dart';
 import '../editor/verse_auto_format.dart';
 import '../editor/verse_block.dart';
@@ -77,6 +78,9 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   NoteDetail? _note;
   List<VerseRef> _verses = const [];
 
+  /// Note the caret's link points to, if any.
+  String? _linkNoteId;
+
   // Desktop window close can skip inactive/paused: save before exiting.
   late final _exitListener = AppLifecycleListener(
     onExitRequested: () async {
@@ -135,6 +139,18 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final node = id == null ? null : _doc?.getNodeById(id);
     final verseId = node?.getMetadataValue('blockType') == verseAttribution ? id : null;
     if (verseId != _verseNodeId && mounted) setState(() => _verseNodeId = verseId);
+    String? link;
+    final pos = _composer.selection?.extent.nodePosition;
+    if (node is TextNode && pos is TextNodePosition) {
+      // The caret right after a link's last letter is still "in" it.
+      for (final o in {pos.offset, pos.offset - 1}) {
+        if (o < 0 || o >= node.text.length) continue;
+        for (final a in node.text.getAllAttributionsAt(o)) {
+          if (a is LinkAttribution) link ??= noteIdFromLink(a.plainTextUri);
+        }
+      }
+    }
+    if (link != _linkNoteId && mounted) setState(() => _linkNoteId = link);
   }
 
   Future<void> _openVersePanel() => showModalBottomSheet<void>(
@@ -401,6 +417,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                   editor: _ed!,
                                                   focusNode: _bodyFocus,
                                                   scrollController: _scroll,
+                                                  // One IME role per note: a linked note opens over this one.
+                                                  inputRole: 'note-${widget.noteId}',
                                                   autofocus: widget.isNew,
                                                   stylesheet: noteStylesheet(
                                                     theme,
@@ -410,6 +428,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                   componentBuilders: [
                                                     VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
                                                     const BoxedParagraphComponentBuilder(),
+                                                    const SeparatorComponentBuilder(),
                                                     ...defaultComponentBuilders,
                                                   ],
                                                   selectionStyle: noteSelectionStyle(theme),
@@ -443,7 +462,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                     },
                                   ),
                                 ),
-                                if (_verses.isNotEmpty)
+                                if (_verses.isNotEmpty || _linkNoteId != null)
                                   SafeArea(
                                     top: false,
                                     child: SizedBox(
@@ -452,6 +471,30 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                         scrollDirection: Axis.horizontal,
                                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                         children: [
+                                          if (_linkNoteId case final target?)
+                                            Padding(
+                                              padding: const EdgeInsets.only(right: 6),
+                                              child: FutureBuilder(
+                                                key: ValueKey(target),
+                                                future: _repo.getNote(target),
+                                                builder: (context, snap) {
+                                                  final n = snap.data;
+                                                  final found = n != null && !n.trashed;
+                                                  return ActionChip(
+                                                    key: const Key('openLink'),
+                                                    avatar: const Icon(Icons.link, size: 18),
+                                                    label: Text(
+                                                      !snap.hasData && snap.connectionState != ConnectionState.done
+                                                          ? '…'
+                                                          : found
+                                                          ? (n.title.isEmpty ? l.untitled : n.title)
+                                                          : l.noteNotFound,
+                                                    ),
+                                                    onPressed: found ? () => context.push('/note/$target') : null,
+                                                  );
+                                                },
+                                              ),
+                                            ),
                                           for (final v in _verses)
                                             Padding(
                                               padding: const EdgeInsets.only(right: 6),

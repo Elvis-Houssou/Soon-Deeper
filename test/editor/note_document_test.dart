@@ -6,6 +6,28 @@ import 'package:super_editor/super_editor.dart';
 List<String> texts(Document d) => [for (final n in d) (n as TextNode).text.toPlainText()];
 
 void main() {
+  test('séparateur, lien, titre 5 : aller-retour', () {
+    final link = AttributedText('voir ici la suite')
+      ..addAttribution(LinkAttribution.fromUri(Uri.parse(noteLinkUrl('n1'))), const SpanRange(0, 7));
+    final d = MutableDocument(
+      nodes: [
+        HorizontalRuleNode(id: 'h', metadata: {'sepStyle': 'ornament'}),
+        ParagraphNode(id: 'l', text: link),
+        ParagraphNode(id: 't', text: AttributedText('Petit titre'), metadata: {'blockType': header5Attribution}),
+      ],
+    );
+    final back = documentFromNote(documentJson: documentToJson(d), plainText: '');
+    final hr = back.first as HorizontalRuleNode;
+    expect(hr.getMetadataValue('sepStyle'), 'ornament');
+    final spans = (back.getNodeAt(1) as TextNode).text.getAttributionSpansByFilter((a) => a is LinkAttribution);
+    expect(spans.single.start, 0);
+    expect(spans.single.end, 7);
+    final url = (spans.single.attribution as LinkAttribution).plainTextUri;
+    expect(noteIdFromLink(url), 'n1');
+    expect(back.getNodeAt(2)!.getMetadataValue('blockType'), header5Attribution);
+    expect(noteIdFromLink('https://exemple.org'), isNull);
+  });
+
   test('ancienne note sans JSON : un paragraphe par ligne', () {
     final d = documentFromNote(documentJson: null, plainText: 'Ligne 1\n\nLigne 3');
     expect(texts(d), ['Ligne 1', '', 'Ligne 3']);

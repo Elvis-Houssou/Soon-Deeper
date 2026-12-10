@@ -415,4 +415,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get inkNewerVersion =>
       'Dessin créé par une version plus récente de l\'appli';
+
+  @override
+  String get noteNotFound => 'Note introuvable';
 }

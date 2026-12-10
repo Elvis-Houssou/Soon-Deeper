@@ -46,6 +46,7 @@ class NoteRepository {
       paper: Paper.values.asNameMap()[n.paper] ?? Paper.grid,
       paperColor: n.paperColor == null ? null : Color(n.paperColor!),
       paperPhoto: n.paperPhoto,
+      trashed: n.trashedAt != null,
       categoryId: n.categoryId,
       eventLabel: n.eventLabel,
       themeIds: themeIds,

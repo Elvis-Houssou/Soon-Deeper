@@ -411,4 +411,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inkNewerVersion => 'Drawing made with a newer version of the app';
+
+  @override
+  String get noteNotFound => 'Note not found';
 }
