@@ -54,4 +54,17 @@ void main() {
     await t.pump();
     expect((await searchIn(app, 'Psaume')).length, 1);
   });
+
+  testWidgets('les puces de versets restent au-dessus du clavier', (t) async {
+    final app = testApp(locale: const Locale('fr'));
+    final id = await seedNote(app, title: 'Paix', plainText: 'Philippiens 4:7');
+    await t.pumpWidget(app);
+    await openNote(t, id);
+    t.view.viewInsets = const FakeViewPadding(bottom: 300);
+    addTearDown(t.view.reset);
+    await t.pumpAndSettle();
+    final chip = t.getRect(find.widgetWithText(ActionChip, 'Philippiens 4:7'));
+    final screenH = t.view.physicalSize.height / t.view.devicePixelRatio;
+    expect(chip.bottom, lessThanOrEqualTo(screenH - 300 / t.view.devicePixelRatio));
+  });
 }
