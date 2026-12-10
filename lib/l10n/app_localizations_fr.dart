@@ -457,4 +457,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get imageMissing => 'Image introuvable';
+
+  @override
+  String get itemDelete => 'Supprimer l\'objet';
+
+  @override
+  String get itemCrop => 'Recadrer';
+
+  @override
+  String get cropReset => 'Image entière';
+
+  @override
+  String get filterNone => 'Original';
+
+  @override
+  String get filterWarm => 'Chaud';
+
+  @override
+  String get filterCool => 'Froid';
+
+  @override
+  String get filterMono => 'Noir et blanc';
+
+  @override
+  String get filterSepia => 'Sépia';
+
+  @override
+  String get filterFade => 'Pâli';
 }

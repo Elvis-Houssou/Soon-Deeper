@@ -172,5 +172,14 @@
   "verseReference": "Référence",
   "photoGallery": "Galerie",
   "photoCamera": "Appareil photo",
-  "imageMissing": "Image introuvable"
+  "imageMissing": "Image introuvable",
+  "itemDelete": "Supprimer l'objet",
+  "itemCrop": "Recadrer",
+  "cropReset": "Image entière",
+  "filterNone": "Original",
+  "filterWarm": "Chaud",
+  "filterCool": "Froid",
+  "filterMono": "Noir et blanc",
+  "filterSepia": "Sépia",
+  "filterFade": "Pâli"
 }

@@ -18,7 +18,9 @@ import '../ink/ink_model.dart';
 import '../l10n/app_localizations.dart';
 import '../verses/verse_parser.dart';
 import '../verses/verse_ref.dart';
+import 'crop_dialog.dart';
 import 'note_link_picker.dart';
+import 'page_items_view.dart';
 import 'sticker_picker.dart';
 
 /// Returns the path of a picked image file, or null.
@@ -77,6 +79,15 @@ VerseMatch? _wholeRef(String text) {
   return findVerseRefs(t).where((m) => m.start == 0 && m.end == t.length).firstOrNull;
 }
 
+String filterName(AppLocalizations l, ImageFilterKind f) => switch (f) {
+  ImageFilterKind.none => l.filterNone,
+  ImageFilterKind.warm => l.filterWarm,
+  ImageFilterKind.cool => l.filterCool,
+  ImageFilterKind.mono => l.filterMono,
+  ImageFilterKind.sepia => l.filterSepia,
+  ImageFilterKind.fade => l.filterFade,
+};
+
 /// The "＋ Insérer" palette (mockup §3).
 class InsertPalette extends ConsumerWidget {
   const InsertPalette({
@@ -103,7 +114,7 @@ class InsertPalette extends ConsumerWidget {
   /// Places an item of [size] (view px) at the top center of the visible page.
   void _place(PageItemKind kind, String ref, Size size) {
     final s = _scale;
-    final top = (scroll.hasClients ? scroll.offset : 0.0) + 24;
+    final top = (scroll.hasClients ? scroll.offset : 0.0) + 72; // room for the rotate handle above
     final view = Rect.fromLTWH((bodyWidth - size.width) / 2, top, size.width, size.height);
     ink.addItem(
       PageItem(
@@ -285,45 +296,126 @@ class InsertPalette extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 2),
       child: TextButton.icon(key: Key(key), icon: Icon(icon), label: Text(label), onPressed: onTap),
     );
-    return SingleChildScrollView(
-      key: const Key('insertPalette'),
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      child: Row(
-        children: [
-          button('insert-photo', Icons.add_photo_alternate_outlined, l.insertPhoto, () => _photo(context, ref)),
-          button('insert-sticker', Icons.emoji_symbols_outlined, l.insertSticker, () async {
-            final id = await pickSticker(context);
-            if (id != null) _place(PageItemKind.sticker, id, const Size(96, 96));
-          }),
-          button('insert-box', Icons.crop_square, l.insertBox, () {
-            final p = _paragraph('', {'sdFrame': true});
-            _insertBlocks([p], caretIn: p);
-          }),
-          PopupMenuButton<String>(
-            tooltip: l.insertSeparator,
-            onSelected: (style) {
-              final p = _paragraph();
-              _insertBlocks([
-                HorizontalRuleNode(id: const Uuid().v4(), metadata: {'sepStyle': style}),
-                p,
-              ], caretIn: p);
-            },
-            itemBuilder: (_) => [
-              for (final s in separatorStyles)
-                PopupMenuItem(
-                  key: Key('separator-$s'),
-                  value: s,
-                  child: SizedBox(width: 160, child: SeparatorPreview(style: s)),
-                ),
-            ],
-            child: IgnorePointer(child: button('insert-separator', Icons.horizontal_rule, l.insertSeparator, () {})),
-          ),
-          button('insert-verse', Icons.menu_book_outlined, l.insertVerse, () => _verse(context)),
-          button('insert-speaker', Icons.mic_none, l.insertSpeaker, () => _speaker(context, ref)),
-          button('insert-link', Icons.link, l.insertLink, () => _link(context, ref)),
-        ],
+    return ListenableBuilder(
+      listenable: ink,
+      builder: (context, _) => SingleChildScrollView(
+        key: const Key('insertPalette'),
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Row(
+          children: [
+            ..._itemActions(context, ref),
+            button('insert-photo', Icons.add_photo_alternate_outlined, l.insertPhoto, () => _photo(context, ref)),
+            button('insert-sticker', Icons.emoji_symbols_outlined, l.insertSticker, () async {
+              final id = await pickSticker(context);
+              if (id != null) _place(PageItemKind.sticker, id, const Size(96, 96));
+            }),
+            button('insert-box', Icons.crop_square, l.insertBox, () {
+              final p = _paragraph('', {'sdFrame': true});
+              _insertBlocks([p], caretIn: p);
+            }),
+            PopupMenuButton<String>(
+              tooltip: l.insertSeparator,
+              onSelected: (style) {
+                final p = _paragraph();
+                _insertBlocks([
+                  HorizontalRuleNode(id: const Uuid().v4(), metadata: {'sepStyle': style}),
+                  p,
+                ], caretIn: p);
+              },
+              itemBuilder: (_) => [
+                for (final s in separatorStyles)
+                  PopupMenuItem(
+                    key: Key('separator-$s'),
+                    value: s,
+                    child: SizedBox(width: 160, child: SeparatorPreview(style: s)),
+                  ),
+              ],
+              child: IgnorePointer(child: button('insert-separator', Icons.horizontal_rule, l.insertSeparator, () {})),
+            ),
+            button('insert-verse', Icons.menu_book_outlined, l.insertVerse, () => _verse(context)),
+            button('insert-speaker', Icons.mic_none, l.insertSpeaker, () => _speaker(context, ref)),
+            button('insert-link', Icons.link, l.insertLink, () => _link(context, ref)),
+          ],
+        ),
       ),
     );
+  }
+
+  /// Delete, crop and filters of the selected item, before the insert buttons.
+  List<Widget> _itemActions(BuildContext context, WidgetRef ref) {
+    final item = ink.layer.items.where((i) => i.id == ink.selectedItemId).firstOrNull;
+    if (item == null) return const [];
+    final l = AppLocalizations.of(context);
+    final store = ref.read(imageStoreProvider);
+    final image = item.kind == PageItemKind.image;
+    return [
+      IconButton(
+        key: const Key('itemDelete'),
+        tooltip: l.itemDelete,
+        icon: const Icon(Icons.delete_outline),
+        onPressed: () => ink.removeItem(item.id),
+      ),
+      if (image && store.fileFor(item.ref).existsSync()) ...[
+        IconButton(
+          key: const Key('itemCrop'),
+          tooltip: l.itemCrop,
+          icon: const Icon(Icons.crop),
+          onPressed: () async {
+            // Whole image's aspect, from the displayed part and the crop.
+            final aspect = (item.rect.width / item.crop.width) / (item.rect.height / item.crop.height);
+            final crop = await showCropDialog(
+              context,
+              file: store.fileFor(item.ref),
+              aspect: aspect,
+              initial: item.crop,
+            );
+            if (crop == null || crop == item.crop) return;
+            // The item keeps its scale: its frame follows the new visible part.
+            final full = Size(item.rect.width / item.crop.width, item.rect.height / item.crop.height);
+            ink.updateItem(
+              item.copyWith(
+                crop: crop,
+                rect: Rect.fromLTWH(
+                  item.rect.left + (crop.left - item.crop.left) * full.width,
+                  item.rect.top + (crop.top - item.crop.top) * full.height,
+                  crop.width * full.width,
+                  crop.height * full.height,
+                ),
+              ),
+            );
+          },
+        ),
+        for (final f in ImageFilterKind.values)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Tooltip(
+              message: filterName(l, f),
+              child: InkWell(
+                key: Key('filter-${f.name}'),
+                borderRadius: BorderRadius.circular(6),
+                onTap: () => ink.updateItem(item.copyWith(filter: f)),
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: item.filter == f ? Theme.of(context).colorScheme.primary : Colors.transparent,
+                      width: 2,
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: PageItemContent(
+                    item: item.copyWith(filter: f, rotation: 0),
+                    store: store,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+      const SizedBox(height: 32, child: VerticalDivider(width: 16)),
+    ];
   }
 }

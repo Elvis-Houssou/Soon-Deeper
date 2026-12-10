@@ -453,4 +453,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imageMissing => 'Image not found';
+
+  @override
+  String get itemDelete => 'Delete item';
+
+  @override
+  String get itemCrop => 'Crop';
+
+  @override
+  String get cropReset => 'Whole image';
+
+  @override
+  String get filterNone => 'Original';
+
+  @override
+  String get filterWarm => 'Warm';
+
+  @override
+  String get filterCool => 'Cool';
+
+  @override
+  String get filterMono => 'Black & white';
+
+  @override
+  String get filterSepia => 'Sepia';
+
+  @override
+  String get filterFade => 'Faded';
 }

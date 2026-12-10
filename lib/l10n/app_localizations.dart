@@ -964,6 +964,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image not found'**
   String get imageMissing;
+
+  /// No description provided for @itemDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get itemDelete;
+
+  /// No description provided for @itemCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get itemCrop;
+
+  /// No description provided for @cropReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole image'**
+  String get cropReset;
+
+  /// No description provided for @filterNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get filterNone;
+
+  /// No description provided for @filterWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get filterWarm;
+
+  /// No description provided for @filterCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool'**
+  String get filterCool;
+
+  /// No description provided for @filterMono.
+  ///
+  /// In en, this message translates to:
+  /// **'Black & white'**
+  String get filterMono;
+
+  /// No description provided for @filterSepia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sepia'**
+  String get filterSepia;
+
+  /// No description provided for @filterFade.
+  ///
+  /// In en, this message translates to:
+  /// **'Faded'**
+  String get filterFade;
 }
 
 class _AppLocalizationsDelegate

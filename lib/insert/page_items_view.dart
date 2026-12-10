@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,7 +12,9 @@ import 'image_filters.dart';
 
 /// Photos and stickers of the free layer, under the ink and over the text.
 /// Anchored to the page: they follow the note's scroll and the ink scale.
-class PageItemsView extends StatelessWidget {
+/// In insert mode ([active]) a tap selects an item; a drag moves it; its
+/// handles resize it (ratio kept) and rotate it. Each gesture is one undo step.
+class PageItemsView extends StatefulWidget {
   const PageItemsView({
     super.key,
     required this.controller,
@@ -24,36 +29,137 @@ class PageItemsView extends StatelessWidget {
 
   /// Width of the note body, for the ink scale.
   final double width;
-
-  /// Insert mode: items can be selected and edited.
   final bool active;
   final ImageStore store;
 
   @override
+  State<PageItemsView> createState() => _PageItemsViewState();
+}
+
+class _PageItemsViewState extends State<PageItemsView> {
+  static const _handle = 28.0, _rotateGap = 32.0, _minSize = 24.0;
+
+  InkController get _c => widget.controller;
+
+  // Gesture start state.
+  PageItem? _start;
+  Offset _down = Offset.zero;
+
+  double get _scale => inkScale(_c.layer, widget.width);
+  double get _dy => widget.scroll.hasClients ? widget.scroll.offset : 0.0;
+
+  Rect _view(PageItem i) {
+    final s = _scale;
+    return Rect.fromLTWH(i.rect.left * s, i.rect.top * s - _dy, i.rect.width * s, i.rect.height * s);
+  }
+
+  static Offset _rotate(Offset v, double a) =>
+      Offset(v.dx * math.cos(a) - v.dy * math.sin(a), v.dx * math.sin(a) + v.dy * math.cos(a));
+
+  void _begin(PageItem i, Offset global) {
+    _c.selectItem(i.id);
+    _start = i;
+    _down = global;
+    _c.beginTransform();
+  }
+
+  void _end() {
+    if (_start == null) return;
+    _start = null;
+    _c.endTransform();
+  }
+
+  void _move(Offset global) {
+    final st = _start!;
+    _c.updateItem(st.copyWith(rect: st.rect.shift((global - _down) / _scale)));
+  }
+
+  void _resize(Offset global) {
+    final st = _start!;
+    // Drag in the item's own (unrotated) axes; the larger axis drives the size.
+    final d = _rotate(global - _down, -st.rotation) / _scale;
+    final ratio = st.rect.height / st.rect.width;
+    final grow = d.dx.abs() >= (d.dy / ratio).abs() ? d.dx : d.dy / ratio;
+    final w = math.max(_minSize / _scale, st.rect.width + grow);
+    _c.updateItem(st.copyWith(rect: Rect.fromLTWH(st.rect.left, st.rect.top, w, w * ratio)));
+  }
+
+  void _turn(Offset global, Offset center) {
+    final st = _start!;
+    final a = (global - center).direction - (_down - center).direction;
+    _c.updateItem(st.copyWith(rotation: st.rotation + a));
+  }
+
+  @override
   Widget build(BuildContext context) => IgnorePointer(
-    ignoring: !active,
+    ignoring: !widget.active,
     child: ListenableBuilder(
-      listenable: Listenable.merge([controller, scroll]),
+      listenable: Listenable.merge([_c, widget.scroll]),
       builder: (context, _) {
-        final layer = controller.layer;
-        final s = inkScale(layer, width);
-        final dy = scroll.hasClients ? scroll.offset : 0.0;
+        final accent = Theme.of(context).colorScheme.primary;
+        final sel = widget.active ? _c.layer.items.where((i) => i.id == _c.selectedItemId).firstOrNull : null;
+        RenderBox? box() => context.findRenderObject() as RenderBox?;
         return ClipRect(
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              for (final i in layer.items)
-                Positioned(
+              if (widget.active)
+                Positioned.fill(
+                  child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => _c.selectItem(null)),
+                ),
+              for (final i in _c.layer.items)
+                Positioned.fromRect(
                   key: Key('item-${i.id}'),
-                  left: i.rect.left * s,
-                  top: i.rect.top * s - dy,
-                  width: i.rect.width * s,
-                  height: i.rect.height * s,
-                  child: Transform.rotate(
-                    angle: i.rotation,
-                    child: PageItemContent(item: i, store: store),
+                  rect: _view(i),
+                  child: GestureDetector(
+                    dragStartBehavior: DragStartBehavior.down,
+                    onTap: () => _c.selectItem(i.id),
+                    onPanStart: (d) => _begin(i, d.globalPosition),
+                    onPanUpdate: (d) => _move(d.globalPosition),
+                    onPanEnd: (_) => _end(),
+                    onPanCancel: _end,
+                    child: Transform.rotate(
+                      angle: i.rotation,
+                      child: DecoratedBox(
+                        position: DecorationPosition.foreground,
+                        decoration: BoxDecoration(border: sel?.id == i.id ? Border.all(color: accent, width: 2) : null),
+                        child: PageItemContent(item: i, store: widget.store),
+                      ),
+                    ),
                   ),
                 ),
+              if (sel != null)
+                ...() {
+                  final r = _view(sel);
+                  final c = r.center;
+                  final corner = c + _rotate(Offset(r.width / 2, r.height / 2), sel.rotation);
+                  final top = c + _rotate(Offset(0, -r.height / 2 - _rotateGap), sel.rotation);
+                  Widget handle(String key, Offset at, IconData icon, GestureDragUpdateCallback onUpdate) => Positioned(
+                    left: at.dx - _handle / 2,
+                    top: at.dy - _handle / 2,
+                    width: _handle,
+                    height: _handle,
+                    child: GestureDetector(
+                      key: Key(key),
+                      dragStartBehavior: DragStartBehavior.down,
+                      onPanStart: (d) => _begin(sel, d.globalPosition),
+                      onPanUpdate: onUpdate,
+                      onPanEnd: (_) => _end(),
+                      onPanCancel: _end,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+                        child: Icon(icon, size: 16, color: Colors.white),
+                      ),
+                    ),
+                  );
+                  return [
+                    handle('itemResize', corner, Icons.open_in_full, (d) => _resize(d.globalPosition)),
+                    handle('itemRotate', top, Icons.rotate_right, (d) {
+                      final center = box()?.localToGlobal(_view(_start ?? sel).center) ?? Offset.zero;
+                      _turn(d.globalPosition, center);
+                    }),
+                  ];
+                }(),
             ],
           ),
         );

@@ -172,5 +172,14 @@
   "verseReference": "Reference",
   "photoGallery": "Gallery",
   "photoCamera": "Camera",
-  "imageMissing": "Image not found"
+  "imageMissing": "Image not found",
+  "itemDelete": "Delete item",
+  "itemCrop": "Crop",
+  "cropReset": "Whole image",
+  "filterNone": "Original",
+  "filterWarm": "Warm",
+  "filterCool": "Cool",
+  "filterMono": "Black & white",
+  "filterSepia": "Sepia",
+  "filterFade": "Faded"
 }
