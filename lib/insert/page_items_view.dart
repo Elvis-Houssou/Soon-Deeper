@@ -252,12 +252,17 @@ class _Missing extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       alignment: Alignment.center,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.broken_image_outlined, color: scheme.onSurfaceVariant),
-          Text(AppLocalizations.of(context).imageMissing, style: TextStyle(color: scheme.onSurfaceVariant)),
-        ],
+      padding: const EdgeInsets.all(2),
+      // Shrinks to fit a tiny item instead of overflowing.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.broken_image_outlined, color: scheme.onSurfaceVariant),
+            Text(AppLocalizations.of(context).imageMissing, style: TextStyle(color: scheme.onSurfaceVariant)),
+          ],
+        ),
       ),
     );
   }
