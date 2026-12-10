@@ -505,4 +505,114 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paperColor => 'Couleur unie';
+
+  @override
+  String get backupSection => 'Sauvegarde';
+
+  @override
+  String get backupCreate => 'Créer une sauvegarde';
+
+  @override
+  String get backupRestore => 'Restaurer une sauvegarde';
+
+  @override
+  String get backupFileStem => 'sauvegarde';
+
+  @override
+  String get backupSaved => 'Sauvegarde enregistrée';
+
+  @override
+  String get backupRestoreConfirm =>
+      'Les notes de la sauvegarde seront ajoutées. Aucune note de cet appareil ne sera supprimée.';
+
+  @override
+  String get backupRestoreAction => 'Restaurer';
+
+  @override
+  String backupRestored(int added, int updated) {
+    String _temp0 = intl.Intl.pluralLogic(
+      added,
+      locale: localeName,
+      other: '$added ajoutées',
+      one: '1 ajoutée',
+      zero: '0 ajoutée',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated mises à jour',
+      one: '1 mise à jour',
+      zero: '0 mise à jour',
+    );
+    return 'Restauration terminée : $_temp0, $_temp1';
+  }
+
+  @override
+  String get backupNewer =>
+      'Cette sauvegarde vient d\'une version plus récente de Soon Deeper. Mettez l\'application à jour.';
+
+  @override
+  String get backupNotABackup =>
+      'Ce fichier n\'est pas une sauvegarde Soon Deeper.';
+
+  @override
+  String get backupDamaged =>
+      'Cette sauvegarde est abîmée. Rien n\'a été modifié.';
+
+  @override
+  String get exportPdf => 'Exporter en PDF';
+
+  @override
+  String get exportNotebook => 'Exporter ce carnet en PDF';
+
+  @override
+  String get exportStart => 'Exporter';
+
+  @override
+  String get exportPaperLetter => 'Lettre';
+
+  @override
+  String exportProgress(int index, int count) {
+    return 'Note $index sur $count';
+  }
+
+  @override
+  String get exportImagesHint =>
+      'Les pages sont enregistrées comme des images.';
+
+  @override
+  String get exportSaved => 'PDF enregistré';
+
+  @override
+  String get welcomeTitle1 => 'Écrivez librement';
+
+  @override
+  String get welcomeBody1 =>
+      'Texte, stylet, photos et autocollants sur la même page.';
+
+  @override
+  String get welcomeTitle2 => 'Vos versets reconnus';
+
+  @override
+  String get welcomeBody2 =>
+      'Tapez « Jean 3:16 » : le verset prend son style tout seul.';
+
+  @override
+  String get welcomeTitle3 => 'Tout retrouver';
+
+  @override
+  String get welcomeBody3 =>
+      'Catégories, thèmes, orateurs, versets et marque-pages.';
+
+  @override
+  String get welcomeTitle4 => 'Vos préférences';
+
+  @override
+  String get welcomeNext => 'Suivant';
+
+  @override
+  String get welcomeSkip => 'Passer';
+
+  @override
+  String get welcomeStart => 'Commencer';
 }

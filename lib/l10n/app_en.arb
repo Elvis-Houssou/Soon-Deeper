@@ -188,5 +188,53 @@
   "paperAbyss": "Abyss",
   "paperDawn": "Dawn",
   "paperPhoto": "My photo",
-  "paperColor": "Solid color"
+  "paperColor": "Solid color",
+  "backupSection": "Backup",
+  "backupCreate": "Create a backup",
+  "backupRestore": "Restore a backup",
+  "backupFileStem": "backup",
+  "backupSaved": "Backup saved",
+  "backupRestoreConfirm": "The notes in the backup will be added. No note on this device will be deleted.",
+  "backupRestoreAction": "Restore",
+  "backupRestored": "Restore complete: {added} added, {updated} updated",
+  "@backupRestored": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNewer": "This backup comes from a newer version of Soon Deeper. Please update the app.",
+  "backupNotABackup": "This file is not a Soon Deeper backup.",
+  "backupDamaged": "This backup is damaged. Nothing was changed.",
+  "exportPdf": "Export to PDF",
+  "exportNotebook": "Export this notebook to PDF",
+  "exportStart": "Export",
+  "exportPaperLetter": "Letter",
+  "exportProgress": "Note {index} of {count}",
+  "@exportProgress": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportImagesHint": "Pages are saved as images.",
+  "exportSaved": "PDF saved",
+  "welcomeTitle1": "Write freely",
+  "welcomeBody1": "Text, pen, photos and stickers on the same page.",
+  "welcomeTitle2": "Verses recognized",
+  "welcomeBody2": "Type “John 3:16” and the verse styles itself.",
+  "welcomeTitle3": "Find everything",
+  "welcomeBody3": "Categories, themes, speakers, verses and bookmarks.",
+  "welcomeTitle4": "Your preferences",
+  "welcomeNext": "Next",
+  "welcomeSkip": "Skip",
+  "welcomeStart": "Get started"
 }

@@ -188,5 +188,53 @@
   "paperAbyss": "Abysse",
   "paperDawn": "Aube",
   "paperPhoto": "Ma photo",
-  "paperColor": "Couleur unie"
+  "paperColor": "Couleur unie",
+  "backupSection": "Sauvegarde",
+  "backupCreate": "Créer une sauvegarde",
+  "backupRestore": "Restaurer une sauvegarde",
+  "backupFileStem": "sauvegarde",
+  "backupSaved": "Sauvegarde enregistrée",
+  "backupRestoreConfirm": "Les notes de la sauvegarde seront ajoutées. Aucune note de cet appareil ne sera supprimée.",
+  "backupRestoreAction": "Restaurer",
+  "backupRestored": "Restauration terminée : {added, plural, =0{0 ajoutée} =1{1 ajoutée} other{{added} ajoutées}}, {updated, plural, =0{0 mise à jour} =1{1 mise à jour} other{{updated} mises à jour}}",
+  "@backupRestored": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNewer": "Cette sauvegarde vient d'une version plus récente de Soon Deeper. Mettez l'application à jour.",
+  "backupNotABackup": "Ce fichier n'est pas une sauvegarde Soon Deeper.",
+  "backupDamaged": "Cette sauvegarde est abîmée. Rien n'a été modifié.",
+  "exportPdf": "Exporter en PDF",
+  "exportNotebook": "Exporter ce carnet en PDF",
+  "exportStart": "Exporter",
+  "exportPaperLetter": "Lettre",
+  "exportProgress": "Note {index} sur {count}",
+  "@exportProgress": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportImagesHint": "Les pages sont enregistrées comme des images.",
+  "exportSaved": "PDF enregistré",
+  "welcomeTitle1": "Écrivez librement",
+  "welcomeBody1": "Texte, stylet, photos et autocollants sur la même page.",
+  "welcomeTitle2": "Vos versets reconnus",
+  "welcomeBody2": "Tapez « Jean 3:16 » : le verset prend son style tout seul.",
+  "welcomeTitle3": "Tout retrouver",
+  "welcomeBody3": "Catégories, thèmes, orateurs, versets et marque-pages.",
+  "welcomeTitle4": "Vos préférences",
+  "welcomeNext": "Suivant",
+  "welcomeSkip": "Passer",
+  "welcomeStart": "Commencer"
 }

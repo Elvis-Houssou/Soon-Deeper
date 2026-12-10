@@ -1060,6 +1060,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Solid color'**
   String get paperColor;
+
+  /// No description provided for @backupSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupSection;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a backup'**
+  String get backupCreate;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get backupRestore;
+
+  /// No description provided for @backupFileStem.
+  ///
+  /// In en, this message translates to:
+  /// **'backup'**
+  String get backupFileStem;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The notes in the backup will be added. No note on this device will be deleted.'**
+  String get backupRestoreConfirm;
+
+  /// No description provided for @backupRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore complete: {added} added, {updated} updated'**
+  String backupRestored(int added, int updated);
+
+  /// No description provided for @backupNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup comes from a newer version of Soon Deeper. Please update the app.'**
+  String get backupNewer;
+
+  /// No description provided for @backupNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Soon Deeper backup.'**
+  String get backupNotABackup;
+
+  /// No description provided for @backupDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is damaged. Nothing was changed.'**
+  String get backupDamaged;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportNotebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Export this notebook to PDF'**
+  String get exportNotebook;
+
+  /// No description provided for @exportStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportStart;
+
+  /// No description provided for @exportPaperLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get exportPaperLetter;
+
+  /// No description provided for @exportProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Note {index} of {count}'**
+  String exportProgress(int index, int count);
+
+  /// No description provided for @exportImagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages are saved as images.'**
+  String get exportImagesHint;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved'**
+  String get exportSaved;
+
+  /// No description provided for @welcomeTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Write freely'**
+  String get welcomeTitle1;
+
+  /// No description provided for @welcomeBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Text, pen, photos and stickers on the same page.'**
+  String get welcomeBody1;
+
+  /// No description provided for @welcomeTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses recognized'**
+  String get welcomeTitle2;
+
+  /// No description provided for @welcomeBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type “John 3:16” and the verse styles itself.'**
+  String get welcomeBody2;
+
+  /// No description provided for @welcomeTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Find everything'**
+  String get welcomeTitle3;
+
+  /// No description provided for @welcomeBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories, themes, speakers, verses and bookmarks.'**
+  String get welcomeBody3;
+
+  /// No description provided for @welcomeTitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your preferences'**
+  String get welcomeTitle4;
+
+  /// No description provided for @welcomeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get welcomeNext;
+
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get welcomeSkip;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeStart;
 }
 
 class _AppLocalizationsDelegate

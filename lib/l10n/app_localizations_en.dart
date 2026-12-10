@@ -501,4 +501,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paperColor => 'Solid color';
+
+  @override
+  String get backupSection => 'Backup';
+
+  @override
+  String get backupCreate => 'Create a backup';
+
+  @override
+  String get backupRestore => 'Restore a backup';
+
+  @override
+  String get backupFileStem => 'backup';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupRestoreConfirm =>
+      'The notes in the backup will be added. No note on this device will be deleted.';
+
+  @override
+  String get backupRestoreAction => 'Restore';
+
+  @override
+  String backupRestored(int added, int updated) {
+    return 'Restore complete: $added added, $updated updated';
+  }
+
+  @override
+  String get backupNewer =>
+      'This backup comes from a newer version of Soon Deeper. Please update the app.';
+
+  @override
+  String get backupNotABackup => 'This file is not a Soon Deeper backup.';
+
+  @override
+  String get backupDamaged => 'This backup is damaged. Nothing was changed.';
+
+  @override
+  String get exportPdf => 'Export to PDF';
+
+  @override
+  String get exportNotebook => 'Export this notebook to PDF';
+
+  @override
+  String get exportStart => 'Export';
+
+  @override
+  String get exportPaperLetter => 'Letter';
+
+  @override
+  String exportProgress(int index, int count) {
+    return 'Note $index of $count';
+  }
+
+  @override
+  String get exportImagesHint => 'Pages are saved as images.';
+
+  @override
+  String get exportSaved => 'PDF saved';
+
+  @override
+  String get welcomeTitle1 => 'Write freely';
+
+  @override
+  String get welcomeBody1 => 'Text, pen, photos and stickers on the same page.';
+
+  @override
+  String get welcomeTitle2 => 'Verses recognized';
+
+  @override
+  String get welcomeBody2 => 'Type “John 3:16” and the verse styles itself.';
+
+  @override
+  String get welcomeTitle3 => 'Find everything';
+
+  @override
+  String get welcomeBody3 =>
+      'Categories, themes, speakers, verses and bookmarks.';
+
+  @override
+  String get welcomeTitle4 => 'Your preferences';
+
+  @override
+  String get welcomeNext => 'Next';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeStart => 'Get started';
 }

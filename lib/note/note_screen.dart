@@ -27,6 +27,7 @@ import '../ink/ruler.dart';
 import '../ink/stylus_palette.dart';
 import '../insert/insert_palette.dart';
 import '../insert/page_items_view.dart';
+import '../export/export_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 import '../verses/verse_parser.dart';
@@ -329,6 +330,19 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
           IconButton(tooltip: l.info, icon: const Icon(Icons.info_outline), onPressed: _openInfo),
           PopupMenuButton<void>(
             itemBuilder: (_) => [
+              PopupMenuItem(
+                key: const Key('exportPdf'),
+                onTap: () async {
+                  await _editor.flush();
+                  if (!context.mounted) return;
+                  final title = _title.text.trim().isEmpty ? l.untitled : _title.text.trim();
+                  context.push(
+                    '/export',
+                    extra: ExportRequest(noteIds: [widget.noteId], title: title),
+                  );
+                },
+                child: Text(l.exportPdf),
+              ),
               PopupMenuItem(
                 onTap: () async {
                   await _editor.flush();

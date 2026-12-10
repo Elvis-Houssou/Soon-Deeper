@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
+import '../export/export_screen.dart';
 import '../l10n/app_localizations.dart';
 import 'library_controller.dart';
 import 'library_sidebar.dart';
@@ -64,6 +65,18 @@ class LibraryScreen extends ConsumerWidget {
         title: Text(title),
         backgroundColor: Colors.transparent,
         actions: [
+          IconButton(
+            key: const Key('exportNotebook'),
+            tooltip: l.exportNotebook,
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            onPressed: switch (notes.value) {
+              final list? when list.isNotEmpty => () => context.push(
+                '/export',
+                extra: ExportRequest(noteIds: [for (final n in list) n.id], title: title),
+              ),
+              _ => null,
+            },
+          ),
           IconButton(tooltip: l.search, icon: const Icon(Icons.search), onPressed: () => context.push('/search')),
           IconButton(
             tooltip: l.settings,
