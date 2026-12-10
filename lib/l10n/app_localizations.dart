@@ -1390,6 +1390,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In front of the text'**
   String get imgFront;
+
+  /// No description provided for @emojis.
+  ///
+  /// In en, this message translates to:
+  /// **'Emojis'**
+  String get emojis;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

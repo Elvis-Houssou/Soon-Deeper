@@ -237,6 +237,7 @@ class PageItemContent extends ConsumerWidget {
         ),
       );
     }
+    if (item.kind == PageItemKind.emoji) return FittedBox(child: Text(item.ref, style: const TextStyle(fontSize: 96)));
     if (item.kind == PageItemKind.sticker) {
       return SvgPicture.asset('assets/stickers/${item.ref}.svg', fit: BoxFit.contain);
     }

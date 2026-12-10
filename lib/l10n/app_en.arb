@@ -265,5 +265,6 @@
   "imgLeft": "Left",
   "imgRight": "Right",
   "imgBehind": "Behind the text",
-  "imgFront": "In front of the text"
+  "imgFront": "In front of the text",
+  "emojis": "Emojis"
 }

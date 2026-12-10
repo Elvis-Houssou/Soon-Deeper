@@ -12,6 +12,10 @@ Future<Widget> withPhoto(WidgetTester t) async {
   final app = appWithPhoto(photo);
   await openInsert(t, app, w: 420, h: 900);
   await tapWithIo(t, 'insert-photo');
+  // The file copy is real IO: under a loaded test run it can take longer than one settle.
+  for (var i = 0; i < 20 && inkOf(t).layer.items.isEmpty; i++) {
+    await settleIo(t);
+  }
   inkOf(t).selectItem(inkOf(t).layer.items.single.id);
   await t.pumpAndSettle();
   return app;

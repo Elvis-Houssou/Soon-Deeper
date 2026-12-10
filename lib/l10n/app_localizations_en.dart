@@ -674,4 +674,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imgFront => 'In front of the text';
+
+  @override
+  String get emojis => 'Emojis';
 }

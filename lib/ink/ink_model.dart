@@ -70,7 +70,7 @@ class InkStroke {
   }
 }
 
-enum PageItemKind { image, sticker, verse }
+enum PageItemKind { image, sticker, verse, emoji }
 
 enum ImageFilterKind { none, warm, cool, mono, sepia, fade }
 
@@ -93,7 +93,7 @@ class PageItem {
   final String id;
   final PageItemKind kind;
 
-  /// Image file name in the image store, sticker id, or a verse's reference label.
+  /// Image file name in the image store, sticker id, the emoji itself, or a verse's reference label.
   final String ref;
   final Rect rect;
 

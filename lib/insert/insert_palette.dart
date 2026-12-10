@@ -328,8 +328,7 @@ class InsertPalette extends ConsumerWidget {
             children: [
               button('insert-photo', LucideIcons.imagePlus, l.insertPhoto, () => _photo(context, ref)),
               button('insert-sticker', LucideIcons.sticker, l.insertSticker, () async {
-                final id = await pickSticker(context);
-                if (id != null) _place(PageItemKind.sticker, id, const Size(96, 96));
+                if (await pickSticker(context) case (final kind, final id)) _place(kind, id, const Size(96, 96));
               }),
               button('insert-box', LucideIcons.square, l.insertBox, () {
                 final p = _paragraph('', {'sdFrame': true});

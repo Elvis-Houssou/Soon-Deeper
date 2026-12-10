@@ -3,11 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/settings.dart';
 import '../app/theme.dart';
 import '../data/models.dart';
+import '../insert/sticker_picker.dart';
 import '../l10n/app_localizations.dart';
 import '../verses/verse_parser.dart';
 
@@ -75,17 +77,32 @@ class _NoteCardState extends State<NoteCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  note.title.isEmpty ? l.untitled : note.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 17,
-                    fontWeight: FontWeight.w500,
-                    height: 1.2,
-                    color: ink,
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        note.title.isEmpty ? l.untitled : note.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 17,
+                          fontWeight: FontWeight.w500,
+                          height: 1.2,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                    if (note.sticker case final s?)
+                      SizedBox.square(
+                        key: const Key('cardSticker'),
+                        dimension: 28,
+                        child: stickerIds.contains(s)
+                            ? SvgPicture.asset('assets/stickers/$s.svg')
+                            : FittedBox(child: Text(s, style: const TextStyle(fontSize: 40))),
+                      ),
+                  ],
                 ),
                 if (note.excerpt.isNotEmpty && note.excerpt != note.title) ...[
                   const SizedBox(height: 6),

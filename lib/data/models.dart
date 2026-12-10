@@ -15,9 +15,13 @@ class NoteSummary {
     this.bookmarked = false,
     this.paper = Paper.grid,
     this.paperColor,
+    this.sticker,
   });
 
   final String id;
+
+  /// First sticker id or emoji placed on the page, shown on the card.
+  final String? sticker;
 
   /// Background, shown as the card's tone in the library.
   final Paper paper;

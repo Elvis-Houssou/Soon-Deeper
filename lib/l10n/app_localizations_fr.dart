@@ -690,4 +690,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get imgFront => 'Devant le texte';
+
+  @override
+  String get emojis => 'Émojis';
 }

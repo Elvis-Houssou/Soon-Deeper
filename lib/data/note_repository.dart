@@ -300,6 +300,17 @@ class NoteRepository {
     return (db.delete(db.notes)..where((t) => t.id.isIn(ids))).go();
   }
 
+  /// Read from the raw ink JSON: decoding every note's strokes for the library would be wasteful.
+  static String? _firstSticker(String? inkJson) {
+    final m = RegExp(r'"k":"(?:sticker|emoji)","r":"((?:[^"\\]|\\.)*)"').firstMatch(inkJson ?? '');
+    if (m == null) return null;
+    try {
+      return jsonDecode('"${m[1]}"') as String;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<List<NoteSummary>> _summaries(List<Note> notes) async {
     if (notes.isEmpty) return [];
     final ids = notes.map((n) => n.id).toList();
@@ -339,6 +350,7 @@ class NoteRepository {
           bookmarked: marked.contains(n.id),
           paper: Paper.values.asNameMap()[n.paper] ?? Paper.grid,
           paperColor: n.paperColor == null ? null : Color(n.paperColor!),
+          sticker: _firstSticker(n.inkJson),
         ),
     ];
   }
