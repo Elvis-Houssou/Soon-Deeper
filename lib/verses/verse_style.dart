@@ -89,8 +89,7 @@ class VerseStyle {
         align: TextAlign.values.asNameMap()[j['align']] ?? TextAlign.left,
         icon: j['icon'] as String? ?? '',
         effects: {
-          for (final e in j['effects'] as List? ?? const [])
-            if (VerseEffect.values.asNameMap()[e] case final v?) v,
+          for (final e in j['effects'] as List? ?? const []) ?VerseEffect.values.asNameMap()[e],
         },
       );
 }
