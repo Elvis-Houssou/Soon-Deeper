@@ -145,6 +145,7 @@ class _ElementPanelState extends ConsumerState<ElementPanel> {
                 ])
                   ChoiceChip(
                     key: Key('verseAlign-$a'),
+                    showCheckmark: false,
                     label: Icon(icon, size: 18),
                     selected: (node.getMetadataValue('verseAlign') ?? 'start') == a,
                     onSelected: (_) => setVerseLayout(widget.editor, widget.nodeId, align: a),

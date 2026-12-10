@@ -228,10 +228,21 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   void _floatVerse(String nodeId) {
     final node = _doc?.getNodeById(nodeId);
     if (node is! TextNode) return;
-    final width = (_layoutKey.currentState as DocumentLayout?)?.getComponentByNodeId(nodeId)?.context.size?.width;
     final page = _liftBlock(nodeId);
-    if (page == null || width == null) return;
-    final item = verseItemFrom(node, pageRect: page, baseWidth: width);
+    if (page == null) return;
+    // Only the verse's own box (its width and place in the line), minus the block's 6 px margins.
+    final w = ((node.getMetadataValue('verseWidth') as num?)?.toDouble() ?? 1).clamp(.3, 1.0);
+    final scale = ((node.getMetadataValue('verseScale') as num?)?.toDouble() ?? 1).clamp(.5, 2.0);
+    final shift = switch (node.getMetadataValue('verseAlign')) {
+      'center' => (1 - w) / 2,
+      'end' => 1 - w,
+      _ => 0.0,
+    };
+    final m = 6 / inkScale(_ink!.layer, _bodyWidth);
+    final box = Rect.fromLTWH(page.left + page.width * shift, page.top + m, page.width * w, page.height - 2 * m);
+    // Laid out narrower by its text size, then scaled up into the box: the same look as in the text.
+    final viewWidth = box.width * inkScale(_ink!.layer, _bodyWidth);
+    final item = verseItemFrom(node, pageRect: box, baseWidth: viewWidth / scale);
     _ink!.addItem(item, viewWidth: _bodyWidth);
     _pickVerse(item.id);
   }
@@ -287,6 +298,17 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     _ink?.selectItem(id);
     setState(() => _sheetOpen = true);
     _updatePad();
+    // The panel covers the lower half: bring the verse up into view.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final i = _ink?.layer.items.where((i) => i.id == id).firstOrNull;
+      if (i == null || !_scroll.hasClients || !mounted) return;
+      final p = _scroll.position;
+      final top = i.rect.top * inkScale(_ink!.layer, _bodyWidth);
+      if (top - p.pixels > 0 && top - p.pixels < p.viewportDimension * .35) return;
+      final to = (top - 80).clamp(0.0, p.maxScrollExtent);
+      final d = sdDur(context, SdMotion.base);
+      d == Duration.zero ? _scroll.jumpTo(to) : _scroll.animateTo(to, duration: d, curve: SdMotion.move);
+    });
   }
 
   /// The note's text with its free verses, for saving, search and verse chips.
@@ -666,7 +688,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                           },
                                         ),
                                       ),
-                                      if (!_sheetOpen && (_verses.isNotEmpty || _linkNoteId != null))
+                                      // Phone, caret in a verse: its style pill takes this place.
+                                      if (!_sheetOpen &&
+                                          (_verseNodeId == null || wide) &&
+                                          (_verses.isNotEmpty || _linkNoteId != null))
                                         SafeArea(
                                           top: false,
                                           child: Container(

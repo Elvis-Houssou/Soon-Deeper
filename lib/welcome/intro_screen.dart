@@ -61,7 +61,8 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
   Widget build(BuildContext context) => GestureDetector(
     behavior: HitTestBehavior.opaque,
     onTap: _leave,
-    child: ColoredBox(
+    // A Material surface gives the words their text style.
+    child: Material(
       color: SdColors.abyss,
       child: Center(
         child: Column(

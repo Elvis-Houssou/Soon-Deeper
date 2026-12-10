@@ -14,6 +14,7 @@ const stickerIds = [
 /// A sticker or an emoji (with search and recents), or null.
 Future<(PageItemKind, String)?> pickSticker(BuildContext context) {
   final l = AppLocalizations.of(context);
+  final scheme = Theme.of(context).colorScheme;
   return showModalBottomSheet<(PageItemKind, String)>(
     context: context,
     showDragHandle: true,
@@ -54,8 +55,21 @@ Future<(PageItemKind, String)?> pickSticker(BuildContext context) {
                     config: Config(
                       locale: Localizations.localeOf(sheet),
                       checkPlatformCompatibility: false,
-                      categoryViewConfig: const CategoryViewConfig(initCategory: Category.SMILEYS),
-                      bottomActionBarConfig: const BottomActionBarConfig(showBackspaceButton: false),
+                      // The app's own colors, not the package's blue.
+                      categoryViewConfig: CategoryViewConfig(
+                        initCategory: Category.SMILEYS,
+                        backgroundColor: scheme.surfaceContainerLow,
+                        indicatorColor: scheme.primary,
+                        iconColor: scheme.onSurfaceVariant,
+                        iconColorSelected: scheme.primary,
+                      ),
+                      emojiViewConfig: EmojiViewConfig(backgroundColor: scheme.surface),
+                      bottomActionBarConfig: BottomActionBarConfig(
+                        showBackspaceButton: false,
+                        backgroundColor: scheme.surfaceContainerLow,
+                        buttonColor: scheme.surfaceContainerLow,
+                        buttonIconColor: scheme.primary,
+                      ),
                     ),
                   ),
                 ],

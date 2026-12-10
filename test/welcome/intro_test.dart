@@ -35,4 +35,13 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(LibraryScreen), findsOneWidget);
   });
+
+  testWidgets('les mots de l’intro sont sur une surface (pas de soulignement de secours)', (t) async {
+    await t.pumpWidget(withIntro());
+    await t.pump(const Duration(milliseconds: 1500));
+    final onSurface = find.ancestor(of: find.text('deeper'), matching: find.byType(Material)).evaluate().isNotEmpty;
+    await t.pump(const Duration(seconds: 3));
+    await t.pumpAndSettle();
+    expect(onSurface, isTrue);
+  });
 }

@@ -71,7 +71,8 @@ class _VerseRefDialogState extends ConsumerState<_VerseRefDialog> {
               onSubmitted: (_) => match == null ? null : Navigator.pop(context, _c.text.trim()),
             ),
             const SizedBox(height: 6),
-            if (_c.text.trim().isNotEmpty)
+            // No verdict while only a book name is being typed.
+            if (match != null || RegExp(r'\d').hasMatch(_c.text))
               Text(
                 match != null ? formatVerseRef(match.ref, lang) : l.verseRefUnknown,
                 key: const Key('verseRefPreview'),

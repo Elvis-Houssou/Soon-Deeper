@@ -79,4 +79,16 @@ void main() {
     expect(verseItems(t).single.text, 'Que la paix de Christ');
     await unmountApp(t);
   });
+
+  testWidgets('un verset réglé à ½ garde sa largeur une fois libre', (t) async {
+    await openVerseNote(t);
+    await tapAtText(t, find.textContaining('PHILIPPIENS 4:7').first);
+    await tapKey(t, 'verseStyleButton');
+    await tapKey(t, 'verseWidth-50');
+    final half = t.getRect(find.byKey(Key('verseBox-${editorOf(t).context.document.first.id}'))).width;
+    await tapKey(t, 'verseFloat');
+    final v = verseItems(t).single;
+    expect(t.getRect(find.byKey(Key('item-${v.id}'))).width, closeTo(half, 2));
+    await unmountApp(t);
+  });
 }
