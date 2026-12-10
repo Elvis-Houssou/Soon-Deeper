@@ -10,10 +10,13 @@ import '../data/models.dart';
 import '../data/note_repository.dart';
 import '../editor/editor_style.dart';
 import '../editor/note_document.dart';
+import '../editor/verse_auto_format.dart';
+import '../editor/verse_block.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 import '../verses/verse_parser.dart';
 import '../verses/verse_ref.dart';
+import '../verses/verse_style.dart';
 import 'note_editor_controller.dart';
 import 'note_metadata_sheet.dart';
 import 'paper_background.dart';
@@ -37,6 +40,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
   MutableDocument? _doc;
   final _composer = MutableDocumentComposer();
   Editor? _ed;
+  VerseAutoFormatter? _autoFormat;
   late final NoteRepository _repo = ref.read(noteRepositoryProvider);
   late final NoteEditorController _editor = NoteEditorController(
     _repo,
@@ -68,6 +72,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
     final doc = documentFromNote(documentJson: n.documentJson, plainText: n.plainText)
       ..addListener((_) => _changed());
     _ed = createDefaultDocumentEditor(document: doc, composer: _composer, isHistoryEnabled: true);
+    _autoFormat = VerseAutoFormatter(_ed!);
     if (widget.isNew) {
       final first = doc.first;
       _composer.setSelectionWithReason(
@@ -118,6 +123,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
     // A new note left without typing anything goes to the trash, not the library.
     if (widget.isNew && !_editor.hasEdits) _repo.trashNote(widget.noteId);
     _title.dispose();
+    _autoFormat?.dispose();
     _ed?.dispose();
     _composer.dispose();
     _bodyFocus.dispose();
@@ -145,6 +151,9 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
     final marks = ref.watch(bookmarksProvider).value ?? const [];
     final noteMarks = marks.where((m) => m.noteId == widget.noteId).toList();
     final note = _note;
+    final customStyles = ref.watch(customVerseStylesProvider).value ?? const <VerseStyle>[];
+    final defaultStyle = ref.watch(settingsProvider.select((s) => s.defaultVerseStyleId));
+    VerseStyle styleFor(String? id) => resolveVerseStyle(id, customStyles, defaultStyle);
 
     return Scaffold(
       appBar: AppBar(
@@ -212,7 +221,11 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
                         editor: _ed!,
                         focusNode: _bodyFocus,
                         autofocus: widget.isNew,
-                        stylesheet: noteStylesheet(theme),
+                        stylesheet: noteStylesheet(theme, verseStyle: styleFor),
+                        componentBuilders: [
+                          VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
+                          ...defaultComponentBuilders,
+                        ],
                         selectionStyle: noteSelectionStyle(theme),
                       ),
                     ),

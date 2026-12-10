@@ -45,7 +45,7 @@ TextStyle verseTextStyle(VerseStyle style, Brightness b) {
   final ink = _ink(b);
   final base = TextStyle(fontFamily: style.font, fontSize: style.size, height: 1.5, color: ink);
   return switch (style.builtin) {
-    'surligne' => base,
+    'surligne' => base.copyWith(backgroundColor: SdColors.coral.withValues(alpha: 0.38)),
     'halo' => base.copyWith(color: const Color(0xFFFFD3C6)),
     'carte' => base.copyWith(color: Colors.white, height: 1.45),
     'parchemin' => base.copyWith(color: const Color(0xFF3B2F1E), height: 1.4),
@@ -66,6 +66,7 @@ TextStyle verseTextStyle(VerseStyle style, Brightness b) {
     'affiche' => base.copyWith(color: SdColors.abyss, height: 1),
     _ => base.copyWith(
       color: style.base == VerseBase.card ? Colors.white : null,
+      backgroundColor: style.base == VerseBase.highlight ? style.color.withValues(alpha: 0.45) : null,
       fontStyle: style.effects.contains(VerseEffect.italic) ? FontStyle.italic : null,
       shadows: style.effects.contains(VerseEffect.glow)
           ? [Shadow(color: style.color.withValues(alpha: 0.7), blurRadius: 10)]
@@ -133,13 +134,7 @@ class _Render {
   Widget surligne() => column([
     refText(light ? const Color(0xFFC2502F) : SdColors.coral),
     const SizedBox(height: 2),
-    body(
-      display: Text(
-        text,
-        key: _verseText,
-        style: main.copyWith(background: Paint()..color = SdColors.coral.withValues(alpha: 0.38)),
-      ),
-    ),
+    body(),
   ]);
 
   Widget halo() => surface(
@@ -406,9 +401,7 @@ class _Render {
         text,
         key: _verseText,
         textAlign: s.align,
-        style: s.base == VerseBase.highlight
-            ? main.copyWith(background: Paint()..color = c.withValues(alpha: 0.45))
-            : main,
+        style: main,
       ),
     );
     final content = column(cross: center ? CrossAxisAlignment.center : CrossAxisAlignment.start, [

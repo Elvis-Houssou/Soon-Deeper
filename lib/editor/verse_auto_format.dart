@@ -1,0 +1,132 @@
+import 'dart:async';
+
+import 'package:super_editor/super_editor.dart';
+import 'package:uuid/uuid.dart';
+
+import '../verses/verse_parser.dart';
+import '../verses/verse_ref.dart';
+import 'note_document.dart';
+
+class VerseConversion {
+  const VerseConversion({required this.match, required this.refText, required this.verseText, required this.consumesNext});
+
+  final VerseMatch match;
+
+  /// The reference as typed ("Jn 3.16").
+  final String refText;
+  final String verseText;
+
+  /// The verse text is the next paragraph, which the conversion removes.
+  final bool consumesNext;
+}
+
+final _leadSeparators = RegExp(r'^[\s:\-–—«"“]+');
+final _openQuote = RegExp(r'[«"“]');
+final _trailQuote = RegExp(r'\s*[»"”]\s*$');
+
+/// How [paragraph] becomes a verse block, or null when it does not start with
+/// a reference (a reference in the middle of a sentence never converts).
+VerseConversion? verseConversionFor(String paragraph, {String? nextParagraph}) {
+  final start = paragraph.length - paragraph.trimLeft().length;
+  final m = findVerseRefs(paragraph).where((m) => m.start == start).firstOrNull;
+  if (m == null) return null;
+  var rest = paragraph.substring(m.end);
+  final lead = _leadSeparators.stringMatch(rest) ?? '';
+  rest = rest.substring(lead.length);
+  // « … » around the verse: drop the closing quote with the opening one.
+  if (_openQuote.hasMatch(lead)) rest = rest.replaceFirst(_trailQuote, '');
+  rest = rest.trimRight();
+  final next = nextParagraph?.trim() ?? '';
+  final takeNext = rest.isEmpty && next.isNotEmpty && verseConversionFor(next) == null;
+  return VerseConversion(
+    match: m,
+    refText: paragraph.substring(m.start, m.end),
+    verseText: takeNext ? next : rest,
+    consumesNext: takeNext,
+  );
+}
+
+/// A verse block: a paragraph whose block type is [verseAttribution].
+/// [styleId] null = the default verse style of the moment.
+ParagraphNode verseNode({
+  required VerseRef ref,
+  required String refText,
+  required AttributedText text,
+  String? styleId,
+  String? id,
+}) =>
+    ParagraphNode(
+      id: id ?? const Uuid().v4(),
+      text: text,
+      metadata: {
+        'blockType': verseAttribution,
+        'refText': refText,
+        'book': ref.book,
+        'chapter': ref.chapter,
+        'verseStart': ?ref.verseStart,
+        'verseEnd': ?ref.verseEnd,
+        'styleId': ?styleId,
+      },
+    );
+
+bool _isPlainParagraph(DocumentNode? n) =>
+    n is ParagraphNode && (n.getMetadataValue('blockType') ?? paragraphAttribution) == paragraphAttribution;
+
+/// Converts a paragraph that starts with a reference into a verse block when
+/// the caret leaves it, as one undoable edit. A paragraph brought back by undo
+/// is never converted again.
+class VerseAutoFormatter {
+  VerseAutoFormatter(this.editor) {
+    _composer.selectionNotifier.addListener(_onSelection);
+    _lastNodeId = _composer.selection?.extent.nodeId;
+  }
+
+  final Editor editor;
+  final _declined = <String>{};
+  String? _lastNodeId;
+
+  MutableDocument get _doc => editor.context.document;
+  MutableDocumentComposer get _composer => editor.context.composer;
+
+  void _onSelection() {
+    final now = _composer.selection?.extent.nodeId;
+    final left = _lastNodeId;
+    _lastNodeId = now;
+    if (left == null || left == now || _declined.contains(left)) return;
+    // Edit after the selection change has been fully applied.
+    scheduleMicrotask(() => _convert(left, now));
+  }
+
+  void _convert(String nodeId, String? caretNodeId) {
+    final node = _doc.getNodeById(nodeId);
+    if (!_isPlainParagraph(node)) return;
+    final i = _doc.getNodeIndexById(nodeId);
+    final next = i + 1 < _doc.nodeCount ? _doc.getNodeAt(i + 1) : null;
+    final c = verseConversionFor(
+      (node as ParagraphNode).text.toPlainText(),
+      nextParagraph: _isPlainParagraph(next) ? (next as ParagraphNode).text.toPlainText() : null,
+    );
+    if (c == null) return;
+    _declined.add(nodeId);
+    final verse = verseNode(ref: c.match.ref, refText: c.refText, text: AttributedText(c.verseText));
+    // "Jean 3:16" + Enter: drop the new empty line and write inside the verse.
+    final intoVerse = !c.consumesNext &&
+        c.verseText.isEmpty &&
+        next != null &&
+        next.id == caretNodeId &&
+        _isPlainParagraph(next) &&
+        (next as ParagraphNode).text.isEmpty;
+    editor.execute([
+      ReplaceNodeRequest(existingNodeId: nodeId, newNode: verse),
+      if (c.consumesNext || intoVerse) DeleteNodeRequest(nodeId: next!.id),
+      if (intoVerse)
+        ChangeSelectionRequest(
+          DocumentSelection.collapsed(position: DocumentPosition(nodeId: verse.id, nodePosition: verse.endPosition)),
+          SelectionChangeType.placeCaret,
+          SelectionReason.userInteraction,
+        ),
+    ]);
+  }
+
+  void dispose() => _composer.selectionNotifier.removeListener(_onSelection);
+}
