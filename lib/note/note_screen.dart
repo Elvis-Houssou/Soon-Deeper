@@ -121,7 +121,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final doc = _doc;
     if (doc == null) return;
     _editor.onChangedDeferred(
-      () => (title: _title.text, plainText: plainTextOf(doc), documentJson: documentToJson(doc)),
+      () => (title: _title.text, plainText: plainTextOf(doc), documentJson: documentToJson(doc), inkJson: null),
     );
     _selectionChanged(); // the block under the caret may have stopped being a verse
     // Verse chips: detected after the typing pause, never on each keystroke.

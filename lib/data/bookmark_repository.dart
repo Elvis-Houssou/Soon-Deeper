@@ -30,13 +30,17 @@ class BookmarkRepository {
 
   Future<String> addBookmark(String noteId, {int? offset, String? label}) async {
     final id = const Uuid().v4();
-    await db.into(db.bookmarks).insert(BookmarksCompanion.insert(
-          id: id,
-          noteId: noteId,
-          offset: Value(offset),
-          label: Value(label),
-          createdAt: DateTime.now(),
-        ));
+    await db
+        .into(db.bookmarks)
+        .insert(
+          BookmarksCompanion.insert(
+            id: id,
+            noteId: noteId,
+            offset: Value(offset),
+            label: Value(label),
+            createdAt: DateTime.now(),
+          ),
+        );
     return id;
   }
 
@@ -47,20 +51,22 @@ class BookmarkRepository {
     final q = db.select(db.bookmarks).join([innerJoin(db.notes, db.notes.id.equalsExp(db.bookmarks.noteId))])
       ..where(db.notes.trashedAt.isNull())
       ..orderBy([OrderingTerm.desc(db.bookmarks.createdAt), OrderingTerm.desc(db.bookmarks.rowId)]);
-    return q.watch().map((rows) => [
-          for (final r in rows)
-            () {
-              final b = r.readTable(db.bookmarks);
-              final n = r.readTable(db.notes);
-              return BookmarkEntry(
-                id: b.id,
-                noteId: b.noteId,
-                noteTitle: displayTitle(n.title, n.plainText),
-                offset: b.offset,
-                label: b.label,
-                createdAt: b.createdAt,
-              );
-            }(),
-        ]);
+    return q.watch().map(
+      (rows) => [
+        for (final r in rows)
+          () {
+            final b = r.readTable(db.bookmarks);
+            final n = r.readTable(db.notes);
+            return BookmarkEntry(
+              id: b.id,
+              noteId: b.noteId,
+              noteTitle: displayTitle(n.title, n.plainText),
+              offset: b.offset,
+              label: b.label,
+              createdAt: b.createdAt,
+            );
+          }(),
+      ],
+    );
   }
 }

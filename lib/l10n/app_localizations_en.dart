@@ -145,8 +145,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteForever => 'Delete permanently';
 
   @override
-  String get deleteForeverConfirm =>
-      'Delete this note permanently? This cannot be undone.';
+  String get deleteForeverConfirm => 'Delete this note permanently? This cannot be undone.';
 
   @override
   String get delete => 'Delete';

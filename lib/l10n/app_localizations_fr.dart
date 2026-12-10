@@ -40,8 +40,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trash => 'Corbeille';
 
   @override
-  String get emptyLibrary =>
-      'Aucune note pour l’instant. Touchez + pour commencer.';
+  String get emptyLibrary => 'Aucune note pour l’instant. Touchez + pour commencer.';
 
   @override
   String get noNotesHere => 'Aucune note ici.';
@@ -113,8 +112,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ok => 'OK';
 
   @override
-  String get searchHint =>
-      'Rechercher dans les notes, les versets, les orateurs…';
+  String get searchHint => 'Rechercher dans les notes, les versets, les orateurs…';
 
   @override
   String get noResults => 'Aucun résultat.';
@@ -147,8 +145,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteForever => 'Supprimer définitivement';
 
   @override
-  String get deleteForeverConfirm =>
-      'Supprimer définitivement cette note ? Cette action est irréversible.';
+  String get deleteForeverConfirm => 'Supprimer définitivement cette note ? Cette action est irréversible.';
 
   @override
   String get delete => 'Supprimer';
@@ -157,8 +154,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trashEmpty => 'La corbeille est vide.';
 
   @override
-  String get trashInfo =>
-      'Les notes sont supprimées définitivement après 30 jours.';
+  String get trashInfo => 'Les notes sont supprimées définitivement après 30 jours.';
 
   @override
   String get quickTitle => 'Titre';

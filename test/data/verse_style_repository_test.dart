@@ -15,10 +15,12 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     db = AppDatabase.memory();
     repo = VerseStyleRepository(db);
-    container = ProviderContainer(overrides: [
-      databaseProvider.overrideWithValue(db),
-      settingsProvider.overrideWith(() => SettingsNotifier(initial: const AppSettings())),
-    ]);
+    container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        settingsProvider.overrideWith(() => SettingsNotifier(initial: const AppSettings())),
+      ],
+    );
   });
   tearDown(() async {
     container.dispose();

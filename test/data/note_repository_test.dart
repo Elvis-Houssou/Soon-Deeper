@@ -86,4 +86,12 @@ void main() {
     expect((await notes.search('concourt')).single.id, id);
     expect((await notes.search('Rom 8')).single.id, id);
   });
+
+  test('saveContent enregistre et relit inkJson ; null laisse la valeur', () async {
+    final id = await notes.createNote();
+    await notes.saveContent(id, title: '', plainText: '', inkJson: '{"v":1}');
+    expect((await notes.getNote(id))!.inkJson, '{"v":1}');
+    await notes.saveContent(id, title: 'T', plainText: '');
+    expect((await notes.getNote(id))!.inkJson, '{"v":1}');
+  });
 }

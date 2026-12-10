@@ -43,19 +43,25 @@ class NoteCard extends StatelessWidget {
                 Text(note.excerpt, maxLines: 3, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
               ],
               const SizedBox(height: 8),
-              Wrap(spacing: 4, runSpacing: 4, children: [
-                for (final v in note.verses.take(3))
-                  _Tag(formatVerseRef(v, lang), const Color(0xFFFFE6DE), const Color(0xFF9A3A1F)),
-                for (final t in note.themeNames) _Tag(t, const Color(0xFFE3F4EA), const Color(0xFF24553A)),
-              ]),
+              Wrap(
+                spacing: 4,
+                runSpacing: 4,
+                children: [
+                  for (final v in note.verses.take(3))
+                    _Tag(formatVerseRef(v, lang), const Color(0xFFFFE6DE), const Color(0xFF9A3A1F)),
+                  for (final t in note.themeNames) _Tag(t, const Color(0xFFE3F4EA), const Color(0xFF24553A)),
+                ],
+              ),
               const SizedBox(height: 6),
-              Row(children: [
-                if (note.bookmarked) Icon(Icons.bookmark, size: 14, color: theme.colorScheme.primary),
-                Text(
-                  MaterialLocalizations.of(context).formatMediumDate(note.updatedAt),
-                  style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                ),
-              ]),
+              Row(
+                children: [
+                  if (note.bookmarked) Icon(Icons.bookmark, size: 14, color: theme.colorScheme.primary),
+                  Text(
+                    MaterialLocalizations.of(context).formatMediumDate(note.updatedAt),
+                    style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -71,8 +77,11 @@ class _Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
-        child: Text(text, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: fg)),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
+    child: Text(
+      text,
+      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: fg),
+    ),
+  );
 }

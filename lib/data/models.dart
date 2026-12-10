@@ -31,6 +31,7 @@ class NoteDetail {
     required this.title,
     required this.plainText,
     this.documentJson,
+    this.inkJson,
     required this.paper,
     this.categoryId,
     this.eventLabel,
@@ -44,6 +45,7 @@ class NoteDetail {
   final String title;
   final String plainText;
   final String? documentJson;
+  final String? inkJson;
   final Paper paper;
   final String? categoryId;
   final String? eventLabel;

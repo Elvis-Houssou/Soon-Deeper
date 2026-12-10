@@ -23,12 +23,12 @@ class VerseIndexRepository {
       )
       .watch()
       .map((rows) {
-    final list = [for (final r in rows) VerseIndexEntry(r.read('book'), r.read('chapter'), r.read('c'))];
-    int order(String b) => bookByOsis(b)?.order ?? 999;
-    list.sort((a, b) {
-      final o = order(a.book).compareTo(order(b.book));
-      return o != 0 ? o : a.chapter.compareTo(b.chapter);
-    });
-    return list;
-  });
+        final list = [for (final r in rows) VerseIndexEntry(r.read('book'), r.read('chapter'), r.read('c'))];
+        int order(String b) => bookByOsis(b)?.order ?? 999;
+        list.sort((a, b) {
+          final o = order(a.book).compareTo(order(b.book));
+          return o != 0 ? o : a.chapter.compareTo(b.chapter);
+        });
+        return list;
+      });
 }

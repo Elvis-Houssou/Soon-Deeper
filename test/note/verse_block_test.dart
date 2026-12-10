@@ -11,8 +11,10 @@ import '../helpers.dart';
 
 Editor editorOf(WidgetTester t) => t.widget<SuperEditor>(find.byKey(const Key('noteBody'))).editor;
 
-List<DocumentNode> versesIn(WidgetTester t) =>
-    [for (final n in editorOf(t).context.document) if (n.getMetadataValue('blockType') == verseAttribution) n];
+List<DocumentNode> versesIn(WidgetTester t) => [
+  for (final n in editorOf(t).context.document)
+    if (n.getMetadataValue('blockType') == verseAttribution) n,
+];
 
 Future<Widget> openNewNote(WidgetTester t) async {
   final app = testApp(locale: const Locale('fr'));
@@ -92,15 +94,21 @@ void main() {
 
   testWidgets('une note avec verset enregistrée se rouvre avec son bloc verset stylé', (t) async {
     final app = testApp(locale: const Locale('fr'));
-    final doc = MutableDocument(nodes: [
-      ParagraphNode(id: 'v', text: AttributedText('Et la paix de Dieu'), metadata: {
-        'blockType': verseAttribution,
-        'refText': 'Phil 4:7',
-        'book': 'PHP',
-        'chapter': 4,
-        'verseStart': 7,
-      }),
-    ]);
+    final doc = MutableDocument(
+      nodes: [
+        ParagraphNode(
+          id: 'v',
+          text: AttributedText('Et la paix de Dieu'),
+          metadata: {
+            'blockType': verseAttribution,
+            'refText': 'Phil 4:7',
+            'book': 'PHP',
+            'chapter': 4,
+            'verseStart': 7,
+          },
+        ),
+      ],
+    );
     final repo = containerOf(app).read(noteRepositoryProvider);
     final id = await repo.createNote();
     await repo.saveContent(id, title: 'Paix', plainText: plainTextOf(doc), documentJson: documentToJson(doc));

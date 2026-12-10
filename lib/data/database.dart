@@ -9,6 +9,9 @@ class Notes extends Table {
   TextColumn get title => text().withDefault(const Constant(''))();
   TextColumn get plainText => text().withDefault(const Constant(''))();
   TextColumn get documentJson => text().nullable()();
+
+  /// Free layer (stylus strokes), JSON v1 — docs/formats/encre-v1.md.
+  TextColumn get inkJson => text().nullable()();
   TextColumn get paper => text()();
   TextColumn get categoryId => text().nullable()();
   TextColumn get eventLabel => text().nullable()();
@@ -97,7 +100,9 @@ class VerseStyles extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Notes, Categories, Themes, Speakers, NoteThemes, NoteSpeakers, NoteVerses, Bookmarks, VerseStyles])
+@DriftDatabase(
+  tables: [Notes, Categories, Themes, Speakers, NoteThemes, NoteSpeakers, NoteVerses, Bookmarks, VerseStyles],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase._(super.e);
 
@@ -109,21 +114,22 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.open() => AppDatabase._(driftDatabase(name: 'soon_deeper'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) async {
-          await m.createAll();
-          // Full-text index, kept in sync by NoteRepository.saveContent.
-          await customStatement(
-            "CREATE VIRTUAL TABLE notes_fts USING fts5(note_id UNINDEXED, title, plain_text, "
-            "tokenize='unicode61 remove_diacritics 2')",
-          );
-        },
-        onUpgrade: (m, from, to) async {
-          if (from < 2) await m.createTable(verseStyles);
-        },
-        beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
+    onCreate: (m) async {
+      await m.createAll();
+      // Full-text index, kept in sync by NoteRepository.saveContent.
+      await customStatement(
+        "CREATE VIRTUAL TABLE notes_fts USING fts5(note_id UNINDEXED, title, plain_text, "
+        "tokenize='unicode61 remove_diacritics 2')",
       );
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(verseStyles);
+      if (from < 3) await m.addColumn(notes, notes.inkJson);
+    },
+    beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
+  );
 }

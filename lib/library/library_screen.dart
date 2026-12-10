@@ -89,10 +89,12 @@ class LibraryScreen extends ConsumerWidget {
     if (!wide) return scaffold;
     // Material gives the sidebar text styles outside the Scaffold.
     return Material(
-      child: Row(children: [
-        const SizedBox(width: 260, child: LibrarySidebar()),
-        Expanded(child: scaffold),
-      ]),
+      child: Row(
+        children: [
+          const SizedBox(width: 260, child: LibrarySidebar()),
+          Expanded(child: scaffold),
+        ],
+      ),
     );
   }
 }
