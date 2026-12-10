@@ -80,5 +80,26 @@
   "undo": "Annuler",
   "redo": "Rétablir",
   "colorNone": "Aucune",
-  "colorCustom": "Couleur libre"
+  "colorCustom": "Couleur libre",
+  "verseDetected": "Détecté automatiquement · {ref}",
+  "@verseDetected": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "verseStyle": "Style du verset",
+  "applyToAllVerses": "Appliquer à tous les versets",
+  "useAsDefault": "Utiliser par défaut",
+  "saveAsStyle": "Enregistrer comme style",
+  "seeNotesWith": "Voir les notes avec {passage}",
+  "@seeNotesWith": {
+    "placeholders": {
+      "passage": {
+        "type": "String"
+      }
+    }
+  },
+  "removeVerseStyle": "Retirer le style verset"
 }

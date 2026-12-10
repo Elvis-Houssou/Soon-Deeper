@@ -9,6 +9,7 @@ import 'package:soon_deeper/app/settings.dart';
 import 'package:soon_deeper/data/database.dart';
 import 'package:soon_deeper/data/models.dart';
 import 'package:soon_deeper/data/note_repository.dart';
+import 'package:soon_deeper/editor/note_document.dart';
 import 'package:super_editor/super_editor.dart';
 import 'package:super_editor/super_editor_test.dart';
 
@@ -31,6 +32,20 @@ Future<String> seedNote(Widget app, {required String title, required String plai
   final id = await repo.createNote();
   await repo.saveContent(id, title: title, plainText: plainText);
   return id;
+}
+
+/// Creates a note whose body is [document] (rich editor JSON).
+Future<String> seedRichNote(Widget app, {required String title, required MutableDocument document}) async {
+  final repo = containerOf(app).read(noteRepositoryProvider);
+  final id = await repo.createNote();
+  await repo.saveContent(id, title: title, plainText: plainTextOf(document), documentJson: documentToJson(document));
+  return id;
+}
+
+/// Opens the first note titled [title].
+Future<void> openNoteByTitle(WidgetTester t, Widget app, String title) async {
+  final notes = await containerOf(app).read(noteRepositoryProvider).watchNotes(const NoteFilter()).first;
+  await openNote(t, notes.firstWhere((n) => n.title == title).id);
 }
 
 Future<List<NoteSummary>> searchIn(Widget app, String query) =>

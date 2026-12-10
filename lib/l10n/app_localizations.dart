@@ -580,6 +580,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom color'**
   String get colorCustom;
+
+  /// No description provided for @verseDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected automatically · {ref}'**
+  String verseDetected(String ref);
+
+  /// No description provided for @verseStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse style'**
+  String get verseStyle;
+
+  /// No description provided for @applyToAllVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to all verses'**
+  String get applyToAllVerses;
+
+  /// No description provided for @useAsDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as default'**
+  String get useAsDefault;
+
+  /// No description provided for @saveAsStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a style'**
+  String get saveAsStyle;
+
+  /// No description provided for @seeNotesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'See notes with {passage}'**
+  String seeNotesWith(String passage);
+
+  /// No description provided for @removeVerseStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove verse style'**
+  String get removeVerseStyle;
 }
 
 class _AppLocalizationsDelegate

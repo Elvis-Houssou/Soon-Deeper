@@ -112,17 +112,19 @@ class _VerseComponentState extends State<VerseComponent>
         highlightWhenEmpty: vm.highlightWhenEmpty,
       ),
     );
-    if (vm.selection != null) return Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: editing);
-    // Not editing: the decorated verse on top; the invisible editable layout
-    // underneath keeps taps and caret placement working.
+    final selected = vm.selection != null;
+    // Not editing: the decorated verse on top of the invisible editable layout,
+    // which keeps taps and caret placement working. The tree keeps the same
+    // shape in both modes so the text layout is never rebuilt from scratch.
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Stack(
         children: [
-          Opacity(opacity: 0, child: editing),
-          IgnorePointer(
-            child: VerseView(style: vm.style, refLabel: vm.refLabel, text: vm.text.toPlainText()),
-          ),
+          Opacity(opacity: selected ? 1 : 0, child: editing),
+          if (!selected)
+            IgnorePointer(
+              child: VerseView(style: vm.style, refLabel: vm.refLabel, text: vm.text.toPlainText()),
+            ),
         ],
       ),
     );

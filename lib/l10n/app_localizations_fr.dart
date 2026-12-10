@@ -255,4 +255,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get colorCustom => 'Couleur libre';
+
+  @override
+  String verseDetected(String ref) {
+    return 'Détecté automatiquement · $ref';
+  }
+
+  @override
+  String get verseStyle => 'Style du verset';
+
+  @override
+  String get applyToAllVerses => 'Appliquer à tous les versets';
+
+  @override
+  String get useAsDefault => 'Utiliser par défaut';
+
+  @override
+  String get saveAsStyle => 'Enregistrer comme style';
+
+  @override
+  String seeNotesWith(String passage) {
+    return 'Voir les notes avec $passage';
+  }
+
+  @override
+  String get removeVerseStyle => 'Retirer le style verset';
 }

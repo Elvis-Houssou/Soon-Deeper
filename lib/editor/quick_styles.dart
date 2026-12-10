@@ -72,3 +72,31 @@ ParagraphNode _toVerse(ParagraphNode n, bool off, String? styleId) {
     metadata: {'blockType': verseAttribution, 'refText': '', 'styleId': ?styleId},
   );
 }
+
+/// Sets the style of one verse block (null = the default style).
+void setVerseStyle(Editor ed, String nodeId, String? styleId) {
+  final n = ed.context.document.getNodeById(nodeId);
+  if (n is! ParagraphNode || !_isVerse(n)) return;
+  ed.execute([
+    ReplaceNodeRequest(
+      existingNodeId: nodeId,
+      newNode: n.copyParagraphWith(metadata: {...n.metadata, 'styleId': styleId}),
+    ),
+  ]);
+}
+
+/// Gives every verse block of the note the style [styleId], in one edit.
+void applyVerseStyleToAll(Editor ed, String? styleId) => ed.execute([
+  for (final n in ed.context.document)
+    if (n is ParagraphNode && _isVerse(n))
+      ReplaceNodeRequest(
+        existingNodeId: n.id,
+        newNode: n.copyParagraphWith(metadata: {...n.metadata, 'styleId': styleId}),
+      ),
+]);
+
+void unverse(Editor ed, String nodeId) {
+  final n = ed.context.document.getNodeById(nodeId);
+  if (n is! ParagraphNode || !_isVerse(n)) return;
+  ed.execute([ReplaceNodeRequest(existingNodeId: nodeId, newNode: unverseNode(n))]);
+}

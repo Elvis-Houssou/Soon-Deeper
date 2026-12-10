@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ import '../data/models.dart';
 import '../data/note_repository.dart';
 import '../editor/editor_style.dart';
 import '../editor/block_effects.dart';
+import '../editor/element_panel.dart';
 import '../editor/note_document.dart';
 import '../editor/text_palette.dart';
 import '../editor/verse_auto_format.dart';
@@ -42,6 +44,9 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   final _composer = MutableDocumentComposer();
   Editor? _ed;
   VerseAutoFormatter? _autoFormat;
+
+  /// Verse block holding the caret, if any: its panel is shown.
+  String? _verseNodeId;
   late final NoteRepository _repo = ref.read(noteRepositoryProvider);
   late final NoteEditorController _editor = NoteEditorController(_repo, widget.noteId);
   NoteDetail? _note;
@@ -70,6 +75,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final doc = documentFromNote(documentJson: n.documentJson, plainText: n.plainText)..addListener((_) => _changed());
     _ed = createDefaultDocumentEditor(document: doc, composer: _composer, isHistoryEnabled: true);
     _autoFormat = VerseAutoFormatter(_ed!);
+    _composer.selectionNotifier.addListener(_selectionChanged);
     if (widget.isNew) {
       final first = doc.first;
       _composer.setSelectionWithReason(
@@ -93,16 +99,40 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     ];
   }
 
+  void _selectionChanged() {
+    final id = _composer.selection?.extent.nodeId;
+    final node = id == null ? null : _doc?.getNodeById(id);
+    final verseId = node?.getMetadataValue('blockType') == verseAttribution ? id : null;
+    if (verseId != _verseNodeId && mounted) setState(() => _verseNodeId = verseId);
+  }
+
+  Future<void> _openVersePanel() => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (sheet) => ElementPanel(editor: _ed!, nodeId: _verseNodeId!, onDone: () => Navigator.pop(sheet)),
+  );
+
   String get _bodyText => _doc == null ? '' : plainTextOf(_doc!);
+
+  Timer? _detectTimer;
 
   void _changed() {
     final doc = _doc;
     if (doc == null) return;
-    _editor.onChanged(title: _title.text, plainText: plainTextOf(doc), documentJson: documentToJson(doc));
-    final v = _detect();
-    if (v.length != _verses.length || !v.indexed.every((e) => _verses[e.$1] == e.$2)) {
-      setState(() => _verses = v);
-    }
+    _editor.onChangedDeferred(
+      () => (title: _title.text, plainText: plainTextOf(doc), documentJson: documentToJson(doc)),
+    );
+    _selectionChanged(); // the block under the caret may have stopped being a verse
+    // Verse chips: detected after the typing pause, never on each keystroke.
+    _detectTimer?.cancel();
+    _detectTimer = Timer(const Duration(milliseconds: 600), () {
+      if (!mounted) return;
+      final v = _detect();
+      if (v.length != _verses.length || !v.indexed.every((e) => _verses[e.$1] == e.$2)) {
+        setState(() => _verses = v);
+      }
+    });
   }
 
   @override
@@ -120,6 +150,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     // A new note left without typing anything goes to the trash, not the library.
     if (widget.isNew && !_editor.hasEdits) _repo.trashNote(widget.noteId);
     _title.dispose();
+    _detectTimer?.cancel();
+    _composer.selectionNotifier.removeListener(_selectionChanged);
     _autoFormat?.dispose();
     _ed?.dispose();
     _composer.dispose();
@@ -148,6 +180,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final marks = ref.watch(bookmarksProvider).value ?? const [];
     final noteMarks = marks.where((m) => m.noteId == widget.noteId).toList();
     final note = _note;
+    final wide = MediaQuery.sizeOf(context).width >= 840;
     final customStyles = ref.watch(customVerseStylesProvider).value ?? const <VerseStyle>[];
     final defaultStyle = ref.watch(settingsProvider.select((s) => s.defaultVerseStyleId));
     VerseStyle styleFor(String? id) => resolveVerseStyle(id, customStyles, defaultStyle);
@@ -155,6 +188,13 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     return Scaffold(
       appBar: AppBar(
         actions: [
+          if (_verseNodeId != null && !wide)
+            IconButton(
+              key: const Key('verseStyleButton'),
+              tooltip: l.verseStyle,
+              icon: const Icon(Icons.palette_outlined),
+              onPressed: _openVersePanel,
+            ),
           IconButton(
             tooltip: l.bookmark,
             icon: Icon(noteMarks.isEmpty ? Icons.bookmark_outline : Icons.bookmark),
@@ -190,79 +230,94 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
               children: [
                 TextPalette(editor: _ed!, customStyles: customStyles),
                 Expanded(
-                  child: PaperBackground(
-                    paper: note.paper,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-                      child: Column(
-                        children: [
-                          TextField(
-                            controller: _title,
-                            onChanged: (_) => _changed(),
-                            textInputAction: TextInputAction.next,
-                            onSubmitted: (_) => _bodyFocus.requestFocus(),
-                            style: theme.textTheme.headlineMedium?.copyWith(fontSize: 28, fontWeight: FontWeight.w500),
-                            decoration: InputDecoration.collapsed(hintText: l.noteTitleHint),
-                          ),
-                          const SizedBox(height: 12),
-                          Expanded(
-                            child: SuperEditor(
-                              key: const Key('noteBody'),
-                              editor: _ed!,
-                              focusNode: _bodyFocus,
-                              autofocus: widget.isNew,
-                              stylesheet: noteStylesheet(theme, verseStyle: styleFor),
-                              componentBuilders: [
-                                VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
-                                const BoxedParagraphComponentBuilder(),
-                                ...defaultComponentBuilders,
-                              ],
-                              selectionStyle: noteSelectionStyle(theme),
-                              // The palette's menus take focus: keep the selection they act on.
-                              selectionPolicies: const SuperEditorSelectionPolicies(
-                                clearSelectionWhenEditorLosesFocus: false,
-                                clearSelectionWhenImeConnectionCloses: false,
-                              ),
-                            ),
-                          ),
-                          if (_verses.isNotEmpty)
-                            SafeArea(
-                              top: false,
-                              child: SizedBox(
-                                height: 52,
-                                child: ListView(
-                                  scrollDirection: Axis.horizontal,
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                  children: [
-                                    for (final v in _verses)
-                                      Padding(
-                                        padding: const EdgeInsets.only(right: 6),
-                                        child: ActionChip(
-                                          label: Text(formatVerseRef(v, lang)),
-                                          backgroundColor: const Color(0xFFFFE6DE),
-                                          labelStyle: const TextStyle(
-                                            color: Color(0xFF9A3A1F),
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                          side: BorderSide.none,
-                                          onPressed: () {
-                                            ref
-                                                .read(libraryFilterProvider.notifier)
-                                                .select(
-                                                  NoteFilter(verseBook: v.book, verseChapter: v.chapter),
-                                                  title: formatVerseRef(VerseRef(v.book, v.chapter), lang),
-                                                );
-                                            context.go('/');
-                                          },
-                                        ),
-                                      ),
-                                  ],
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: PaperBackground(
+                          paper: note.paper,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                            child: Column(
+                              children: [
+                                TextField(
+                                  controller: _title,
+                                  onChanged: (_) => _changed(),
+                                  textInputAction: TextInputAction.next,
+                                  onSubmitted: (_) => _bodyFocus.requestFocus(),
+                                  style: theme.textTheme.headlineMedium?.copyWith(
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  decoration: InputDecoration.collapsed(hintText: l.noteTitleHint),
                                 ),
-                              ),
+                                const SizedBox(height: 12),
+                                Expanded(
+                                  child: SuperEditor(
+                                    key: const Key('noteBody'),
+                                    editor: _ed!,
+                                    focusNode: _bodyFocus,
+                                    autofocus: widget.isNew,
+                                    stylesheet: noteStylesheet(theme, verseStyle: styleFor),
+                                    componentBuilders: [
+                                      VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
+                                      const BoxedParagraphComponentBuilder(),
+                                      ...defaultComponentBuilders,
+                                    ],
+                                    selectionStyle: noteSelectionStyle(theme),
+                                    // The palette's menus take focus: keep the selection they act on.
+                                    selectionPolicies: const SuperEditorSelectionPolicies(
+                                      clearSelectionWhenEditorLosesFocus: false,
+                                      clearSelectionWhenImeConnectionCloses: false,
+                                    ),
+                                  ),
+                                ),
+                                if (_verses.isNotEmpty)
+                                  SafeArea(
+                                    top: false,
+                                    child: SizedBox(
+                                      height: 52,
+                                      child: ListView(
+                                        scrollDirection: Axis.horizontal,
+                                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                        children: [
+                                          for (final v in _verses)
+                                            Padding(
+                                              padding: const EdgeInsets.only(right: 6),
+                                              child: ActionChip(
+                                                label: Text(formatVerseRef(v, lang)),
+                                                backgroundColor: const Color(0xFFFFE6DE),
+                                                labelStyle: const TextStyle(
+                                                  color: Color(0xFF9A3A1F),
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                                side: BorderSide.none,
+                                                onPressed: () {
+                                                  ref
+                                                      .read(libraryFilterProvider.notifier)
+                                                      .select(
+                                                        NoteFilter(verseBook: v.book, verseChapter: v.chapter),
+                                                        title: formatVerseRef(VerseRef(v.book, v.chapter), lang),
+                                                      );
+                                                  context.go('/');
+                                                },
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
-                        ],
+                          ),
+                        ),
                       ),
-                    ),
+                      if (wide && _verseNodeId != null)
+                        SizedBox(
+                          width: 280,
+                          child: ElementPanel(key: ValueKey(_verseNodeId), editor: _ed!, nodeId: _verseNodeId!),
+                        ),
+                    ],
                   ),
                 ),
               ],

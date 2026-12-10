@@ -80,5 +80,26 @@
   "undo": "Undo",
   "redo": "Redo",
   "colorNone": "None",
-  "colorCustom": "Custom color"
+  "colorCustom": "Custom color",
+  "verseDetected": "Detected automatically · {ref}",
+  "@verseDetected": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "verseStyle": "Verse style",
+  "applyToAllVerses": "Apply to all verses",
+  "useAsDefault": "Use as default",
+  "saveAsStyle": "Save as a style",
+  "seeNotesWith": "See notes with {passage}",
+  "@seeNotesWith": {
+    "placeholders": {
+      "passage": {
+        "type": "String"
+      }
+    }
+  },
+  "removeVerseStyle": "Remove verse style"
 }
