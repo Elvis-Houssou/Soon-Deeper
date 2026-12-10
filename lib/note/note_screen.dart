@@ -327,10 +327,14 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                         onSelectionChanged: (s) => _setMode(s.single),
                       ),
                     ),
+                    // Fixed height: switching modes must not shift the page under the ink.
                     Expanded(
-                      child: _mode == NoteMode.text
-                          ? TextPalette(editor: _ed!, customStyles: customStyles)
-                          : StylusPalette(ink: _ink!),
+                      child: SizedBox(
+                        height: 56,
+                        child: _mode == NoteMode.text
+                            ? TextPalette(editor: _ed!, customStyles: customStyles)
+                            : StylusPalette(ink: _ink!),
+                      ),
                     ),
                   ],
                 ),
@@ -414,7 +418,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                   scroll: _scroll,
                                                   pen: inkSettings.current,
                                                   ruler: inkSettings.rulerOn
-                                                      ? (_ruler ??= Ruler(center: Offset(_bodyWidth / 2, 220)))
+                                                      ? (_ruler ??= Ruler(
+                                                          center: Offset(_bodyWidth / 2, 220),
+                                                          length: math.min(600, _bodyWidth - 80),
+                                                        ))
                                                       : null,
                                                   onRulerChanged: (r) => setState(() => _ruler = r),
                                                   active: _mode == NoteMode.stylus,

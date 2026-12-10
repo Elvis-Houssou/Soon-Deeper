@@ -54,6 +54,27 @@ Future<void> setSlider(WidgetTester t, String key, double fraction) async {
 }
 
 void main() {
+  testWidgets('règle sur téléphone : poignée de rotation visible', (t) async {
+    await openStylus(t);
+    t.view.physicalSize = const Size(411, 900);
+    await t.pumpAndSettle();
+    await tapKey(t, 'tool-ruler');
+    final r = t.widget<InkCanvas>(find.byType(InkCanvas)).ruler!;
+    final handle = r.center + r.direction * (r.length / 2 + 22);
+    expect(handle.dx + 14, lessThanOrEqualTo(bodyRect(t).width));
+    expect(r.center.dx - r.length / 2, greaterThanOrEqualTo(0));
+    await unmountApp(t);
+  });
+
+  testWidgets('changer de mode ne déplace pas la page sous le dessin', (t) async {
+    await openStylus(t);
+    final stylusTop = bodyRect(t).top;
+    await t.tap(find.byKey(const Key('mode-text')));
+    await t.pumpAndSettle();
+    expect(bodyRect(t).top, stylusTop);
+    await unmountApp(t);
+  });
+
   testWidgets('outils dans l’ordre de la maquette', (t) async {
     await openStylus(t);
     final keys = ['fountain', 'pen', 'pencil', 'brush', 'highlighter', 'eraser', 'lasso', 'shape', 'ruler'];
