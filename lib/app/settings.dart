@@ -5,7 +5,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum Paper { grid, blank }
 
 class AppSettings {
-  const AppSettings({this.themeMode = ThemeMode.system, this.locale, this.defaultPaper = Paper.grid});
+  const AppSettings({
+    this.themeMode = ThemeMode.system,
+    this.locale,
+    this.defaultPaper = Paper.grid,
+    this.defaultVerseStyleId = 'surligne',
+  });
 
   final ThemeMode themeMode;
 
@@ -13,12 +18,20 @@ class AppSettings {
   final Locale? locale;
   final Paper defaultPaper;
 
-  AppSettings copyWith({ThemeMode? themeMode, Locale? Function()? locale, Paper? defaultPaper}) =>
-      AppSettings(
-        themeMode: themeMode ?? this.themeMode,
-        locale: locale != null ? locale() : this.locale,
-        defaultPaper: defaultPaper ?? this.defaultPaper,
-      );
+  /// Style of verses that have no style of their own.
+  final String defaultVerseStyleId;
+
+  AppSettings copyWith({
+    ThemeMode? themeMode,
+    Locale? Function()? locale,
+    Paper? defaultPaper,
+    String? defaultVerseStyleId,
+  }) => AppSettings(
+    themeMode: themeMode ?? this.themeMode,
+    locale: locale != null ? locale() : this.locale,
+    defaultPaper: defaultPaper ?? this.defaultPaper,
+    defaultVerseStyleId: defaultVerseStyleId ?? this.defaultVerseStyleId,
+  );
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
@@ -29,7 +42,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
 
   final AppSettings? initial;
 
-  static const _kTheme = 'theme_mode', _kLocale = 'locale', _kPaper = 'default_paper';
+  static const _kTheme = 'theme_mode', _kLocale = 'locale', _kPaper = 'default_paper', _kVerse = 'default_verse_style';
 
   @override
   AppSettings build() {
@@ -46,6 +59,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
       themeMode: ThemeMode.values.asNameMap()[p.getString(_kTheme)] ?? ThemeMode.system,
       locale: loc == null ? null : Locale(loc),
       defaultPaper: Paper.values.asNameMap()[p.getString(_kPaper)] ?? Paper.grid,
+      defaultVerseStyleId: p.getString(_kVerse) ?? 'surligne',
     );
   }
 
@@ -63,5 +77,10 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setDefaultPaper(Paper paper) async {
     state = state.copyWith(defaultPaper: paper);
     await (await SharedPreferences.getInstance()).setString(_kPaper, paper.name);
+  }
+
+  Future<void> setDefaultVerseStyle(String id) async {
+    state = state.copyWith(defaultVerseStyleId: id);
+    await (await SharedPreferences.getInstance()).setString(_kVerse, id);
   }
 }

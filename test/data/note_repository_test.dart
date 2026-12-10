@@ -78,4 +78,12 @@ void main() {
     await notes.deleteTrashedNote(id);
     expect(await notes.getNote(id), isNull);
   });
+
+  test('le JSON du document est conservé et le texte reste cherchable', () async {
+    final id = await notes.createNote();
+    await notes.saveContent(id, title: '', plainText: 'Romains 8:28 tout concourt', documentJson: '{"document":{}}');
+    expect((await notes.getNote(id))!.documentJson, '{"document":{}}');
+    expect((await notes.search('concourt')).single.id, id);
+    expect((await notes.search('Rom 8')).single.id, id);
+  });
 }

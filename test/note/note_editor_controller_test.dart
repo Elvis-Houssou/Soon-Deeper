@@ -41,4 +41,23 @@ void main() {
       expect(repo.saves, hasLength(1));
     });
   });
+
+  test('le contenu différé n’est lu qu’à l’enregistrement, pas à chaque frappe', () {
+    fakeAsync((fa) {
+      final repo = FakeNoteRepository();
+      final c = NoteEditorController(repo, 'n1');
+      var reads = 0;
+      for (final text in ['a', 'ab', 'abc']) {
+        c.onChangedDeferred(() {
+          reads++;
+          return (title: 'T', plainText: text, documentJson: '{}');
+        });
+      }
+      expect(reads, 0);
+      fa.elapse(const Duration(milliseconds: 601));
+      expect(reads, 1);
+      expect(repo.saves.single.plainText, 'abc');
+      expect(c.hasEdits, isTrue);
+    });
+  });
 }

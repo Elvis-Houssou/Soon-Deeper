@@ -19,30 +19,18 @@ ThemeData buildLightTheme() => _build(
   ColorScheme.fromSeed(
     seedColor: SdColors.teal,
     brightness: Brightness.light,
-  ).copyWith(
-    primary: SdColors.teal,
-    surface: SdColors.foam,
-    onSurface: SdColors.abyss,
-  ),
+  ).copyWith(primary: SdColors.teal, surface: SdColors.foam, onSurface: SdColors.abyss),
 );
 
 ThemeData buildDarkTheme() => _build(
   ColorScheme.fromSeed(
     seedColor: SdColors.aqua,
     brightness: Brightness.dark,
-  ).copyWith(
-    primary: SdColors.aqua,
-    onPrimary: SdColors.abyss,
-    surface: SdColors.abyss,
-  ),
+  ).copyWith(primary: SdColors.aqua, onPrimary: SdColors.abyss, surface: SdColors.abyss),
 );
 
 ThemeData _build(ColorScheme scheme) {
-  final base = ThemeData(
-    colorScheme: scheme,
-    fontFamily: 'Manrope',
-    useMaterial3: true,
-  );
+  final base = ThemeData(colorScheme: scheme, fontFamily: 'Manrope', useMaterial3: true);
   TextStyle? outfit(TextStyle? s) => s?.copyWith(fontFamily: 'Outfit');
   final t = base.textTheme;
   return base.copyWith(

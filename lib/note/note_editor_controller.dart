@@ -2,6 +2,8 @@ import 'dart:async';
 
 import '../data/note_repository.dart';
 
+typedef NoteContent = ({String title, String plainText, String? documentJson});
+
 /// Debounced autosave: saves [debounce] after the last change, and at once
 /// on [flush] / [dispose].
 class NoteEditorController {
@@ -12,25 +14,31 @@ class NoteEditorController {
   final Duration debounce;
 
   Timer? _timer;
-  ({String title, String plainText})? _pending;
+  NoteContent Function()? _pending;
 
   /// True once something was typed (used to drop never-written new notes).
   bool get hasEdits => _edited;
   bool _edited = false;
 
-  void onChanged({required String title, required String plainText}) {
+  void onChanged({required String title, required String plainText, String? documentJson}) =>
+      onChangedDeferred(() => (title: title, plainText: plainText, documentJson: documentJson));
+
+  /// Like [onChanged], but [read] runs only when saving: typing never waits
+  /// for the document to be serialized.
+  void onChangedDeferred(NoteContent Function() read) {
     _edited = true;
-    _pending = (title: title, plainText: plainText);
+    _pending = read;
     _timer?.cancel();
     _timer = Timer(debounce, flush);
   }
 
   Future<void> flush() async {
     _timer?.cancel();
-    final p = _pending;
-    if (p == null) return;
+    final read = _pending;
+    if (read == null) return;
     _pending = null;
-    await repo.saveContent(noteId, title: p.title, plainText: p.plainText);
+    final p = read();
+    await repo.saveContent(noteId, title: p.title, plainText: p.plainText, documentJson: p.documentJson);
   }
 
   void dispose() => flush();

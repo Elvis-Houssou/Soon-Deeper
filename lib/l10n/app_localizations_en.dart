@@ -156,4 +156,208 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trashInfo => 'Notes are deleted permanently after 30 days.';
+
+  @override
+  String get quickTitle => 'Title';
+
+  @override
+  String get quickSubtitle => 'Subtitle';
+
+  @override
+  String get quickVerse => 'Verse';
+
+  @override
+  String get quickRevelation => 'Revelation';
+
+  @override
+  String get quickQuote => 'Quote';
+
+  @override
+  String get quickPrayer => 'Prayer';
+
+  @override
+  String get myStyles => 'My styles';
+
+  @override
+  String get noCustomStyles => 'No custom style yet';
+
+  @override
+  String get font => 'Font';
+
+  @override
+  String get textSizeDown => 'Smaller';
+
+  @override
+  String get textSizeUp => 'Larger';
+
+  @override
+  String get bold => 'Bold';
+
+  @override
+  String get italic => 'Italic';
+
+  @override
+  String get underline => 'Underline';
+
+  @override
+  String get strikethrough => 'Strikethrough';
+
+  @override
+  String get textColor => 'Text color';
+
+  @override
+  String get highlighter => 'Highlighter';
+
+  @override
+  String get alignment => 'Alignment';
+
+  @override
+  String get alignLeft => 'Left';
+
+  @override
+  String get alignCenter => 'Center';
+
+  @override
+  String get alignRight => 'Right';
+
+  @override
+  String get bullets => 'Bulleted list';
+
+  @override
+  String get numbers => 'Numbered list';
+
+  @override
+  String get checklist => 'Checklist';
+
+  @override
+  String get frame => 'Frame';
+
+  @override
+  String get effect => 'Effect';
+
+  @override
+  String get effectShadow => 'Shadow';
+
+  @override
+  String get effectGlow => 'Glow';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get redo => 'Redo';
+
+  @override
+  String get colorNone => 'None';
+
+  @override
+  String get colorCustom => 'Custom color';
+
+  @override
+  String verseDetected(String ref) {
+    return 'Detected automatically · $ref';
+  }
+
+  @override
+  String get verseStyle => 'Verse style';
+
+  @override
+  String get applyToAllVerses => 'Apply to all verses';
+
+  @override
+  String get useAsDefault => 'Use as default';
+
+  @override
+  String get saveAsStyle => 'Save as a style';
+
+  @override
+  String seeNotesWith(String passage) {
+    return 'See notes with $passage';
+  }
+
+  @override
+  String get removeVerseStyle => 'Remove verse style';
+
+  @override
+  String get myVerseStyles => 'My verse styles';
+
+  @override
+  String get newStyle => 'New style';
+
+  @override
+  String get styleCreator => 'Create my style';
+
+  @override
+  String get startFrom => 'Starting point';
+
+  @override
+  String get baseHighlight => 'Highlight';
+
+  @override
+  String get baseCard => 'Card';
+
+  @override
+  String get baseBubble => 'Bubble';
+
+  @override
+  String get baseFrame => 'Frame';
+
+  @override
+  String get basePlain => 'Plain';
+
+  @override
+  String get verseFont => 'Verse font';
+
+  @override
+  String sizeLabel(int size) {
+    return 'Size: $size px';
+  }
+
+  @override
+  String get mainColor => 'Main color';
+
+  @override
+  String get reference => 'Reference';
+
+  @override
+  String get refTop => 'Above';
+
+  @override
+  String get refBottom => 'Below';
+
+  @override
+  String get refBadge => 'Badge';
+
+  @override
+  String get iconLabel => 'Icon';
+
+  @override
+  String get effects => 'Effects';
+
+  @override
+  String get fxTilt => 'Tilted';
+
+  @override
+  String get styleName => 'Style name';
+
+  @override
+  String get defaultStyleName => 'My style';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get defaultVerseStyle => 'Default verse style';
+
+  @override
+  String deleteStyleConfirm(String name) {
+    return 'Delete the style “$name”? Verses using it will take the default style.';
+  }
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get sampleVerse =>
+      'And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.';
 }

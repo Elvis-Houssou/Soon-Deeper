@@ -388,6 +388,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes are deleted permanently after 30 days.'**
   String get trashInfo;
+
+  /// No description provided for @quickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get quickTitle;
+
+  /// No description provided for @quickSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle'**
+  String get quickSubtitle;
+
+  /// No description provided for @quickVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse'**
+  String get quickVerse;
+
+  /// No description provided for @quickRevelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Revelation'**
+  String get quickRevelation;
+
+  /// No description provided for @quickQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get quickQuote;
+
+  /// No description provided for @quickPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get quickPrayer;
+
+  /// No description provided for @myStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'My styles'**
+  String get myStyles;
+
+  /// No description provided for @noCustomStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom style yet'**
+  String get noCustomStyles;
+
+  /// No description provided for @font.
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get font;
+
+  /// No description provided for @textSizeDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller'**
+  String get textSizeDown;
+
+  /// No description provided for @textSizeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get textSizeUp;
+
+  /// No description provided for @bold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get bold;
+
+  /// No description provided for @italic.
+  ///
+  /// In en, this message translates to:
+  /// **'Italic'**
+  String get italic;
+
+  /// No description provided for @underline.
+  ///
+  /// In en, this message translates to:
+  /// **'Underline'**
+  String get underline;
+
+  /// No description provided for @strikethrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Strikethrough'**
+  String get strikethrough;
+
+  /// No description provided for @textColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Text color'**
+  String get textColor;
+
+  /// No description provided for @highlighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlighter'**
+  String get highlighter;
+
+  /// No description provided for @alignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get alignment;
+
+  /// No description provided for @alignLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get alignLeft;
+
+  /// No description provided for @alignCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get alignCenter;
+
+  /// No description provided for @alignRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get alignRight;
+
+  /// No description provided for @bullets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulleted list'**
+  String get bullets;
+
+  /// No description provided for @numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered list'**
+  String get numbers;
+
+  /// No description provided for @checklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get checklist;
+
+  /// No description provided for @frame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get frame;
+
+  /// No description provided for @effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Effect'**
+  String get effect;
+
+  /// No description provided for @effectShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow'**
+  String get effectShadow;
+
+  /// No description provided for @effectGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow'**
+  String get effectGlow;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @redo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get redo;
+
+  /// No description provided for @colorNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get colorNone;
+
+  /// No description provided for @colorCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom color'**
+  String get colorCustom;
+
+  /// No description provided for @verseDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected automatically · {ref}'**
+  String verseDetected(String ref);
+
+  /// No description provided for @verseStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse style'**
+  String get verseStyle;
+
+  /// No description provided for @applyToAllVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to all verses'**
+  String get applyToAllVerses;
+
+  /// No description provided for @useAsDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as default'**
+  String get useAsDefault;
+
+  /// No description provided for @saveAsStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a style'**
+  String get saveAsStyle;
+
+  /// No description provided for @seeNotesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'See notes with {passage}'**
+  String seeNotesWith(String passage);
+
+  /// No description provided for @removeVerseStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove verse style'**
+  String get removeVerseStyle;
+
+  /// No description provided for @myVerseStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'My verse styles'**
+  String get myVerseStyles;
+
+  /// No description provided for @newStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'New style'**
+  String get newStyle;
+
+  /// No description provided for @styleCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my style'**
+  String get styleCreator;
+
+  /// No description provided for @startFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting point'**
+  String get startFrom;
+
+  /// No description provided for @baseHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight'**
+  String get baseHighlight;
+
+  /// No description provided for @baseCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get baseCard;
+
+  /// No description provided for @baseBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubble'**
+  String get baseBubble;
+
+  /// No description provided for @baseFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get baseFrame;
+
+  /// No description provided for @basePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get basePlain;
+
+  /// No description provided for @verseFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse font'**
+  String get verseFont;
+
+  /// No description provided for @sizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {size} px'**
+  String sizeLabel(int size);
+
+  /// No description provided for @mainColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Main color'**
+  String get mainColor;
+
+  /// No description provided for @reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get reference;
+
+  /// No description provided for @refTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Above'**
+  String get refTop;
+
+  /// No description provided for @refBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Below'**
+  String get refBottom;
+
+  /// No description provided for @refBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get refBadge;
+
+  /// No description provided for @iconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get iconLabel;
+
+  /// No description provided for @effects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get effects;
+
+  /// No description provided for @fxTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilted'**
+  String get fxTilt;
+
+  /// No description provided for @styleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Style name'**
+  String get styleName;
+
+  /// No description provided for @defaultStyleName.
+  ///
+  /// In en, this message translates to:
+  /// **'My style'**
+  String get defaultStyleName;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @defaultVerseStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default verse style'**
+  String get defaultVerseStyle;
+
+  /// No description provided for @deleteStyleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the style “{name}”? Verses using it will take the default style.'**
+  String deleteStyleConfirm(String name);
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @sampleVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.'**
+  String get sampleVerse;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,9 @@ import 'package:soon_deeper/app/settings.dart';
 import 'package:soon_deeper/data/database.dart';
 import 'package:soon_deeper/data/models.dart';
 import 'package:soon_deeper/data/note_repository.dart';
+import 'package:soon_deeper/editor/note_document.dart';
+import 'package:super_editor/super_editor.dart';
+import 'package:super_editor/super_editor_test.dart';
 
 /// Builds the whole app with in-memory prefs and database and a forced [locale].
 UncontrolledProviderScope testApp({Locale? locale}) {
@@ -31,6 +34,20 @@ Future<String> seedNote(Widget app, {required String title, required String plai
   return id;
 }
 
+/// Creates a note whose body is [document] (rich editor JSON).
+Future<String> seedRichNote(Widget app, {required String title, required MutableDocument document}) async {
+  final repo = containerOf(app).read(noteRepositoryProvider);
+  final id = await repo.createNote();
+  await repo.saveContent(id, title: title, plainText: plainTextOf(document), documentJson: documentToJson(document));
+  return id;
+}
+
+/// Opens the first note titled [title].
+Future<void> openNoteByTitle(WidgetTester t, Widget app, String title) async {
+  final notes = await containerOf(app).read(noteRepositoryProvider).watchNotes(const NoteFilter()).first;
+  await openNote(t, notes.firstWhere((n) => n.title == title).id);
+}
+
 Future<List<NoteSummary>> searchIn(Widget app, String query) =>
     containerOf(app).read(noteRepositoryProvider).search(query);
 
@@ -45,12 +62,30 @@ Future<void> goTo(WidgetTester t, String location) async {
 
 Future<void> openNote(WidgetTester t, String id) => goTo(t, '/note/$id');
 
+/// Types [text] at the end of the note body, through the real input path.
+Future<void> typeInBody(WidgetTester t, String text) async {
+  final doc = t.widget<SuperEditor>(find.byKey(const Key('noteBody'))).editor.context.document;
+  final last = doc.last as TextNode;
+  await t.placeCaretInParagraph(last.id, last.text.length);
+  await t.typeImeText(text);
+}
+
+/// Unmounts the app and lets the editor finish its dispose-time frame callback.
+Future<void> unmountApp(WidgetTester t) async {
+  // Paused apps draw no frames: walk back to resumed first.
+  for (final s in [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+    t.binding.handleAppLifecycleStateChanged(s);
+  }
+  await t.pumpWidget(const SizedBox());
+  await t.pump();
+}
+
 /// Records saveContent calls; everything else is unsupported.
 class FakeNoteRepository implements NoteRepository {
   final saves = <({String id, String title, String plainText})>[];
 
   @override
-  Future<void> saveContent(String id, {required String title, required String plainText}) async =>
+  Future<void> saveContent(String id, {required String title, required String plainText, String? documentJson}) async =>
       saves.add((id: id, title: title, plainText: plainText));
 
   @override

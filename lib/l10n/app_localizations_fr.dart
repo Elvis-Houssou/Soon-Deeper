@@ -159,4 +159,208 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get trashInfo =>
       'Les notes sont supprimées définitivement après 30 jours.';
+
+  @override
+  String get quickTitle => 'Titre';
+
+  @override
+  String get quickSubtitle => 'Sous-titre';
+
+  @override
+  String get quickVerse => 'Verset';
+
+  @override
+  String get quickRevelation => 'Révélation';
+
+  @override
+  String get quickQuote => 'Citation';
+
+  @override
+  String get quickPrayer => 'Prière';
+
+  @override
+  String get myStyles => 'Mes styles';
+
+  @override
+  String get noCustomStyles => 'Aucun style personnel pour l’instant';
+
+  @override
+  String get font => 'Police';
+
+  @override
+  String get textSizeDown => 'Plus petit';
+
+  @override
+  String get textSizeUp => 'Plus grand';
+
+  @override
+  String get bold => 'Gras';
+
+  @override
+  String get italic => 'Italique';
+
+  @override
+  String get underline => 'Souligné';
+
+  @override
+  String get strikethrough => 'Barré';
+
+  @override
+  String get textColor => 'Couleur du texte';
+
+  @override
+  String get highlighter => 'Surligneur';
+
+  @override
+  String get alignment => 'Alignement';
+
+  @override
+  String get alignLeft => 'À gauche';
+
+  @override
+  String get alignCenter => 'Centré';
+
+  @override
+  String get alignRight => 'À droite';
+
+  @override
+  String get bullets => 'Liste à puces';
+
+  @override
+  String get numbers => 'Liste numérotée';
+
+  @override
+  String get checklist => 'Cases à cocher';
+
+  @override
+  String get frame => 'Cadre';
+
+  @override
+  String get effect => 'Effet';
+
+  @override
+  String get effectShadow => 'Ombre';
+
+  @override
+  String get effectGlow => 'Lueur';
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get redo => 'Rétablir';
+
+  @override
+  String get colorNone => 'Aucune';
+
+  @override
+  String get colorCustom => 'Couleur libre';
+
+  @override
+  String verseDetected(String ref) {
+    return 'Détecté automatiquement · $ref';
+  }
+
+  @override
+  String get verseStyle => 'Style du verset';
+
+  @override
+  String get applyToAllVerses => 'Appliquer à tous les versets';
+
+  @override
+  String get useAsDefault => 'Utiliser par défaut';
+
+  @override
+  String get saveAsStyle => 'Enregistrer comme style';
+
+  @override
+  String seeNotesWith(String passage) {
+    return 'Voir les notes avec $passage';
+  }
+
+  @override
+  String get removeVerseStyle => 'Retirer le style verset';
+
+  @override
+  String get myVerseStyles => 'Mes styles de versets';
+
+  @override
+  String get newStyle => 'Nouveau style';
+
+  @override
+  String get styleCreator => 'Créer mon style';
+
+  @override
+  String get startFrom => 'Point de départ';
+
+  @override
+  String get baseHighlight => 'Surligné';
+
+  @override
+  String get baseCard => 'Carte';
+
+  @override
+  String get baseBubble => 'Bulle';
+
+  @override
+  String get baseFrame => 'Cadre';
+
+  @override
+  String get basePlain => 'Simple';
+
+  @override
+  String get verseFont => 'Police du verset';
+
+  @override
+  String sizeLabel(int size) {
+    return 'Taille : $size px';
+  }
+
+  @override
+  String get mainColor => 'Couleur principale';
+
+  @override
+  String get reference => 'Référence';
+
+  @override
+  String get refTop => 'Au-dessus';
+
+  @override
+  String get refBottom => 'En dessous';
+
+  @override
+  String get refBadge => 'Badge';
+
+  @override
+  String get iconLabel => 'Icône';
+
+  @override
+  String get effects => 'Effets';
+
+  @override
+  String get fxTilt => 'Incliné';
+
+  @override
+  String get styleName => 'Nom du style';
+
+  @override
+  String get defaultStyleName => 'Mon style';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get defaultVerseStyle => 'Style de verset par défaut';
+
+  @override
+  String deleteStyleConfirm(String name) {
+    return 'Supprimer le style « $name » ? Les versets qui l’utilisent prendront le style par défaut.';
+  }
+
+  @override
+  String get edit => 'Modifier';
+
+  @override
+  String get sampleVerse =>
+      'Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.';
 }

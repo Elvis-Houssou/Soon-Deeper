@@ -48,5 +48,98 @@
   "deleteForeverConfirm": "Delete this note permanently? This cannot be undone.",
   "delete": "Delete",
   "trashEmpty": "The trash is empty.",
-  "trashInfo": "Notes are deleted permanently after 30 days."
+  "trashInfo": "Notes are deleted permanently after 30 days.",
+  "quickTitle": "Title",
+  "quickSubtitle": "Subtitle",
+  "quickVerse": "Verse",
+  "quickRevelation": "Revelation",
+  "quickQuote": "Quote",
+  "quickPrayer": "Prayer",
+  "myStyles": "My styles",
+  "noCustomStyles": "No custom style yet",
+  "font": "Font",
+  "textSizeDown": "Smaller",
+  "textSizeUp": "Larger",
+  "bold": "Bold",
+  "italic": "Italic",
+  "underline": "Underline",
+  "strikethrough": "Strikethrough",
+  "textColor": "Text color",
+  "highlighter": "Highlighter",
+  "alignment": "Alignment",
+  "alignLeft": "Left",
+  "alignCenter": "Center",
+  "alignRight": "Right",
+  "bullets": "Bulleted list",
+  "numbers": "Numbered list",
+  "checklist": "Checklist",
+  "frame": "Frame",
+  "effect": "Effect",
+  "effectShadow": "Shadow",
+  "effectGlow": "Glow",
+  "undo": "Undo",
+  "redo": "Redo",
+  "colorNone": "None",
+  "colorCustom": "Custom color",
+  "verseDetected": "Detected automatically · {ref}",
+  "@verseDetected": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "verseStyle": "Verse style",
+  "applyToAllVerses": "Apply to all verses",
+  "useAsDefault": "Use as default",
+  "saveAsStyle": "Save as a style",
+  "seeNotesWith": "See notes with {passage}",
+  "@seeNotesWith": {
+    "placeholders": {
+      "passage": {
+        "type": "String"
+      }
+    }
+  },
+  "removeVerseStyle": "Remove verse style",
+  "myVerseStyles": "My verse styles",
+  "newStyle": "New style",
+  "styleCreator": "Create my style",
+  "startFrom": "Starting point",
+  "baseHighlight": "Highlight",
+  "baseCard": "Card",
+  "baseBubble": "Bubble",
+  "baseFrame": "Frame",
+  "basePlain": "Plain",
+  "verseFont": "Verse font",
+  "sizeLabel": "Size: {size} px",
+  "@sizeLabel": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "mainColor": "Main color",
+  "reference": "Reference",
+  "refTop": "Above",
+  "refBottom": "Below",
+  "refBadge": "Badge",
+  "iconLabel": "Icon",
+  "effects": "Effects",
+  "fxTilt": "Tilted",
+  "styleName": "Style name",
+  "defaultStyleName": "My style",
+  "save": "Save",
+  "defaultVerseStyle": "Default verse style",
+  "deleteStyleConfirm": "Delete the style “{name}”? Verses using it will take the default style.",
+  "@deleteStyleConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "edit": "Edit",
+  "sampleVerse": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."
 }
