@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../export/export_screen.dart';
 import '../library/library_screen.dart';
@@ -9,10 +10,12 @@ import '../search/search_screen.dart';
 import '../settings/settings_screen.dart';
 import '../verses/style_creator_screen.dart';
 import '../verses/verse_style.dart';
+import '../welcome/intro_screen.dart';
 import '../welcome/welcome_screen.dart';
-import 'settings.dart';
+import 'providers.dart';
 
 GoRouter buildRouter(Ref ref) => GoRouter(
+  initialLocation: ref.read(showIntroProvider) ? '/intro' : '/',
   // First launch: the welcome screens come before anything else.
   redirect: (_, state) {
     final onboarded = ref.read(settingsProvider).onboarded;
@@ -23,7 +26,16 @@ GoRouter buildRouter(Ref ref) => GoRouter(
   },
   routes: [
     GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
-    GoRoute(path: '/', builder: (_, _) => const LibraryScreen()),
+    GoRoute(path: '/intro', builder: (_, _) => const IntroScreen()),
+    GoRoute(
+      path: '/',
+      // Fades in (from the intro or a verse chip); notes still slide over it.
+      pageBuilder: (_, s) => CustomTransitionPage(
+        key: s.pageKey,
+        child: const LibraryScreen(),
+        transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child),
+      ),
+    ),
     GoRoute(
       path: '/note/:id',
       builder: (_, s) => NoteScreen(noteId: s.pathParameters['id']!, isNew: s.extra == true),

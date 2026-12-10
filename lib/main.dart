@@ -18,6 +18,8 @@ Future<void> main() async {
     overrides: [
       imageStoreProvider.overrideWithValue(store),
       settingsProvider.overrideWith(() => SettingsNotifier(initial: settings)),
+      // First launch: the welcome screens have their own drop.
+      showIntroProvider.overrideWithValue(settings.onboarded),
     ],
   );
   final repo = container.read(noteRepositoryProvider);

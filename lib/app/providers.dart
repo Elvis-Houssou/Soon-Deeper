@@ -42,3 +42,6 @@ final deleteVerseStyleProvider = Provider<Future<void> Function(String id)>(
     }
   },
 );
+
+/// Launch intro before the library; main turns it on for a returning user.
+final showIntroProvider = Provider<bool>((_) => false);
