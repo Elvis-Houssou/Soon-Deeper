@@ -526,8 +526,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                     if (!_sheetOpen && (_verses.isNotEmpty || _linkNoteId != null))
                                       SafeArea(
                                         top: false,
-                                        child: SizedBox(
+                                        child: Container(
                                           height: 52,
+                                          // Sits above the floating dock.
+                                          margin: const EdgeInsets.only(bottom: 84),
                                           child: ListView(
                                             scrollDirection: Axis.horizontal,
                                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
