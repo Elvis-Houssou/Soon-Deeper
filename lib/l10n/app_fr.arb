@@ -209,5 +209,22 @@
   },
   "backupNewer": "Cette sauvegarde vient d'une version plus récente de Soon Deeper. Mettez l'application à jour.",
   "backupNotABackup": "Ce fichier n'est pas une sauvegarde Soon Deeper.",
-  "backupDamaged": "Cette sauvegarde est abîmée. Rien n'a été modifié."
+  "backupDamaged": "Cette sauvegarde est abîmée. Rien n'a été modifié.",
+  "exportPdf": "Exporter en PDF",
+  "exportNotebook": "Exporter ce carnet en PDF",
+  "exportStart": "Exporter",
+  "exportPaperLetter": "Lettre",
+  "exportProgress": "Note {index} sur {count}",
+  "@exportProgress": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportImagesHint": "Les pages sont enregistrées comme des images.",
+  "exportSaved": "PDF enregistré"
 }

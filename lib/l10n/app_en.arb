@@ -209,5 +209,22 @@
   },
   "backupNewer": "This backup comes from a newer version of Soon Deeper. Please update the app.",
   "backupNotABackup": "This file is not a Soon Deeper backup.",
-  "backupDamaged": "This backup is damaged. Nothing was changed."
+  "backupDamaged": "This backup is damaged. Nothing was changed.",
+  "exportPdf": "Export to PDF",
+  "exportNotebook": "Export this notebook to PDF",
+  "exportStart": "Export",
+  "exportPaperLetter": "Letter",
+  "exportProgress": "Note {index} of {count}",
+  "@exportProgress": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportImagesHint": "Pages are saved as images.",
+  "exportSaved": "PDF saved"
 }

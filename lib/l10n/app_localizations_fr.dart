@@ -558,4 +558,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get backupDamaged =>
       'Cette sauvegarde est abîmée. Rien n\'a été modifié.';
+
+  @override
+  String get exportPdf => 'Exporter en PDF';
+
+  @override
+  String get exportNotebook => 'Exporter ce carnet en PDF';
+
+  @override
+  String get exportStart => 'Exporter';
+
+  @override
+  String get exportPaperLetter => 'Lettre';
+
+  @override
+  String exportProgress(int index, int count) {
+    return 'Note $index sur $count';
+  }
+
+  @override
+  String get exportImagesHint =>
+      'Les pages sont enregistrées comme des images.';
+
+  @override
+  String get exportSaved => 'PDF enregistré';
 }

@@ -1126,6 +1126,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This backup is damaged. Nothing was changed.'**
   String get backupDamaged;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportNotebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Export this notebook to PDF'**
+  String get exportNotebook;
+
+  /// No description provided for @exportStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportStart;
+
+  /// No description provided for @exportPaperLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get exportPaperLetter;
+
+  /// No description provided for @exportProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Note {index} of {count}'**
+  String exportProgress(int index, int count);
+
+  /// No description provided for @exportImagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages are saved as images.'**
+  String get exportImagesHint;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved'**
+  String get exportSaved;
 }
 
 class _AppLocalizationsDelegate
