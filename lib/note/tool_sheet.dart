@@ -117,6 +117,9 @@ class SheetSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (PaletteBar.of(context)) {
+      return Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: children);
+    }
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -139,5 +142,31 @@ class SheetSection extends StatelessWidget {
   }
 }
 
-/// Lays out [SheetSection]s: in rows on wide screens, stacked on phones.
-Widget sheetSections(Key key, List<Widget> sections) => Wrap(key: key, spacing: 28, runSpacing: 0, children: sections);
+/// Lays out [SheetSection]s: in rows on wide screens, stacked on phones; in a [PaletteBar], one
+/// toolbar with a thin line between groups.
+Widget sheetSections(Key key, List<Widget> sections) => Builder(
+  key: key,
+  builder: (context) => PaletteBar.of(context)
+      ? Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            for (final (i, s) in sections.indexed) ...[
+              if (i > 0) const SizedBox(height: 26, child: VerticalDivider(width: 1)),
+              s,
+            ],
+          ],
+        )
+      : Wrap(spacing: 28, runSpacing: 0, children: sections),
+);
+
+/// Tablet and desktop: the palette under it is a toolbar above the page, not a bottom sheet.
+class PaletteBar extends InheritedWidget {
+  const PaletteBar({super.key, required super.child});
+
+  static bool of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<PaletteBar>() != null;
+
+  @override
+  bool updateShouldNotify(PaletteBar oldWidget) => false;
+}

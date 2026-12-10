@@ -41,6 +41,7 @@ import 'note_editor_controller.dart';
 import 'note_dock.dart';
 import 'note_metadata_sheet.dart';
 import '../app/theme.dart';
+import 'mode_bar.dart';
 import 'page_palette.dart';
 import 'paper_background.dart';
 import 'tool_sheet.dart';
@@ -547,6 +548,30 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final cats = ref.watch(categoryTreeProvider).value ?? const [];
     final crumbs = note?.categoryId == null ? null : categoryPath(cats, note!.categoryId!);
 
+    // Built only once the note is loaded.
+    Widget palette() => KeyedSubtree(
+      key: ValueKey(_mode),
+      child: switch (_mode) {
+        NoteMode.text => TextPalette(editor: _ed!, customStyles: customStyles),
+        NoteMode.stylus => StylusPalette(ink: _ink!),
+        NoteMode.insert => InsertPalette(
+          editor: _ed!,
+          ink: _ink!,
+          noteId: widget.noteId,
+          bodyWidth: _bodyWidth,
+          scroll: _scroll,
+          onMoved: (block, item) =>
+              _addMove(block, item.kind == PageItemKind.verse ? verseAttribution : imageAttribution, item),
+          onTextInserted: () {
+            _setMode(NoteMode.text);
+            _closeSheet();
+            _bodyFocus.requestFocus();
+          },
+        ),
+        NoteMode.page => PagePalette(note: note!, onChanged: _reloadNote),
+      },
+    );
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -613,9 +638,39 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
           : Stack(
               children: [
                 Padding(
-                  padding: EdgeInsets.only(bottom: _sheetOpen ? _sheetH : 0),
+                  padding: EdgeInsets.only(bottom: _sheetOpen && !wide ? _sheetH : 0),
                   child: Column(
                     children: [
+                      // Tablet and desktop: modes and the current tool's controls above the page.
+                      if (wide)
+                        Material(
+                          key: const Key('wideTools'),
+                          color: theme.colorScheme.surfaceContainerLow,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              ModeBar(
+                                key: const Key('modeBar'),
+                                mode: _mode,
+                                onTap: _setMode,
+                                disabled: _inkLocked ? const {NoteMode.stylus, NoteMode.insert} : const {},
+                                disabledTip: l.inkNewerVersion,
+                              ),
+                              const Divider(height: 1),
+                              SizedBox(
+                                // Same height for every tool: switching never moves the page under a drawing.
+                                height: 124,
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                                  child: PaletteBar(child: palette()),
+                                ),
+                              ),
+                              const Divider(height: 1),
+                            ],
+                          ),
+                        )
+                      else
+                        const SizedBox.shrink(),
                       Expanded(
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -840,41 +895,13 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                     ],
                   ),
                 ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: ToolSheet(
-                    key: _sheetKey,
-                    open: _sheetOpen,
-                    onClose: _closeSheet,
-                    child: KeyedSubtree(
-                      key: ValueKey(_mode),
-                      child: switch (_mode) {
-                        NoteMode.text => TextPalette(editor: _ed!, customStyles: customStyles),
-                        NoteMode.stylus => StylusPalette(ink: _ink!),
-                        NoteMode.insert => InsertPalette(
-                          editor: _ed!,
-                          ink: _ink!,
-                          noteId: widget.noteId,
-                          bodyWidth: _bodyWidth,
-                          scroll: _scroll,
-                          onMoved: (block, item) => _addMove(
-                            block,
-                            item.kind == PageItemKind.verse ? verseAttribution : imageAttribution,
-                            item,
-                          ),
-                          onTextInserted: () {
-                            _setMode(NoteMode.text);
-                            _closeSheet();
-                            _bodyFocus.requestFocus();
-                          },
-                        ),
-                        NoteMode.page => PagePalette(note: note, onChanged: _reloadNote),
-                      },
-                    ),
+                if (!wide)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: ToolSheet(key: _sheetKey, open: _sheetOpen, onClose: _closeSheet, child: palette()),
                   ),
-                ),
                 // Phone: the caret is in a verse — its style and size panel is one tap away.
                 if (_verseNodeId != null && !wide && !_sheetOpen)
                   Positioned(
@@ -890,20 +917,21 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                       ),
                     ),
                   ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 24 + MediaQuery.paddingOf(context).bottom,
-                  child: Center(
-                    child: NoteDock(
-                      mode: _mode,
-                      sheetOpen: _sheetOpen,
-                      onTap: _tapMode,
-                      disabled: _inkLocked ? const {NoteMode.stylus, NoteMode.insert} : const {},
-                      disabledTip: l.inkNewerVersion,
+                if (!wide)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 24 + MediaQuery.paddingOf(context).bottom,
+                    child: Center(
+                      child: NoteDock(
+                        mode: _mode,
+                        sheetOpen: _sheetOpen,
+                        onTap: _tapMode,
+                        disabled: _inkLocked ? const {NoteMode.stylus, NoteMode.insert} : const {},
+                        disabledTip: l.inkNewerVersion,
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
     );

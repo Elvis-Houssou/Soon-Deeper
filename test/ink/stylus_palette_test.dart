@@ -91,6 +91,9 @@ void main() {
     await openStylus(t);
     t.view.physicalSize = const Size(411, 900);
     await t.pumpAndSettle();
+    // On a phone the tools live in the bottom sheet: open it.
+    await t.tap(find.byKey(const Key('mode-stylus')));
+    await t.pumpAndSettle();
     await tapKey(t, 'tool-ruler');
     final r = t.widget<InkCanvas>(find.byType(InkCanvas)).ruler!;
     final handle = r.center + r.direction * (r.length / 2 + 22);

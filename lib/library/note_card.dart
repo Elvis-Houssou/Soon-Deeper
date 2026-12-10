@@ -106,11 +106,20 @@ class _NoteCardState extends State<NoteCard> {
                 if (note.excerpt.isNotEmpty && note.excerpt != note.title) ...[
                   const SizedBox(height: 6),
                   Expanded(
-                    child: Text(
-                      note.excerpt,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.5, height: 1.45, color: ink.withValues(alpha: .72)),
+                    // As many whole lines as the tags leave room for (up to 3), so none is cut in half.
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        const style = TextStyle(fontSize: 12.5, height: 1.45);
+                        final line = MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
+                        final lines = (box.maxHeight / line).floor().clamp(0, 3);
+                        if (lines == 0) return const SizedBox.shrink();
+                        return Text(
+                          note.excerpt,
+                          maxLines: lines,
+                          overflow: TextOverflow.ellipsis,
+                          style: style.copyWith(color: ink.withValues(alpha: .72)),
+                        );
+                      },
                     ),
                   ),
                 ] else
