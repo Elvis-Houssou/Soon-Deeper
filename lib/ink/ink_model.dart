@@ -70,25 +70,73 @@ class InkStroke {
   }
 }
 
+enum PageItemKind { image, sticker }
+
+enum ImageFilterKind { none, warm, cool, mono, sepia, fade }
+
+/// A photo or sticker of the free layer, in page coordinates like strokes.
+class PageItem {
+  const PageItem({
+    required this.id,
+    required this.kind,
+    required this.ref,
+    required this.rect,
+    this.rotation = 0,
+    this.crop = const Rect.fromLTWH(0, 0, 1, 1),
+    this.filter = ImageFilterKind.none,
+  });
+
+  final String id;
+  final PageItemKind kind;
+
+  /// Image file name in the image store, or sticker id.
+  final String ref;
+  final Rect rect;
+
+  /// Radians, around the center of [rect].
+  final double rotation;
+
+  /// Visible part of the image, normalized 0–1.
+  final Rect crop;
+  final ImageFilterKind filter;
+
+  PageItem copyWith({Rect? rect, double? rotation, Rect? crop, ImageFilterKind? filter}) => PageItem(
+    id: id,
+    kind: kind,
+    ref: ref,
+    rect: rect ?? this.rect,
+    rotation: rotation ?? this.rotation,
+    crop: crop ?? this.crop,
+    filter: filter ?? this.filter,
+  );
+}
+
+/// Image files a layer refers to.
+Iterable<String> imageRefs(InkLayer layer) => layer.items.where((i) => i.kind == PageItemKind.image).map((i) => i.ref);
+
 class InkLayer {
-  const InkLayer({this.strokes = const [], this.frameWidth});
+  const InkLayer({this.strokes = const [], this.items = const [], this.frameWidth});
 
   final List<InkStroke> strokes;
+  final List<PageItem> items;
 
   /// Width of the note body (logical px) when the first stroke was drawn.
   final double? frameWidth;
 
-  bool get isEmpty => strokes.isEmpty;
+  bool get isEmpty => strokes.isEmpty && items.isEmpty;
 
   /// Computed once per layer (layers are immutable).
-  Rect get bounds => _bounds[this] ??= strokes.isEmpty
+  Rect get bounds => _bounds[this] ??= isEmpty
       ? Rect.zero
-      : strokes.map((s) => s.bounds).reduce((a, b) => a.expandToInclude(b));
+      : [...strokes.map((s) => s.bounds), ...items.map((i) => i.rect)].reduce((a, b) => a.expandToInclude(b));
 
   static final _bounds = Expando<Rect>();
 
   InkLayer withStrokes(List<InkStroke> s, {double? frameWidth}) =>
-      InkLayer(strokes: s, frameWidth: this.frameWidth ?? frameWidth);
+      InkLayer(strokes: s, items: items, frameWidth: this.frameWidth ?? frameWidth);
+
+  InkLayer withItems(List<PageItem> i, {double? frameWidth}) =>
+      InkLayer(strokes: strokes, items: i, frameWidth: this.frameWidth ?? frameWidth);
 }
 
 /// Display scale: a drawing made on a wider screen shrinks to fit, never grows.
@@ -127,6 +175,23 @@ String? inkToJson(InkLayer layer) {
           ],
         },
     ],
+    if (layer.items.isNotEmpty)
+      'items': [
+        for (final i in layer.items)
+          {
+            'id': i.id,
+            'k': i.kind.name,
+            'r': i.ref,
+            'x': _r(i.rect.left, 1),
+            'y': _r(i.rect.top, 1),
+            'w': _r(i.rect.width, 1),
+            'h': _r(i.rect.height, 1),
+            if (i.rotation != 0) 'rot': _r(i.rotation, 4),
+            if (i.crop != const Rect.fromLTWH(0, 0, 1, 1))
+              'crop': [_r(i.crop.left, 4), _r(i.crop.top, 4), _r(i.crop.right, 4), _r(i.crop.bottom, 4)],
+            if (i.filter != ImageFilterKind.none) 'f': i.filter.name,
+          },
+      ],
   });
 }
 
@@ -170,7 +235,29 @@ InkLayer inkFromJson(String? json) {
         );
       } catch (_) {}
     }
-    return InkLayer(strokes: strokes, frameWidth: (j['fw'] as num?)?.toDouble());
+    final items = <PageItem>[];
+    for (final i in (j['items'] as List? ?? const [])) {
+      // One damaged item is skipped, like a stroke.
+      try {
+        final m = i as Map<String, dynamic>;
+        double d(String k) => (m[k] as num).toDouble();
+        final crop = (m['crop'] as List?)?.cast<num>();
+        items.add(
+          PageItem(
+            id: m['id'] as String,
+            kind: PageItemKind.values.byName(m['k'] as String),
+            ref: m['r'] as String,
+            rect: Rect.fromLTWH(d('x'), d('y'), d('w'), d('h')),
+            rotation: (m['rot'] as num?)?.toDouble() ?? 0,
+            crop: crop == null
+                ? const Rect.fromLTWH(0, 0, 1, 1)
+                : Rect.fromLTRB(crop[0].toDouble(), crop[1].toDouble(), crop[2].toDouble(), crop[3].toDouble()),
+            filter: m['f'] == null ? ImageFilterKind.none : ImageFilterKind.values.byName(m['f'] as String),
+          ),
+        );
+      } catch (_) {}
+    }
+    return InkLayer(strokes: strokes, items: items, frameWidth: (j['fw'] as num?)?.toDouble());
   } catch (_) {
     return const InkLayer();
   }

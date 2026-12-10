@@ -64,6 +64,24 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _paperColorMeta = const VerificationMeta('paperColor');
+  @override
+  late final GeneratedColumn<int> paperColor = GeneratedColumn<int>(
+    'paper_color',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paperPhotoMeta = const VerificationMeta('paperPhoto');
+  @override
+  late final GeneratedColumn<String> paperPhoto = GeneratedColumn<String>(
+    'paper_photo',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _categoryIdMeta = const VerificationMeta('categoryId');
   @override
   late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
@@ -117,6 +135,8 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     documentJson,
     inkJson,
     paper,
+    paperColor,
+    paperPhoto,
     categoryId,
     eventLabel,
     createdAt,
@@ -154,6 +174,12 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     } else if (isInserting) {
       context.missing(_paperMeta);
     }
+    if (data.containsKey('paper_color')) {
+      context.handle(_paperColorMeta, paperColor.isAcceptableOrUnknown(data['paper_color']!, _paperColorMeta));
+    }
+    if (data.containsKey('paper_photo')) {
+      context.handle(_paperPhotoMeta, paperPhoto.isAcceptableOrUnknown(data['paper_photo']!, _paperPhotoMeta));
+    }
     if (data.containsKey('category_id')) {
       context.handle(_categoryIdMeta, categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta));
     }
@@ -188,6 +214,8 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
       documentJson: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}document_json']),
       inkJson: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}ink_json']),
       paper: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}paper'])!,
+      paperColor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}paper_color']),
+      paperPhoto: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}paper_photo']),
       categoryId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}category_id']),
       eventLabel: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}event_label']),
       createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
@@ -211,6 +239,8 @@ class Note extends DataClass implements Insertable<Note> {
   /// Free layer (stylus strokes), JSON v1 — docs/formats/encre-v1.md.
   final String? inkJson;
   final String paper;
+  final int? paperColor;
+  final String? paperPhoto;
   final String? categoryId;
   final String? eventLabel;
   final DateTime createdAt;
@@ -223,6 +253,8 @@ class Note extends DataClass implements Insertable<Note> {
     this.documentJson,
     this.inkJson,
     required this.paper,
+    this.paperColor,
+    this.paperPhoto,
     this.categoryId,
     this.eventLabel,
     required this.createdAt,
@@ -242,6 +274,12 @@ class Note extends DataClass implements Insertable<Note> {
       map['ink_json'] = Variable<String>(inkJson);
     }
     map['paper'] = Variable<String>(paper);
+    if (!nullToAbsent || paperColor != null) {
+      map['paper_color'] = Variable<int>(paperColor);
+    }
+    if (!nullToAbsent || paperPhoto != null) {
+      map['paper_photo'] = Variable<String>(paperPhoto);
+    }
     if (!nullToAbsent || categoryId != null) {
       map['category_id'] = Variable<String>(categoryId);
     }
@@ -264,6 +302,8 @@ class Note extends DataClass implements Insertable<Note> {
       documentJson: documentJson == null && nullToAbsent ? const Value.absent() : Value(documentJson),
       inkJson: inkJson == null && nullToAbsent ? const Value.absent() : Value(inkJson),
       paper: Value(paper),
+      paperColor: paperColor == null && nullToAbsent ? const Value.absent() : Value(paperColor),
+      paperPhoto: paperPhoto == null && nullToAbsent ? const Value.absent() : Value(paperPhoto),
       categoryId: categoryId == null && nullToAbsent ? const Value.absent() : Value(categoryId),
       eventLabel: eventLabel == null && nullToAbsent ? const Value.absent() : Value(eventLabel),
       createdAt: Value(createdAt),
@@ -281,6 +321,8 @@ class Note extends DataClass implements Insertable<Note> {
       documentJson: serializer.fromJson<String?>(json['documentJson']),
       inkJson: serializer.fromJson<String?>(json['inkJson']),
       paper: serializer.fromJson<String>(json['paper']),
+      paperColor: serializer.fromJson<int?>(json['paperColor']),
+      paperPhoto: serializer.fromJson<String?>(json['paperPhoto']),
       categoryId: serializer.fromJson<String?>(json['categoryId']),
       eventLabel: serializer.fromJson<String?>(json['eventLabel']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -298,6 +340,8 @@ class Note extends DataClass implements Insertable<Note> {
       'documentJson': serializer.toJson<String?>(documentJson),
       'inkJson': serializer.toJson<String?>(inkJson),
       'paper': serializer.toJson<String>(paper),
+      'paperColor': serializer.toJson<int?>(paperColor),
+      'paperPhoto': serializer.toJson<String?>(paperPhoto),
       'categoryId': serializer.toJson<String?>(categoryId),
       'eventLabel': serializer.toJson<String?>(eventLabel),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -313,6 +357,8 @@ class Note extends DataClass implements Insertable<Note> {
     Value<String?> documentJson = const Value.absent(),
     Value<String?> inkJson = const Value.absent(),
     String? paper,
+    Value<int?> paperColor = const Value.absent(),
+    Value<String?> paperPhoto = const Value.absent(),
     Value<String?> categoryId = const Value.absent(),
     Value<String?> eventLabel = const Value.absent(),
     DateTime? createdAt,
@@ -325,6 +371,8 @@ class Note extends DataClass implements Insertable<Note> {
     documentJson: documentJson.present ? documentJson.value : this.documentJson,
     inkJson: inkJson.present ? inkJson.value : this.inkJson,
     paper: paper ?? this.paper,
+    paperColor: paperColor.present ? paperColor.value : this.paperColor,
+    paperPhoto: paperPhoto.present ? paperPhoto.value : this.paperPhoto,
     categoryId: categoryId.present ? categoryId.value : this.categoryId,
     eventLabel: eventLabel.present ? eventLabel.value : this.eventLabel,
     createdAt: createdAt ?? this.createdAt,
@@ -339,6 +387,8 @@ class Note extends DataClass implements Insertable<Note> {
       documentJson: data.documentJson.present ? data.documentJson.value : this.documentJson,
       inkJson: data.inkJson.present ? data.inkJson.value : this.inkJson,
       paper: data.paper.present ? data.paper.value : this.paper,
+      paperColor: data.paperColor.present ? data.paperColor.value : this.paperColor,
+      paperPhoto: data.paperPhoto.present ? data.paperPhoto.value : this.paperPhoto,
       categoryId: data.categoryId.present ? data.categoryId.value : this.categoryId,
       eventLabel: data.eventLabel.present ? data.eventLabel.value : this.eventLabel,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -356,6 +406,8 @@ class Note extends DataClass implements Insertable<Note> {
           ..write('documentJson: $documentJson, ')
           ..write('inkJson: $inkJson, ')
           ..write('paper: $paper, ')
+          ..write('paperColor: $paperColor, ')
+          ..write('paperPhoto: $paperPhoto, ')
           ..write('categoryId: $categoryId, ')
           ..write('eventLabel: $eventLabel, ')
           ..write('createdAt: $createdAt, ')
@@ -373,6 +425,8 @@ class Note extends DataClass implements Insertable<Note> {
     documentJson,
     inkJson,
     paper,
+    paperColor,
+    paperPhoto,
     categoryId,
     eventLabel,
     createdAt,
@@ -389,6 +443,8 @@ class Note extends DataClass implements Insertable<Note> {
           other.documentJson == this.documentJson &&
           other.inkJson == this.inkJson &&
           other.paper == this.paper &&
+          other.paperColor == this.paperColor &&
+          other.paperPhoto == this.paperPhoto &&
           other.categoryId == this.categoryId &&
           other.eventLabel == this.eventLabel &&
           other.createdAt == this.createdAt &&
@@ -403,6 +459,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
   final Value<String?> documentJson;
   final Value<String?> inkJson;
   final Value<String> paper;
+  final Value<int?> paperColor;
+  final Value<String?> paperPhoto;
   final Value<String?> categoryId;
   final Value<String?> eventLabel;
   final Value<DateTime> createdAt;
@@ -416,6 +474,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.documentJson = const Value.absent(),
     this.inkJson = const Value.absent(),
     this.paper = const Value.absent(),
+    this.paperColor = const Value.absent(),
+    this.paperPhoto = const Value.absent(),
     this.categoryId = const Value.absent(),
     this.eventLabel = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -430,6 +490,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.documentJson = const Value.absent(),
     this.inkJson = const Value.absent(),
     required String paper,
+    this.paperColor = const Value.absent(),
+    this.paperPhoto = const Value.absent(),
     this.categoryId = const Value.absent(),
     this.eventLabel = const Value.absent(),
     required DateTime createdAt,
@@ -447,6 +509,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Expression<String>? documentJson,
     Expression<String>? inkJson,
     Expression<String>? paper,
+    Expression<int>? paperColor,
+    Expression<String>? paperPhoto,
     Expression<String>? categoryId,
     Expression<String>? eventLabel,
     Expression<DateTime>? createdAt,
@@ -461,6 +525,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
       if (documentJson != null) 'document_json': documentJson,
       if (inkJson != null) 'ink_json': inkJson,
       if (paper != null) 'paper': paper,
+      if (paperColor != null) 'paper_color': paperColor,
+      if (paperPhoto != null) 'paper_photo': paperPhoto,
       if (categoryId != null) 'category_id': categoryId,
       if (eventLabel != null) 'event_label': eventLabel,
       if (createdAt != null) 'created_at': createdAt,
@@ -477,6 +543,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Value<String?>? documentJson,
     Value<String?>? inkJson,
     Value<String>? paper,
+    Value<int?>? paperColor,
+    Value<String?>? paperPhoto,
     Value<String?>? categoryId,
     Value<String?>? eventLabel,
     Value<DateTime>? createdAt,
@@ -491,6 +559,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
       documentJson: documentJson ?? this.documentJson,
       inkJson: inkJson ?? this.inkJson,
       paper: paper ?? this.paper,
+      paperColor: paperColor ?? this.paperColor,
+      paperPhoto: paperPhoto ?? this.paperPhoto,
       categoryId: categoryId ?? this.categoryId,
       eventLabel: eventLabel ?? this.eventLabel,
       createdAt: createdAt ?? this.createdAt,
@@ -520,6 +590,12 @@ class NotesCompanion extends UpdateCompanion<Note> {
     }
     if (paper.present) {
       map['paper'] = Variable<String>(paper.value);
+    }
+    if (paperColor.present) {
+      map['paper_color'] = Variable<int>(paperColor.value);
+    }
+    if (paperPhoto.present) {
+      map['paper_photo'] = Variable<String>(paperPhoto.value);
     }
     if (categoryId.present) {
       map['category_id'] = Variable<String>(categoryId.value);
@@ -551,6 +627,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
           ..write('documentJson: $documentJson, ')
           ..write('inkJson: $inkJson, ')
           ..write('paper: $paper, ')
+          ..write('paperColor: $paperColor, ')
+          ..write('paperPhoto: $paperPhoto, ')
           ..write('categoryId: $categoryId, ')
           ..write('eventLabel: $eventLabel, ')
           ..write('createdAt: $createdAt, ')
@@ -2554,6 +2632,8 @@ typedef $$NotesTableCreateCompanionBuilder = NotesCompanion Function({
   Value<String?> documentJson,
   Value<String?> inkJson,
   required String paper,
+  Value<int?> paperColor,
+  Value<String?> paperPhoto,
   Value<String?> categoryId,
   Value<String?> eventLabel,
   required DateTime createdAt,
@@ -2568,6 +2648,8 @@ typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<String?> documentJson,
   Value<String?> inkJson,
   Value<String> paper,
+  Value<int?> paperColor,
+  Value<String?> paperPhoto,
   Value<String?> categoryId,
   Value<String?> eventLabel,
   Value<DateTime> createdAt,
@@ -2656,6 +2738,12 @@ class $$NotesTableFilterComposer extends Composer<_$AppDatabase, $NotesTable> {
 
   ColumnFilters<String> get paper =>
       $composableBuilder(column: $table.paper, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get paperColor =>
+      $composableBuilder(column: $table.paperColor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get paperPhoto =>
+      $composableBuilder(column: $table.paperPhoto, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get categoryId =>
       $composableBuilder(column: $table.categoryId, builder: (column) => ColumnFilters(column));
@@ -2770,6 +2858,12 @@ class $$NotesTableOrderingComposer extends Composer<_$AppDatabase, $NotesTable> 
   ColumnOrderings<String> get paper =>
       $composableBuilder(column: $table.paper, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<int> get paperColor =>
+      $composableBuilder(column: $table.paperColor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get paperPhoto =>
+      $composableBuilder(column: $table.paperPhoto, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get categoryId =>
       $composableBuilder(column: $table.categoryId, builder: (column) => ColumnOrderings(column));
 
@@ -2806,6 +2900,10 @@ class $$NotesTableAnnotationComposer extends Composer<_$AppDatabase, $NotesTable
   GeneratedColumn<String> get inkJson => $composableBuilder(column: $table.inkJson, builder: (column) => column);
 
   GeneratedColumn<String> get paper => $composableBuilder(column: $table.paper, builder: (column) => column);
+
+  GeneratedColumn<int> get paperColor => $composableBuilder(column: $table.paperColor, builder: (column) => column);
+
+  GeneratedColumn<String> get paperPhoto => $composableBuilder(column: $table.paperPhoto, builder: (column) => column);
 
   GeneratedColumn<String> get categoryId => $composableBuilder(column: $table.categoryId, builder: (column) => column);
 
@@ -2921,6 +3019,8 @@ class $$NotesTableTableManager
                 Value<String?> documentJson = const Value.absent(),
                 Value<String?> inkJson = const Value.absent(),
                 Value<String> paper = const Value.absent(),
+                Value<int?> paperColor = const Value.absent(),
+                Value<String?> paperPhoto = const Value.absent(),
                 Value<String?> categoryId = const Value.absent(),
                 Value<String?> eventLabel = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -2934,6 +3034,8 @@ class $$NotesTableTableManager
                 documentJson: documentJson,
                 inkJson: inkJson,
                 paper: paper,
+                paperColor: paperColor,
+                paperPhoto: paperPhoto,
                 categoryId: categoryId,
                 eventLabel: eventLabel,
                 createdAt: createdAt,
@@ -2949,6 +3051,8 @@ class $$NotesTableTableManager
                 Value<String?> documentJson = const Value.absent(),
                 Value<String?> inkJson = const Value.absent(),
                 required String paper,
+                Value<int?> paperColor = const Value.absent(),
+                Value<String?> paperPhoto = const Value.absent(),
                 Value<String?> categoryId = const Value.absent(),
                 Value<String?> eventLabel = const Value.absent(),
                 required DateTime createdAt,
@@ -2962,6 +3066,8 @@ class $$NotesTableTableManager
                 documentJson: documentJson,
                 inkJson: inkJson,
                 paper: paper,
+                paperColor: paperColor,
+                paperPhoto: paperPhoto,
                 categoryId: categoryId,
                 eventLabel: eventLabel,
                 createdAt: createdAt,

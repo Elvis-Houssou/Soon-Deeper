@@ -14,6 +14,30 @@ InkStroke line(List<Offset> pts, {double width = 2}) => InkStroke(
 );
 
 void main() {
+  test('objets : ajouter, déplacer, supprimer, annuler', () {
+    final c = InkController();
+    const it = PageItem(id: 'p', kind: PageItemKind.sticker, ref: 'dove', rect: Rect.fromLTWH(0, 0, 96, 96));
+    c.addItem(it, viewWidth: 800);
+    c.beginTransform();
+    for (var i = 1; i <= 3; i++) {
+      c.updateItem(it.copyWith(rect: it.rect.shift(Offset(10.0 * i, 0))));
+    }
+    c.endTransform();
+    expect(c.layer.items.single.rect.left, 30);
+    c.selectItem('p');
+    expect(c.selectedItemId, 'p');
+    c.removeItem('p');
+    expect(c.layer.items, isEmpty);
+    expect(c.selectedItemId, isNull);
+    c.undo();
+    expect(c.layer.items.single.rect.left, 30);
+    c.undo();
+    expect(c.layer.items.single.rect.left, 0);
+    c.undo();
+    expect(c.layer.isEmpty, isTrue);
+    expect(c.canUndo, isFalse);
+  });
+
   test('geste annulé : le calque revient tel quel, sans étape', () {
     final c = InkController();
     c.addStroke(line([const Offset(0, 0), const Offset(100, 0)]), viewWidth: 800);

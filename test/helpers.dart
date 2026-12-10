@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,6 +10,7 @@ export 'package:soon_deeper/app/providers.dart';
 import 'package:soon_deeper/app/providers.dart';
 import 'package:soon_deeper/app/settings.dart';
 import 'package:soon_deeper/data/database.dart';
+import 'package:soon_deeper/data/image_store.dart';
 import 'package:soon_deeper/data/models.dart';
 import 'package:soon_deeper/data/note_repository.dart';
 import 'package:soon_deeper/editor/note_document.dart';
@@ -14,13 +18,15 @@ import 'package:super_editor/super_editor.dart';
 import 'package:super_editor/super_editor_test.dart';
 
 /// Builds the whole app with in-memory prefs and database and a forced [locale].
-UncontrolledProviderScope testApp({Locale? locale}) {
+UncontrolledProviderScope testApp({Locale? locale, List<Override> overrides = const []}) {
   SharedPreferences.setMockInitialValues({});
   final db = AppDatabase.memory();
   final container = ProviderContainer(
     overrides: [
       settingsProvider.overrideWith(() => SettingsNotifier(initial: AppSettings(locale: locale))),
       databaseProvider.overrideWithValue(db),
+      imageStoreProvider.overrideWithValue(ImageStore(Directory.systemTemp.createTempSync('sd_store'))),
+      ...overrides,
     ],
   );
   return UncontrolledProviderScope(container: container, child: const SoonDeeperApp());

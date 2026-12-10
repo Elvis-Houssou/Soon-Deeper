@@ -18,6 +18,9 @@ class InkController extends ChangeNotifier {
 
   Set<String> selection = {};
 
+  /// Page item selected in insert mode.
+  String? selectedItemId;
+
   String? toJson() => inkToJson(_layer);
 
   bool get canUndo => _undo.isNotEmpty;
@@ -51,6 +54,29 @@ class InkController extends ChangeNotifier {
   void _dropStaleSelection() {
     final ids = {for (final s in _layer.strokes) s.id};
     selection = selection.intersection(ids);
+    if (!_layer.items.any((i) => i.id == selectedItemId)) selectedItemId = null;
+  }
+
+  void addItem(PageItem item, {required double viewWidth}) =>
+      _commit(_layer.withItems([..._layer.items, item], frameWidth: viewWidth));
+
+  void updateItem(PageItem item) =>
+      _commit(_layer.withItems([for (final i in _layer.items) i.id == item.id ? item : i]));
+
+  void removeItem(String id) {
+    _commit(
+      _layer.withItems([
+        for (final i in _layer.items)
+          if (i.id != id) i,
+      ]),
+    );
+    _dropStaleSelection();
+  }
+
+  void selectItem(String? id) {
+    if (id == selectedItemId) return;
+    selectedItemId = id;
+    notifyListeners();
   }
 
   void addStroke(InkStroke s, {required double viewWidth}) =>

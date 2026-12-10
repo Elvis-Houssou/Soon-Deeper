@@ -1,7 +1,12 @@
+import 'dart:convert';
+
+import 'dart:ui' show Color;
+
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 import '../app/settings.dart';
+import '../ink/ink_model.dart';
 import '../verses/verse_parser.dart';
 import '../verses/verse_ref.dart';
 import 'database.dart';
@@ -41,6 +46,9 @@ class NoteRepository {
       documentJson: n.documentJson,
       inkJson: n.inkJson,
       paper: Paper.values.asNameMap()[n.paper] ?? Paper.grid,
+      paperColor: n.paperColor == null ? null : Color(n.paperColor!),
+      paperPhoto: n.paperPhoto,
+      trashed: n.trashedAt != null,
       categoryId: n.categoryId,
       eventLabel: n.eventLabel,
       themeIds: themeIds,
@@ -96,7 +104,37 @@ class NoteRepository {
 
   Future<void> setEventLabel(String id, String? label) => _touch(id, NotesCompanion(eventLabel: Value(label)));
 
-  Future<void> setPaper(String id, Paper paper) => _touch(id, NotesCompanion(paper: Value(paper.name)));
+  Future<void> setPaper(String id, Paper paper, {Color? color, String? photo}) => _touch(
+    id,
+    NotesCompanion(
+      paper: Value(paper.name),
+      paperColor: Value(paper == Paper.color ? color?.toARGB32() : null),
+      paperPhoto: Value(paper == Paper.photo ? photo : null),
+    ),
+  );
+
+  /// Every image file a note uses (page items and photo backgrounds), trash included.
+  static int _itemCount(String? json) {
+    try {
+      return ((jsonDecode(json!) as Map<String, dynamic>)['items'] as List?)?.length ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  Future<Set<String>> allImageRefs() async {
+    final rows = await db.select(db.notes).get();
+    final refs = <String>{};
+    for (final n in rows) {
+      final layer = inkFromJson(n.inkJson);
+      refs.addAll([...imageRefs(layer), ?n.paperPhoto]);
+      // Ink this version cannot fully read keeps every name it mentions: never delete its photos.
+      if (!inkReadable(n.inkJson) || _itemCount(n.inkJson) != layer.items.length) {
+        refs.addAll(RegExp(r'"([^"\\]+)"').allMatches(n.inkJson!).map((m) => m[1]!));
+      }
+    }
+    return refs;
+  }
 
   Future<void> setThemes(String id, List<String> themeIds) => db.transaction(() async {
     await (db.delete(db.noteThemes)..where((t) => t.noteId.equals(id))).go();

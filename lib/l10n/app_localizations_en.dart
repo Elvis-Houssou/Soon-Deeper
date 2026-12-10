@@ -411,4 +411,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inkNewerVersion => 'Drawing made with a newer version of the app';
+
+  @override
+  String get noteNotFound => 'Note not found';
+
+  @override
+  String get modeInsert => 'Insert';
+
+  @override
+  String get modePage => 'Page';
+
+  @override
+  String get insertPhoto => 'Photo';
+
+  @override
+  String get insertSticker => 'Sticker';
+
+  @override
+  String get insertBox => 'Box';
+
+  @override
+  String get insertSeparator => 'Separator';
+
+  @override
+  String get insertVerse => 'Verse';
+
+  @override
+  String get insertSpeaker => 'Speaker';
+
+  @override
+  String get insertLink => 'Link';
+
+  @override
+  String get verseReference => 'Reference';
+
+  @override
+  String get photoGallery => 'Gallery';
+
+  @override
+  String get photoCamera => 'Camera';
+
+  @override
+  String get imageMissing => 'Image not found';
+
+  @override
+  String get itemDelete => 'Delete item';
+
+  @override
+  String get itemCrop => 'Crop';
+
+  @override
+  String get cropReset => 'Whole image';
+
+  @override
+  String get filterNone => 'Original';
+
+  @override
+  String get filterWarm => 'Warm';
+
+  @override
+  String get filterCool => 'Cool';
+
+  @override
+  String get filterMono => 'Black & white';
+
+  @override
+  String get filterSepia => 'Sepia';
+
+  @override
+  String get filterFade => 'Faded';
+
+  @override
+  String get paperLined => 'Lined';
+
+  @override
+  String get paperDotted => 'Dotted';
+
+  @override
+  String get paperParchment => 'Parchment';
+
+  @override
+  String get paperAbyss => 'Abyss';
+
+  @override
+  String get paperDawn => 'Dawn';
+
+  @override
+  String get paperPhoto => 'My photo';
+
+  @override
+  String get paperColor => 'Solid color';
 }

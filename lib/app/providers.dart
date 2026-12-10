@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/bookmark_repository.dart';
 import '../data/database.dart';
+import '../data/image_store.dart';
 import '../data/note_repository.dart';
 import '../data/taxonomy_repository.dart';
 import '../data/verse_index_repository.dart';
@@ -16,6 +17,9 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   ref.onDispose(db.close);
   return db;
 });
+
+/// Overridden at startup (main) with the app support folder, and in tests.
+final imageStoreProvider = Provider<ImageStore>((ref) => throw UnimplementedError('imageStoreProvider'));
 
 final noteRepositoryProvider = Provider((ref) => NoteRepository(ref.watch(databaseProvider)));
 

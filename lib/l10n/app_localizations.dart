@@ -880,6 +880,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drawing made with a newer version of the app'**
   String get inkNewerVersion;
+
+  /// No description provided for @noteNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Note not found'**
+  String get noteNotFound;
+
+  /// No description provided for @modeInsert.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get modeInsert;
+
+  /// No description provided for @modePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get modePage;
+
+  /// No description provided for @insertPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get insertPhoto;
+
+  /// No description provided for @insertSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticker'**
+  String get insertSticker;
+
+  /// No description provided for @insertBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Box'**
+  String get insertBox;
+
+  /// No description provided for @insertSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'Separator'**
+  String get insertSeparator;
+
+  /// No description provided for @insertVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse'**
+  String get insertVerse;
+
+  /// No description provided for @insertSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker'**
+  String get insertSpeaker;
+
+  /// No description provided for @insertLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get insertLink;
+
+  /// No description provided for @verseReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get verseReference;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get photoGallery;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get photoCamera;
+
+  /// No description provided for @imageMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Image not found'**
+  String get imageMissing;
+
+  /// No description provided for @itemDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get itemDelete;
+
+  /// No description provided for @itemCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get itemCrop;
+
+  /// No description provided for @cropReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole image'**
+  String get cropReset;
+
+  /// No description provided for @filterNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get filterNone;
+
+  /// No description provided for @filterWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get filterWarm;
+
+  /// No description provided for @filterCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool'**
+  String get filterCool;
+
+  /// No description provided for @filterMono.
+  ///
+  /// In en, this message translates to:
+  /// **'Black & white'**
+  String get filterMono;
+
+  /// No description provided for @filterSepia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sepia'**
+  String get filterSepia;
+
+  /// No description provided for @filterFade.
+  ///
+  /// In en, this message translates to:
+  /// **'Faded'**
+  String get filterFade;
+
+  /// No description provided for @paperLined.
+  ///
+  /// In en, this message translates to:
+  /// **'Lined'**
+  String get paperLined;
+
+  /// No description provided for @paperDotted.
+  ///
+  /// In en, this message translates to:
+  /// **'Dotted'**
+  String get paperDotted;
+
+  /// No description provided for @paperParchment.
+  ///
+  /// In en, this message translates to:
+  /// **'Parchment'**
+  String get paperParchment;
+
+  /// No description provided for @paperAbyss.
+  ///
+  /// In en, this message translates to:
+  /// **'Abyss'**
+  String get paperAbyss;
+
+  /// No description provided for @paperDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get paperDawn;
+
+  /// No description provided for @paperPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'My photo'**
+  String get paperPhoto;
+
+  /// No description provided for @paperColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid color'**
+  String get paperColor;
 }
 
 class _AppLocalizationsDelegate

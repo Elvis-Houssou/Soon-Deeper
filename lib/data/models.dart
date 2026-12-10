@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import '../app/settings.dart';
 import '../verses/verse_ref.dart';
 
@@ -33,6 +35,9 @@ class NoteDetail {
     this.documentJson,
     this.inkJson,
     required this.paper,
+    this.trashed = false,
+    this.paperColor,
+    this.paperPhoto,
     this.categoryId,
     this.eventLabel,
     this.themeIds = const [],
@@ -47,6 +52,15 @@ class NoteDetail {
   final String? documentJson;
   final String? inkJson;
   final Paper paper;
+
+  /// In the trash (links to it show "note not found").
+  final bool trashed;
+
+  /// Set when [paper] is [Paper.color].
+  final Color? paperColor;
+
+  /// Image store file name, set when [paper] is [Paper.photo].
+  final String? paperPhoto;
   final String? categoryId;
   final String? eventLabel;
   final List<String> themeIds;

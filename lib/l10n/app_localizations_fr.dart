@@ -86,10 +86,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paper => 'Papier';
 
   @override
-  String get paperGrid => 'Quadrillé';
+  String get paperGrid => 'Quadrillée';
 
   @override
-  String get paperBlank => 'Blanc';
+  String get paperBlank => 'Blanche';
 
   @override
   String get add => 'Ajouter';
@@ -415,4 +415,94 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get inkNewerVersion =>
       'Dessin créé par une version plus récente de l\'appli';
+
+  @override
+  String get noteNotFound => 'Note introuvable';
+
+  @override
+  String get modeInsert => 'Insérer';
+
+  @override
+  String get modePage => 'Page';
+
+  @override
+  String get insertPhoto => 'Photo';
+
+  @override
+  String get insertSticker => 'Autocollant';
+
+  @override
+  String get insertBox => 'Encadré';
+
+  @override
+  String get insertSeparator => 'Séparateur';
+
+  @override
+  String get insertVerse => 'Verset';
+
+  @override
+  String get insertSpeaker => 'Orateur';
+
+  @override
+  String get insertLink => 'Lien';
+
+  @override
+  String get verseReference => 'Référence';
+
+  @override
+  String get photoGallery => 'Galerie';
+
+  @override
+  String get photoCamera => 'Appareil photo';
+
+  @override
+  String get imageMissing => 'Image introuvable';
+
+  @override
+  String get itemDelete => 'Supprimer l\'objet';
+
+  @override
+  String get itemCrop => 'Recadrer';
+
+  @override
+  String get cropReset => 'Image entière';
+
+  @override
+  String get filterNone => 'Original';
+
+  @override
+  String get filterWarm => 'Chaud';
+
+  @override
+  String get filterCool => 'Froid';
+
+  @override
+  String get filterMono => 'Noir et blanc';
+
+  @override
+  String get filterSepia => 'Sépia';
+
+  @override
+  String get filterFade => 'Pâli';
+
+  @override
+  String get paperLined => 'Lignée';
+
+  @override
+  String get paperDotted => 'Pointillée';
+
+  @override
+  String get paperParchment => 'Parchemin';
+
+  @override
+  String get paperAbyss => 'Abysse';
+
+  @override
+  String get paperDawn => 'Aube';
+
+  @override
+  String get paperPhoto => 'Ma photo';
+
+  @override
+  String get paperColor => 'Couleur unie';
 }

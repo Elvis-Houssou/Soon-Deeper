@@ -15,6 +15,7 @@ import '../editor/editor_style.dart';
 import '../editor/block_effects.dart';
 import '../editor/element_panel.dart';
 import '../editor/note_document.dart';
+import '../editor/separator_block.dart';
 import '../editor/text_palette.dart';
 import '../editor/verse_auto_format.dart';
 import '../editor/verse_block.dart';
@@ -24,6 +25,8 @@ import '../ink/ink_model.dart';
 import '../ink/ink_settings.dart';
 import '../ink/ruler.dart';
 import '../ink/stylus_palette.dart';
+import '../insert/insert_palette.dart';
+import '../insert/page_items_view.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 import '../verses/verse_parser.dart';
@@ -31,10 +34,13 @@ import '../verses/verse_ref.dart';
 import '../verses/verse_style.dart';
 import 'note_editor_controller.dart';
 import 'note_metadata_sheet.dart';
+import '../app/theme.dart';
+import 'page_palette.dart';
 import 'paper_background.dart';
 
 /// Texte: typing edits the text; Stylet: the free layer catches pointers.
-enum NoteMode { text, stylus }
+/// Texte: typing; Stylet: ink; Insérer: page items and blocks; Page: background.
+enum NoteMode { text, stylus, insert, page }
 
 class NoteScreen extends ConsumerStatefulWidget {
   const NoteScreen({super.key, required this.noteId, this.isNew = false});
@@ -76,6 +82,9 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   late final NoteEditorController _editor = NoteEditorController(_repo, widget.noteId);
   NoteDetail? _note;
   List<VerseRef> _verses = const [];
+
+  /// Note the caret's link points to, if any.
+  String? _linkNoteId;
 
   // Desktop window close can skip inactive/paused: save before exiting.
   late final _exitListener = AppLifecycleListener(
@@ -135,6 +144,18 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final node = id == null ? null : _doc?.getNodeById(id);
     final verseId = node?.getMetadataValue('blockType') == verseAttribution ? id : null;
     if (verseId != _verseNodeId && mounted) setState(() => _verseNodeId = verseId);
+    String? link;
+    final pos = _composer.selection?.extent.nodePosition;
+    if (node is TextNode && pos is TextNodePosition) {
+      // The caret right after a link's last letter is still "in" it.
+      for (final o in {pos.offset, pos.offset - 1}) {
+        if (o < 0 || o >= node.text.length) continue;
+        for (final a in node.text.getAllAttributionsAt(o)) {
+          if (a is LinkAttribution) link ??= noteIdFromLink(a.plainTextUri);
+        }
+      }
+    }
+    if (link != _linkNoteId && mounted) setState(() => _linkNoteId = link);
   }
 
   Future<void> _openVersePanel() => showModalBottomSheet<void>(
@@ -201,13 +222,16 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   void _setMode(NoteMode m) {
     if (m == _mode) return;
     setState(() => _mode = m);
-    if (m == NoteMode.stylus) {
+    if (m == NoteMode.stylus || m == NoteMode.insert) {
       _bodyFocus.unfocus();
       _stylusFocus.requestFocus();
-    } else {
+    }
+    if (m != NoteMode.stylus) {
       _canvasKey.currentState?.commitLive();
       _ink?.clearSelection();
     }
+    if (m != NoteMode.insert) _ink?.selectItem(null);
+    if (m == NoteMode.text) _bodyFocus.requestFocus();
     _updatePad();
   }
 
@@ -252,6 +276,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
       showDragHandle: true,
       builder: (_) => NoteMetadataSheet(noteId: widget.noteId),
     );
+    await _reloadNote();
+  }
+
+  Future<void> _reloadNote() async {
     final n = await _repo.getNote(widget.noteId);
     if (mounted && n != null) setState(() => _note = n);
   }
@@ -259,11 +287,15 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final note = _note;
+    final outer = Theme.of(context);
+    final outerDark = outer.brightness == Brightness.dark;
+    // A fixed-tone background (Abysse, Parchemin…) gets the theme that keeps its text readable.
+    final pageDark = note == null ? outerDark : paperIsDark(note.paper, note.paperColor, outer.brightness);
+    final theme = pageDark == outerDark ? outer : (pageDark ? buildDarkTheme() : buildLightTheme());
     final lang = Localizations.localeOf(context).languageCode;
     final marks = ref.watch(bookmarksProvider).value ?? const [];
     final noteMarks = marks.where((m) => m.noteId == widget.noteId).toList();
-    final note = _note;
     final wide = MediaQuery.sizeOf(context).width >= 840;
     final customStyles = ref.watch(customVerseStylesProvider).value ?? const <VerseStyle>[];
     final defaultStyle = ref.watch(settingsProvider.select((s) => s.defaultVerseStyleId));
@@ -331,6 +363,17 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                             enabled: !_inkLocked,
                             tooltip: _inkLocked ? l.inkNewerVersion : l.modeStylus,
                           ),
+                          ButtonSegment(
+                            value: NoteMode.insert,
+                            icon: const Icon(Icons.add_box_outlined, key: Key('mode-insert')),
+                            enabled: !_inkLocked,
+                            tooltip: _inkLocked ? l.inkNewerVersion : l.modeInsert,
+                          ),
+                          ButtonSegment(
+                            value: NoteMode.page,
+                            icon: const Icon(Icons.wallpaper, key: Key('mode-page')),
+                            tooltip: l.modePage,
+                          ),
                         ],
                         selected: {_mode},
                         onSelectionChanged: (s) => _setMode(s.single),
@@ -340,9 +383,19 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                     Expanded(
                       child: SizedBox(
                         height: 56,
-                        child: _mode == NoteMode.text
-                            ? TextPalette(editor: _ed!, customStyles: customStyles)
-                            : StylusPalette(ink: _ink!),
+                        child: switch (_mode) {
+                          NoteMode.text => TextPalette(editor: _ed!, customStyles: customStyles),
+                          NoteMode.stylus => StylusPalette(ink: _ink!),
+                          NoteMode.insert => InsertPalette(
+                            editor: _ed!,
+                            ink: _ink!,
+                            noteId: widget.noteId,
+                            bodyWidth: _bodyWidth,
+                            scroll: _scroll,
+                            onTextInserted: () => _setMode(NoteMode.text),
+                          ),
+                          NoteMode.page => PagePalette(note: note, onChanged: _reloadNote),
+                        },
                       ),
                     ),
                   ],
@@ -354,6 +407,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                       Expanded(
                         child: PaperBackground(
                           paper: note.paper,
+                          color: note.paperColor,
+                          photo: note.paperPhoto,
+                          store: ref.read(imageStoreProvider),
+                          theme: theme,
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                             child: Column(
@@ -376,7 +433,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                       _bodyWidth = box.maxWidth;
                                       return CallbackShortcuts(
                                         bindings: {
-                                          if (_mode == NoteMode.stylus) ...{
+                                          if (_mode == NoteMode.stylus || _mode == NoteMode.insert) ...{
                                             const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () =>
                                                 _ink!.undo(),
                                             const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): () =>
@@ -401,6 +458,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                   editor: _ed!,
                                                   focusNode: _bodyFocus,
                                                   scrollController: _scroll,
+                                                  // One IME role per note: a linked note opens over this one.
+                                                  inputRole: 'note-${widget.noteId}',
                                                   autofocus: widget.isNew,
                                                   stylesheet: noteStylesheet(
                                                     theme,
@@ -410,6 +469,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                   componentBuilders: [
                                                     VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
                                                     const BoxedParagraphComponentBuilder(),
+                                                    const SeparatorComponentBuilder(),
                                                     ...defaultComponentBuilders,
                                                   ],
                                                   selectionStyle: noteSelectionStyle(theme),
@@ -418,6 +478,15 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                     clearSelectionWhenEditorLosesFocus: false,
                                                     clearSelectionWhenImeConnectionCloses: false,
                                                   ),
+                                                ),
+                                              ),
+                                              Positioned.fill(
+                                                child: PageItemsView(
+                                                  controller: _ink!,
+                                                  scroll: _scroll,
+                                                  width: _bodyWidth,
+                                                  active: _mode == NoteMode.insert,
+                                                  store: ref.read(imageStoreProvider),
                                                 ),
                                               ),
                                               Positioned.fill(
@@ -443,7 +512,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                     },
                                   ),
                                 ),
-                                if (_verses.isNotEmpty)
+                                if (_verses.isNotEmpty || _linkNoteId != null)
                                   SafeArea(
                                     top: false,
                                     child: SizedBox(
@@ -452,6 +521,30 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                         scrollDirection: Axis.horizontal,
                                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                         children: [
+                                          if (_linkNoteId case final target?)
+                                            Padding(
+                                              padding: const EdgeInsets.only(right: 6),
+                                              child: FutureBuilder(
+                                                key: ValueKey(target),
+                                                future: _repo.getNote(target),
+                                                builder: (context, snap) {
+                                                  final n = snap.data;
+                                                  final found = n != null && !n.trashed;
+                                                  return ActionChip(
+                                                    key: const Key('openLink'),
+                                                    avatar: const Icon(Icons.link, size: 18),
+                                                    label: Text(
+                                                      !snap.hasData && snap.connectionState != ConnectionState.done
+                                                          ? '…'
+                                                          : found
+                                                          ? (n.title.isEmpty ? l.untitled : n.title)
+                                                          : l.noteNotFound,
+                                                    ),
+                                                    onPressed: found ? () => context.push('/note/$target') : null,
+                                                  );
+                                                },
+                                              ),
+                                            ),
                                           for (final v in _verses)
                                             Padding(
                                               padding: const EdgeInsets.only(right: 6),
