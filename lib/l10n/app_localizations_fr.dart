@@ -677,4 +677,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get verseText => 'Texte du verset';
+
+  @override
+  String get verseRefUnknown => 'Référence non reconnue';
+
+  @override
+  String get recentVerses => 'Récents';
 }

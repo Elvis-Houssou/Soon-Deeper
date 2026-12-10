@@ -1,4 +1,7 @@
+import 'package:drift/drift.dart';
+
 import '../verses/bible_books.dart';
+import '../verses/verse_ref.dart';
 import 'database.dart';
 
 class VerseIndexEntry {
@@ -31,4 +34,21 @@ class VerseIndexRepository {
         });
         return list;
       });
+
+  /// References used in notes outside the trash, those of the most recently edited notes first, without repeats.
+  Future<List<VerseRef>> recentRefs({int limit = 8}) async {
+    final rows = await db
+        .customSelect(
+          'SELECT v.book, v.chapter, v.verse_start, v.verse_end, MAX(n.updated_at) AS u FROM note_verses v '
+          'JOIN notes n ON n.id = v.note_id WHERE n.trashed_at IS NULL '
+          'GROUP BY v.book, v.chapter, v.verse_start, v.verse_end ORDER BY u DESC LIMIT ?',
+          variables: [Variable.withInt(limit)],
+          readsFrom: {db.noteVerses, db.notes},
+        )
+        .get();
+    return [
+      for (final r in rows)
+        VerseRef(r.read<String>('book'), r.read<int>('chapter'), r.read<int?>('verse_start'), r.read<int?>('verse_end')),
+    ];
+  }
 }

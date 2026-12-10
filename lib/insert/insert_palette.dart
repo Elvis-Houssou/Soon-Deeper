@@ -20,10 +20,9 @@ import '../editor/verse_auto_format.dart';
 import '../ink/ink_controller.dart';
 import '../ink/ink_model.dart';
 import '../l10n/app_localizations.dart';
-import '../verses/verse_parser.dart';
-import '../verses/verse_ref.dart';
 import 'crop_dialog.dart';
 import 'free_verse.dart';
+import 'verse_ref_dialog.dart';
 import 'note_link_picker.dart';
 import 'page_items_view.dart';
 import 'sticker_picker.dart';
@@ -79,11 +78,6 @@ Future<Size?> _imageSize(File f) async {
 }
 
 /// A verse reference typed alone ("Jean 3:16"), or null.
-VerseMatch? _wholeRef(String text) {
-  final t = text.trim();
-  return findVerseRefs(t).where((m) => m.start == 0 && m.end == t.length).firstOrNull;
-}
-
 String filterName(AppLocalizations l, ImageFilterKind f) => switch (f) {
   ImageFilterKind.none => l.filterNone,
   ImageFilterKind.warm => l.filterWarm,
@@ -169,32 +163,8 @@ class InsertPalette extends ConsumerWidget {
       ParagraphNode(id: const Uuid().v4(), text: AttributedText(text), metadata: meta);
 
   Future<void> _verse(BuildContext context) async {
-    final l = AppLocalizations.of(context);
-    final c = TextEditingController();
-    final refText = await showDialog<String>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setState) => AlertDialog(
-          title: Text(l.insertVerse),
-          content: TextField(
-            key: const Key('verseRefField'),
-            controller: c,
-            autofocus: true,
-            decoration: InputDecoration(labelText: l.verseReference, hintText: 'Jean 3:16'),
-            onChanged: (_) => setState(() {}),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
-            FilledButton(
-              key: const Key('verseRefOk'),
-              onPressed: _wholeRef(c.text) == null ? null : () => Navigator.pop(ctx, c.text.trim()),
-              child: Text(l.ok),
-            ),
-          ],
-        ),
-      ),
-    );
-    final m = refText == null ? null : _wholeRef(refText);
+    final refText = await showVerseRefDialog(context);
+    final m = refText == null ? null : wholeVerseRef(refText);
     if (m == null) return;
     // The caret goes into the verse: the text is pasted or typed right there.
     final v = verseNode(ref: m.ref, refText: refText!, text: AttributedText(''));

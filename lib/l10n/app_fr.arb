@@ -256,5 +256,7 @@
   "verseFloat": "Placer librement sur la page",
   "verseInline": "Remettre dans le texte",
   "verseItemEdit": "Modifier le verset",
-  "verseText": "Texte du verset"
+  "verseText": "Texte du verset",
+  "verseRefUnknown": "Référence non reconnue",
+  "recentVerses": "Récents"
 }

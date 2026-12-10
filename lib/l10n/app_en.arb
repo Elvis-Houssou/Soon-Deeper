@@ -257,5 +257,7 @@
   "verseFloat": "Place freely on the page",
   "verseInline": "Put back in the text",
   "verseItemEdit": "Edit the verse",
-  "verseText": "Verse text"
+  "verseText": "Verse text",
+  "verseRefUnknown": "Reference not recognized",
+  "recentVerses": "Recent"
 }

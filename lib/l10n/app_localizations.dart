@@ -1348,6 +1348,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verse text'**
   String get verseText;
+
+  /// No description provided for @verseRefUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference not recognized'**
+  String get verseRefUnknown;
+
+  /// No description provided for @recentVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get recentVerses;
 }
 
 class _AppLocalizationsDelegate

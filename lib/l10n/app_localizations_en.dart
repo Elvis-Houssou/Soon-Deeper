@@ -654,4 +654,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verseText => 'Verse text';
+
+  @override
+  String get verseRefUnknown => 'Reference not recognized';
+
+  @override
+  String get recentVerses => 'Recent';
 }
