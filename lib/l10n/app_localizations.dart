@@ -1060,6 +1060,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Solid color'**
   String get paperColor;
+
+  /// No description provided for @backupSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupSection;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a backup'**
+  String get backupCreate;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get backupRestore;
+
+  /// No description provided for @backupFileStem.
+  ///
+  /// In en, this message translates to:
+  /// **'backup'**
+  String get backupFileStem;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The notes in the backup will be added. No note on this device will be deleted.'**
+  String get backupRestoreConfirm;
+
+  /// No description provided for @backupRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore complete: {added} added, {updated} updated'**
+  String backupRestored(int added, int updated);
+
+  /// No description provided for @backupNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup comes from a newer version of Soon Deeper. Please update the app.'**
+  String get backupNewer;
+
+  /// No description provided for @backupNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Soon Deeper backup.'**
+  String get backupNotABackup;
+
+  /// No description provided for @backupDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is damaged. Nothing was changed.'**
+  String get backupDamaged;
 }
 
 class _AppLocalizationsDelegate

@@ -501,4 +501,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paperColor => 'Solid color';
+
+  @override
+  String get backupSection => 'Backup';
+
+  @override
+  String get backupCreate => 'Create a backup';
+
+  @override
+  String get backupRestore => 'Restore a backup';
+
+  @override
+  String get backupFileStem => 'backup';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupRestoreConfirm =>
+      'The notes in the backup will be added. No note on this device will be deleted.';
+
+  @override
+  String get backupRestoreAction => 'Restore';
+
+  @override
+  String backupRestored(int added, int updated) {
+    return 'Restore complete: $added added, $updated updated';
+  }
+
+  @override
+  String get backupNewer =>
+      'This backup comes from a newer version of Soon Deeper. Please update the app.';
+
+  @override
+  String get backupNotABackup => 'This file is not a Soon Deeper backup.';
+
+  @override
+  String get backupDamaged => 'This backup is damaged. Nothing was changed.';
 }

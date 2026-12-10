@@ -188,5 +188,26 @@
   "paperAbyss": "Abyss",
   "paperDawn": "Dawn",
   "paperPhoto": "My photo",
-  "paperColor": "Solid color"
+  "paperColor": "Solid color",
+  "backupSection": "Backup",
+  "backupCreate": "Create a backup",
+  "backupRestore": "Restore a backup",
+  "backupFileStem": "backup",
+  "backupSaved": "Backup saved",
+  "backupRestoreConfirm": "The notes in the backup will be added. No note on this device will be deleted.",
+  "backupRestoreAction": "Restore",
+  "backupRestored": "Restore complete: {added} added, {updated} updated",
+  "@backupRestored": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNewer": "This backup comes from a newer version of Soon Deeper. Please update the app.",
+  "backupNotABackup": "This file is not a Soon Deeper backup.",
+  "backupDamaged": "This backup is damaged. Nothing was changed."
 }

@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show debugPrint;
+
 import 'package:uuid/uuid.dart';
 
 final _refPattern = RegExp(r'^[A-Za-z0-9-]{1,64}(\.[a-z0-9]{1,5})?$');
@@ -41,14 +43,20 @@ class ImageStore {
     ]..sort();
   }
 
-  /// Deletes files no note refers to (trash included); returns how many.
-  Future<int> collectGarbage(Set<String> referenced) async {
+  /// Deletes files no note refers to (trash included) and older than [minAge]
+  /// (a fresh import may not be saved in its note yet); returns how many.
+  Future<int> collectGarbage(Set<String> referenced, {Duration minAge = Duration.zero}) async {
     if (!await _dir.exists()) return 0;
+    final cutoff = DateTime.now().subtract(minAge);
     var n = 0;
     await for (final f in _dir.list()) {
-      if (f is File && !referenced.contains(f.uri.pathSegments.last)) {
+      if (f is! File || referenced.contains(f.uri.pathSegments.last)) continue;
+      try {
+        if (minAge > Duration.zero && (await f.lastModified()).isAfter(cutoff)) continue;
         await f.delete();
         n++;
+      } on FileSystemException catch (e) {
+        debugPrint('collectGarbage: $e');
       }
     }
     return n;

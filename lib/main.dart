@@ -15,7 +15,11 @@ Future<void> main() async {
   runApp(UncontrolledProviderScope(container: container, child: const SoonDeeperApp()));
   // Notes stay 30 days in the trash; then images no note uses any more are removed.
   Future(() async {
-    await repo.purgeTrashedBefore(DateTime.now().subtract(trashRetention));
-    await store.collectGarbage(await repo.allImageRefs());
+    try {
+      await repo.purgeTrashedBefore(DateTime.now().subtract(trashRetention));
+      await store.collectGarbage(await repo.allImageRefs(), minAge: const Duration(minutes: 10));
+    } catch (e) {
+      debugPrint('startup clean-up: $e');
+    }
   });
 }

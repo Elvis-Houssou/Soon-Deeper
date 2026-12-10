@@ -29,4 +29,14 @@ void main() {
     expect(isValidImageRef('3f2a-b.png'), isTrue);
     await expectLater(store.writeFile('..\\x', [1]), throwsArgumentError);
   });
+
+  test('ménage : un fichier récent est épargné', () async {
+    final tmp = await Directory.systemTemp.createTemp('sd_img');
+    addTearDown(() => tmp.delete(recursive: true));
+    final store = ImageStore(Directory('${tmp.path}/root'));
+    await store.writeFile('neuve.png', [1]);
+    expect(await store.collectGarbage({}, minAge: const Duration(minutes: 10)), 0);
+    expect(store.fileFor('neuve.png').existsSync(), isTrue);
+    expect(await store.collectGarbage({}), 1);
+  });
 }

@@ -188,5 +188,26 @@
   "paperAbyss": "Abysse",
   "paperDawn": "Aube",
   "paperPhoto": "Ma photo",
-  "paperColor": "Couleur unie"
+  "paperColor": "Couleur unie",
+  "backupSection": "Sauvegarde",
+  "backupCreate": "Créer une sauvegarde",
+  "backupRestore": "Restaurer une sauvegarde",
+  "backupFileStem": "sauvegarde",
+  "backupSaved": "Sauvegarde enregistrée",
+  "backupRestoreConfirm": "Les notes de la sauvegarde seront ajoutées. Aucune note de cet appareil ne sera supprimée.",
+  "backupRestoreAction": "Restaurer",
+  "backupRestored": "Restauration terminée : {added, plural, =0{0 ajoutée} =1{1 ajoutée} other{{added} ajoutées}}, {updated, plural, =0{0 mise à jour} =1{1 mise à jour} other{{updated} mises à jour}}",
+  "@backupRestored": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNewer": "Cette sauvegarde vient d'une version plus récente de Soon Deeper. Mettez l'application à jour.",
+  "backupNotABackup": "Ce fichier n'est pas une sauvegarde Soon Deeper.",
+  "backupDamaged": "Cette sauvegarde est abîmée. Rien n'a été modifié."
 }

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/settings.dart';
+import '../backup/backup_section.dart';
 import '../note/page_palette.dart' show paperName;
 import '../l10n/app_localizations.dart';
 
@@ -70,6 +71,7 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const BackupSection(),
           const SizedBox(height: 16),
           ListTile(
             key: const Key('myVerseStyles'),
