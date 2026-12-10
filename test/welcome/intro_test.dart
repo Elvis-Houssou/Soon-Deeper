@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:soon_deeper/app/providers.dart';
 import 'package:soon_deeper/library/library_screen.dart';
 import 'package:soon_deeper/welcome/intro_screen.dart';
 

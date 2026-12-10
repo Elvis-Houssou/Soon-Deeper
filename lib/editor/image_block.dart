@@ -158,15 +158,20 @@ class _ImageBlockComponentState extends State<ImageBlockComponent>
 }
 
 /// The five places of an image, as chips: three in the text, two on the page.
-List<Widget> imageLayoutChoices(BuildContext context, {required String current, required ValueChanged<String> onPick}) {
+List<Widget> imageLayoutChoices(
+  BuildContext context, {
+  required String current,
+  required ValueChanged<String> onPick,
+  bool onPage = true,
+}) {
   final l = AppLocalizations.of(context);
   return [
     for (final (id, icon, label) in [
       ('inline', LucideIcons.rectangleHorizontal, l.imgInline),
       ('left', LucideIcons.panelLeft, l.imgLeft),
       ('right', LucideIcons.panelRight, l.imgRight),
-      ('behind', LucideIcons.layers2, l.imgBehind),
-      ('front', LucideIcons.layers, l.imgFront),
+      if (onPage) ('behind', LucideIcons.layers2, l.imgBehind),
+      if (onPage) ('front', LucideIcons.layers, l.imgFront),
     ])
       ChoiceChip(
         key: Key('imgLayout-$id'),

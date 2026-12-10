@@ -84,6 +84,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   double _sheetH = 0;
   final _sheetKey = GlobalKey();
   final _layoutKey = GlobalKey();
+
+  /// Verses and images moved between the text and the page this session: (block id, block type, item).
+  /// Text and ink keep separate undo histories, so an undo on one side could leave a move in neither place.
+  final _moves = <_Move>[];
   double _bottomPad = 120;
   double _bodyWidth = 1;
   Ruler? _ruler;
@@ -184,11 +188,13 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
       editor: _ed!,
       nodeId: _verseNodeId!,
       onDone: () => Navigator.pop(sheet),
-      onFloat: () {
-        final id = _verseNodeId!;
-        Navigator.pop(sheet);
-        _floatVerse(id);
-      },
+      onFloat: _inkLocked
+          ? null
+          : () {
+              final id = _verseNodeId!;
+              Navigator.pop(sheet);
+              _floatVerse(id);
+            },
     ),
   );
 
@@ -243,6 +249,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     // Laid out narrower by its text size, then scaled up into the box: the same look as in the text.
     final viewWidth = box.width * inkScale(_ink!.layer, _bodyWidth);
     final item = verseItemFrom(node, pageRect: box, baseWidth: viewWidth / scale);
+    _addMove(nodeId, verseAttribution, item);
     _ink!.addItem(item, viewWidth: _bodyWidth);
     _pickVerse(item.id);
   }
@@ -260,7 +267,12 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
         child: Wrap(
           spacing: 6,
           runSpacing: 6,
-          children: imageLayoutChoices(sheet, current: current, onPick: (p) => Navigator.pop(sheet, p)),
+          children: imageLayoutChoices(
+            sheet,
+            current: current,
+            onPick: (p) => Navigator.pop(sheet, p),
+            onPage: !_inkLocked,
+          ),
         ),
       ),
     );
@@ -280,16 +292,15 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final r = _liftBlock(nodeId, keep: text);
     if (r == null) return;
     final w = current == 'inline' ? r.width : r.width * .4;
-    _ink!.addItem(
-      PageItem(
-        id: const Uuid().v4(),
-        kind: PageItemKind.image,
-        ref: node.getMetadataValue('img') as String? ?? '',
-        rect: Rect.fromLTWH(current == 'right' ? r.right - w : r.left, r.top, w, w * ratio),
-        behind: pick == 'behind',
-      ),
-      viewWidth: _bodyWidth,
+    final item = PageItem(
+      id: const Uuid().v4(),
+      kind: PageItemKind.image,
+      ref: node.getMetadataValue('img') as String? ?? '',
+      rect: Rect.fromLTWH(current == 'right' ? r.right - w : r.left, r.top, w, w * ratio),
+      behind: pick == 'behind',
     );
+    _addMove(nodeId, imageAttribution, item);
+    _ink!.addItem(item, viewWidth: _bodyWidth);
   }
 
   /// Long press on a free verse: Insérer mode, with it selected and its actions shown.
@@ -319,9 +330,60 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
 
   Timer? _detectTimer;
 
+  /// A new move replaces older ones on the same block or item: only the latest says where it belongs.
+  void _addMove(String block, Attribution type, PageItem item) {
+    _moves.removeWhere((m) => m.block == block || m.item.id == item.id);
+    final m = _Move(block, type, item);
+    _moves.add(m);
+    // History sizes once the move is done: only an undo past them may put the item back.
+    scheduleMicrotask(() {
+      m.text = _ed?.history.length ?? 0;
+      m.ink = _ink?.undoDepth ?? 0;
+    });
+  }
+
+  /// After an undo, puts back on the page any moved verse or image left nowhere (a duplicate beats a loss).
+  /// A deliberate deletion grows the histories instead, and stays deleted.
+  void _keepMoves() {
+    if (_moves.isEmpty) return;
+    // Checked once the current edit is over: a move in progress records its new pair first.
+    scheduleMicrotask(() {
+      final doc = _doc, ink = _ink, ed = _ed;
+      if (!mounted || doc == null || ink == null || ed == null) return;
+      for (final m in List.of(_moves)) {
+        if (m.text < 0) continue;
+        final undone = ed.history.length < m.text || ink.undoDepth < m.ink;
+        final inText = doc.getNodeById(m.block)?.getMetadataValue('blockType') == m.type;
+        if (undone && !inText && !ink.layer.items.any((i) => i.id == m.item.id)) {
+          ink.addItem(m.item, viewWidth: _bodyWidth);
+          m.ink = ink.undoDepth;
+        }
+      }
+    });
+  }
+
+  /// Enter inside an image block's text copies the image into the new block: only the first keeps it.
+  void _dedupeImages(Document doc) {
+    String? prev;
+    for (final n in doc) {
+      final img = n.getMetadataValue('img');
+      if (n is ParagraphNode && img != null && img == prev) {
+        final plain = ParagraphNode(id: n.id, text: n.text);
+        scheduleMicrotask(() {
+          if (mounted && _doc?.getNodeById(n.id)?.getMetadataValue('img') == img) {
+            _ed!.execute([ReplaceNodeRequest(existingNodeId: n.id, newNode: plain)]);
+          }
+        });
+      }
+      prev = img as String?;
+    }
+  }
+
   void _changed() {
     final doc = _doc;
     if (doc == null) return;
+    _keepMoves();
+    _dedupeImages(doc);
     _editor.onChangedDeferred(
       () => (
         title: _title.text,
@@ -344,6 +406,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   }
 
   void _inkChanged() {
+    _keepMoves();
     if (!(_ink?.layer.isEmpty ?? true)) _hadInk = true;
     _changed();
     _updatePad();
@@ -765,7 +828,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                   key: ValueKey(_verseNodeId),
                                   editor: _ed!,
                                   nodeId: _verseNodeId!,
-                                  onFloat: () => _floatVerse(_verseNodeId!),
+                                  onFloat: _inkLocked ? null : () => _floatVerse(_verseNodeId!),
                                 ),
                               ),
                           ],
@@ -793,6 +856,11 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                           noteId: widget.noteId,
                           bodyWidth: _bodyWidth,
                           scroll: _scroll,
+                          onMoved: (block, item) => _addMove(
+                            block,
+                            item.kind == PageItemKind.verse ? verseAttribution : imageAttribution,
+                            item,
+                          ),
                           onTextInserted: () {
                             _setMode(NoteMode.text);
                             _closeSheet();
@@ -837,4 +905,14 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
             ),
     );
   }
+}
+
+/// A verse or image moved between the text and the page, with the history sizes right after the move.
+class _Move {
+  _Move(this.block, this.type, this.item);
+
+  final String block;
+  final Attribution type;
+  final PageItem item;
+  int text = -1, ink = -1;
 }

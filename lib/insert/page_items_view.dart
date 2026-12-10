@@ -155,6 +155,8 @@ class _PageItemsViewState extends State<PageItemsView> {
                     onDoubleTap: widget.active && i.kind == PageItemKind.verse && widget.onEditVerse != null
                         ? () => widget.onEditVerse!(i)
                         : null,
+                    // Outside Insérer a free verse lets the note scroll under the finger.
+                    onVerticalDragUpdate: widget.active ? null : (d) => _scrollBy(d.delta.dy),
                     onPanStart: widget.active ? (d) => _begin(i, d.globalPosition) : null,
                     onPanUpdate: widget.active ? (d) => _move(d.globalPosition) : null,
                     onPanEnd: widget.active ? (_) => _end() : null,

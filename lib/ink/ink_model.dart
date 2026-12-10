@@ -229,7 +229,10 @@ String? inkToJson(InkLayer layer) {
 bool inkReadable(String? json) {
   if (json == null || json.isEmpty) return true;
   try {
-    return (jsonDecode(json) as Map<String, dynamic>)['v'] == 1;
+    final j = jsonDecode(json) as Map<String, dynamic>;
+    // An item kind this version does not know would be dropped on save: never overwrite it.
+    final kinds = PageItemKind.values.asNameMap();
+    return j['v'] == 1 && (j['items'] as List? ?? const []).every((i) => kinds.containsKey((i as Map)['k']));
   } catch (_) {
     return false;
   }

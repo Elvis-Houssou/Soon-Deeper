@@ -98,7 +98,11 @@ class InsertPalette extends ConsumerWidget {
     required this.bodyWidth,
     required this.scroll,
     required this.onTextInserted,
+    this.onMoved,
   });
+
+  /// A page item became the text block [blockId]: the note keeps the pair so an undo never loses both.
+  final void Function(String blockId, PageItem item)? onMoved;
 
   final Editor editor;
   final InkController ink;
@@ -147,6 +151,7 @@ class InsertPalette extends ConsumerWidget {
       'imgLayout': layout,
       'imgRatio': item.rect.height / item.rect.width,
     });
+    onMoved?.call(b.id, item);
     _insertBlocks([b], caretIn: b);
   }
 
@@ -385,8 +390,8 @@ class InsertPalette extends ConsumerWidget {
           onPressed: () {
             final v = verseNodeFrom(item);
             ink.removeItem(item.id);
+            onMoved?.call(v.id, item);
             _insertBlocks([v], caretIn: v);
-            onTextInserted();
           },
         ),
       ],

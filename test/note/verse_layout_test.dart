@@ -11,7 +11,7 @@ import '../helpers.dart';
 Editor editorOf(WidgetTester t) => t.widget<SuperEditor>(find.byKey(const Key('noteBody'))).editor;
 
 /// A note with a verse block 'v' then a paragraph 'p'; opened, caret in 'p'.
-Future<Widget> openVerseNote(WidgetTester t, {Map<String, Object> extra = const {}}) async {
+Future<Widget> openVerseNote(WidgetTester t, {Map<String, Object> extra = const {}, String? inkJson}) async {
   t.view.physicalSize = const Size(420, 900);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -36,7 +36,13 @@ Future<Widget> openVerseNote(WidgetTester t, {Map<String, Object> extra = const 
   final repo = containerOf(app).read(noteRepositoryProvider);
   final id = (await t.runAsync(() async {
     final id = await repo.createNote();
-    await repo.saveContent(id, title: 'Paix', plainText: plainTextOf(doc), documentJson: documentToJson(doc));
+    await repo.saveContent(
+      id,
+      title: 'Paix',
+      plainText: plainTextOf(doc),
+      documentJson: documentToJson(doc),
+      inkJson: inkJson,
+    );
     return id;
   }))!;
   await t.pumpWidget(app);

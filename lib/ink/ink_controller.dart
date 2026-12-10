@@ -24,6 +24,9 @@ class InkController extends ChangeNotifier {
   String? toJson() => inkToJson(_layer);
 
   bool get canUndo => _undo.isNotEmpty;
+
+  /// Steps that undo can take back.
+  int get undoDepth => _undo.length;
   bool get canRedo => _redo.isNotEmpty;
 
   void _commit(InkLayer next) {
