@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,6 +31,13 @@ void main() {
   testWidgets('premier lancement : accueil puis bibliothèque', (t) async {
     final app = await firstLaunch(t);
     expect(find.text('Écrivez librement'), findsOneWidget);
+    // Light status bar icons over the dark gradient.
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is AnnotatedRegion<SystemUiOverlayStyle> && w.value.statusBarIconBrightness == Brightness.light,
+      ),
+      findsWidgets,
+    );
     await next(t);
     expect(find.text('Vos versets reconnus'), findsOneWidget);
     await next(t);

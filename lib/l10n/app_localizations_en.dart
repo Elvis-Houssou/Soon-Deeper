@@ -145,7 +145,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteForever => 'Delete permanently';
 
   @override
-  String get deleteForeverConfirm => 'Delete this note permanently? This cannot be undone.';
+  String get deleteForeverConfirm =>
+      'Delete this note permanently? This cannot be undone.';
 
   @override
   String get delete => 'Delete';
@@ -517,7 +518,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupSaved => 'Backup saved';
 
   @override
-  String get backupRestoreConfirm => 'The notes in the backup will be added. No note on this device will be deleted.';
+  String get backupRestoreConfirm =>
+      'The notes in the backup will be added. No note on this device will be deleted.';
 
   @override
   String get backupRestoreAction => 'Restore';
@@ -528,7 +530,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get backupNewer => 'This backup comes from a newer version of Soon Deeper. Please update the app.';
+  String get backupNewer =>
+      'This backup comes from a newer version of Soon Deeper. Please update the app.';
 
   @override
   String get backupNotABackup => 'This file is not a Soon Deeper backup.';
@@ -575,7 +578,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTitle3 => 'Find everything';
 
   @override
-  String get welcomeBody3 => 'Categories, themes, speakers, verses and bookmarks.';
+  String get welcomeBody3 =>
+      'Categories, themes, speakers, verses and bookmarks.';
 
   @override
   String get welcomeTitle4 => 'Your preferences';

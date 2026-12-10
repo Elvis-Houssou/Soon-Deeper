@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,80 +42,83 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     Widget intro(int i, IconData icon, String title, String body) =>
         _IntroPage(key: Key('welcomePage-$i'), icon: icon, title: title, body: body);
 
-    return Theme(
-      data: theme,
-      child: Scaffold(
-        body: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [SdColors.abyss, SdColors.deep],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Theme(
+        data: theme,
+        child: Scaffold(
+          body: DecoratedBox(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [SdColors.abyss, SdColors.deep],
+              ),
             ),
-          ),
-          child: SafeArea(
-            child: Column(
-              children: [
-                const SizedBox(height: 32),
-                const _WordMark(),
-                Expanded(
-                  child: PageView(
-                    controller: _pages,
-                    onPageChanged: (p) => setState(() => _page = p),
-                    children: [
-                      intro(0, Icons.edit_note, l.welcomeTitle1, l.welcomeBody1),
-                      intro(1, Icons.menu_book_outlined, l.welcomeTitle2, l.welcomeBody2),
-                      intro(2, Icons.travel_explore, l.welcomeTitle3, l.welcomeBody3),
-                      ListView(
-                        key: const Key('welcomePage-3'),
-                        padding: const EdgeInsets.symmetric(vertical: 24),
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Text(l.welcomeTitle4, style: theme.textTheme.headlineSmall),
-                          ),
-                          const LanguagePicker(),
-                          const ThemePicker(),
-                          const DefaultPaperPicker(),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                  child: Row(
-                    children: [
-                      if (_page < _last)
-                        TextButton(
-                          key: const Key('welcomeSkip'),
-                          onPressed: () => _go(_last),
-                          child: Text(l.welcomeSkip),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  const SizedBox(height: 32),
+                  const _WordMark(),
+                  Expanded(
+                    child: PageView(
+                      controller: _pages,
+                      onPageChanged: (p) => setState(() => _page = p),
+                      children: [
+                        intro(0, Icons.edit_note, l.welcomeTitle1, l.welcomeBody1),
+                        intro(1, Icons.menu_book_outlined, l.welcomeTitle2, l.welcomeBody2),
+                        intro(2, Icons.travel_explore, l.welcomeTitle3, l.welcomeBody3),
+                        ListView(
+                          key: const Key('welcomePage-3'),
+                          padding: const EdgeInsets.symmetric(vertical: 24),
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Text(l.welcomeTitle4, style: theme.textTheme.headlineSmall),
+                            ),
+                            const LanguagePicker(),
+                            const ThemePicker(),
+                            const DefaultPaperPicker(),
+                          ],
                         ),
-                      const Spacer(),
-                      for (var i = 0; i <= _last; i++)
-                        Container(
-                          width: 8,
-                          height: 8,
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: i == _page ? SdColors.aqua : Colors.white24,
-                          ),
-                        ),
-                      const Spacer(),
-                      if (_page < _last)
-                        FilledButton(
-                          key: const Key('welcomeNext'),
-                          onPressed: () => _go(_page + 1),
-                          child: Text(l.welcomeNext),
-                        )
-                      else
-                        FilledButton(key: const Key('welcomeStart'), onPressed: _start, child: Text(l.welcomeStart)),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    child: Row(
+                      children: [
+                        if (_page < _last)
+                          TextButton(
+                            key: const Key('welcomeSkip'),
+                            onPressed: () => _go(_last),
+                            child: Text(l.welcomeSkip),
+                          ),
+                        const Spacer(),
+                        for (var i = 0; i <= _last; i++)
+                          Container(
+                            width: 8,
+                            height: 8,
+                            margin: const EdgeInsets.symmetric(horizontal: 3),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i == _page ? SdColors.aqua : Colors.white24,
+                            ),
+                          ),
+                        const Spacer(),
+                        if (_page < _last)
+                          FilledButton(
+                            key: const Key('welcomeNext'),
+                            onPressed: () => _go(_page + 1),
+                            child: Text(l.welcomeNext),
+                          )
+                        else
+                          FilledButton(key: const Key('welcomeStart'), onPressed: _start, child: Text(l.welcomeStart)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
