@@ -22,6 +22,8 @@ GoRouter buildRouter(Ref ref) => GoRouter(
     final welcome = state.matchedLocation == '/welcome';
     if (!onboarded && !welcome) return '/welcome';
     if (onboarded && welcome) return '/';
+    // The export screen only opens with notes to export; a bare link goes home.
+    if (state.matchedLocation == '/export' && state.extra is! ExportRequest) return '/';
     return null;
   },
   routes: [

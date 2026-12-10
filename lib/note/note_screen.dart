@@ -363,12 +363,15 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   }
 
   /// Enter inside an image block's text copies the image into the new block: only the first keeps it.
+  /// Backspace at its start turns it into a paragraph that would keep a hidden photo: that one drops it.
   void _dedupeImages(Document doc) {
     String? prev;
     for (final n in doc) {
       final img = n.getMetadataValue('img');
-      if (n is ParagraphNode && img != null && img == prev) {
-        final plain = ParagraphNode(id: n.id, text: n.text);
+      final hidden = n.getMetadataValue('blockType') != imageAttribution;
+      if (n is ParagraphNode && img != null && (img == prev || hidden)) {
+        final type = n.getMetadataValue('blockType');
+        final plain = ParagraphNode(id: n.id, text: n.text, metadata: {if (hidden && type != null) 'blockType': type});
         scheduleMicrotask(() {
           if (mounted && _doc?.getNodeById(n.id)?.getMetadataValue('img') == img) {
             _ed!.execute([ReplaceNodeRequest(existingNodeId: n.id, newNode: plain)]);

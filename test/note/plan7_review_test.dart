@@ -87,4 +87,24 @@ void main() {
     expect(hasVerseBlock(t), isFalse);
     await unmountApp(t);
   });
+
+  testWidgets('retour arrière au début d’une image : plus de photo cachée dans le paragraphe', (t) async {
+    await openVerseNote(t);
+    final ed = editorOf(t);
+    final v = ed.context.document.first.id;
+    ed.execute([
+      ReplaceNodeRequest(
+        existingNodeId: v,
+        newNode: ParagraphNode(
+          id: v,
+          text: AttributedText(''),
+          metadata: {'blockType': imageAttribution, 'img': 'a.jpg', 'imgLayout': 'left', 'imgRatio': .75},
+        ),
+      ),
+      ChangeParagraphBlockTypeRequest(nodeId: v, blockType: null),
+    ]);
+    await t.pumpAndSettle();
+    expect(ed.context.document.where((n) => n.getMetadataValue('img') != null), isEmpty);
+    await unmountApp(t);
+  });
 }

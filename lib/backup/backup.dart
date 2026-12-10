@@ -154,10 +154,10 @@ Future<RestoreSummary> restoreBackup(AppDatabase db, ImageStore store, Uint8List
         }
       }
 
-      await ignore(db.categories, categories);
-      await ignore(db.themes, themes);
-      await ignore(db.speakers, speakers);
       await ignore(db.verseStyles, verseStyles);
+      // On a device already in use, a category, theme or speaker missing here may have been deleted on
+      // purpose: only those a restored note uses come back. A new device gets everything.
+      final inUse = (await db.select(db.notes).get()).isNotEmpty;
       final written = <String>{};
       for (final n in notes) {
         final local = await (db.select(db.notes)..where((t) => t.id.equals(n.id))).getSingleOrNull();
@@ -172,6 +172,41 @@ Future<RestoreSummary> restoreBackup(AppDatabase db, ImageStore store, Uint8List
         await db.into(db.notes).insertOnConflictUpdate(n);
         written.add(n.id);
       }
+      final wonNotes = notes.where((n) => written.contains(n.id));
+      Set<String> withParents(Set<String> ids, Map<String, String?> parentOf) {
+        final all = <String>{};
+        for (String? id in ids) {
+          while (id != null && all.add(id)) {
+            id = parentOf[id];
+          }
+        }
+        return all;
+      }
+
+      final catIds = withParents({
+        for (final n in wonNotes)
+          ?n.categoryId,
+      }, {for (final c in categories) c.id: c.parentId});
+      final themeIds = withParents({
+        for (final r in noteThemes)
+          if (written.contains(r.noteId)) r.themeId,
+      }, {for (final t in themes) t.id: t.parentId});
+      final speakerIds = {
+        for (final r in noteSpeakers)
+          if (written.contains(r.noteId)) r.speakerId,
+      };
+      await ignore(db.categories, [
+        for (final c in categories)
+          if (!inUse || catIds.contains(c.id)) c,
+      ]);
+      await ignore(db.themes, [
+        for (final t in themes)
+          if (!inUse || themeIds.contains(t.id)) t,
+      ]);
+      await ignore(db.speakers, [
+        for (final sp in speakers)
+          if (!inUse || speakerIds.contains(sp.id)) sp,
+      ]);
       // A note's links follow the copy that won.
       for (final id in written) {
         await (db.delete(db.noteThemes)..where((t) => t.noteId.equals(id))).go();
@@ -190,10 +225,10 @@ Future<RestoreSummary> restoreBackup(AppDatabase db, ImageStore store, Uint8List
         for (final r in noteVerses)
           if (written.contains(r.noteId)) r,
       ]);
-      final noteIds = {for (final n in await db.select(db.notes).get()) n.id};
+      // Bookmarks point into a note's text: only those of the copy that won.
       await ignore(db.bookmarks, [
         for (final b in bookmarks)
-          if (noteIds.contains(b.noteId)) b,
+          if (written.contains(b.noteId)) b,
       ]);
     });
   } on BackupException {

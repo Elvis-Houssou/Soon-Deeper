@@ -123,6 +123,34 @@ void main() {
     expect((await local.select(local.notes).getSingle()).title, 'Locale');
   });
 
+  test('fusion : rien de supprimé localement ne revient, et les signets suivent la note gagnante', () async {
+    final src = AppDatabase.memory();
+    final local = AppDatabase.memory();
+    final tax = TaxonomyRepository(src);
+    // Local note A, also in the backup but older there, with a bookmark.
+    final a = await NoteRepository(local).createNote();
+    await NoteRepository(local).saveContent(a, title: 'A', plainText: '');
+    final row = await (local.select(local.notes)..where((t) => t.id.equals(a))).getSingle();
+    await src.into(src.notes).insert(row.copyWith(updatedAt: row.updatedAt.subtract(const Duration(days: 1))));
+    await BookmarkRepository(src).addBookmark(a, label: 'ancien');
+    // In the backup: an unused category (deleted on the device since) and one used by a new note C.
+    await tax.addCategory('Supprimée');
+    final used = await tax.addCategory('Cultes');
+    final c = await NoteRepository(src).createNote();
+    await NoteRepository(src).setCategory(c, used);
+    await restoreBackup(local, newStore('l'), await createBackup(src, newStore('s')));
+    expect([for (final k in await local.select(local.categories).get()) k.name], ['Cultes']);
+    expect(await local.select(local.bookmarks).get(), isEmpty);
+  });
+
+  test('appareil neuf : toute la taxonomie revient', () async {
+    final src = AppDatabase.memory();
+    final local = AppDatabase.memory();
+    await TaxonomyRepository(src).addCategory('Vide');
+    await restoreBackup(local, newStore('l'), await createBackup(src, newStore('s')));
+    expect([for (final k in await local.select(local.categories).get()) k.name], ['Vide']);
+  });
+
   Future<void> expectRefused(Uint8List bytes, BackupError error) async {
     final db = AppDatabase.memory();
     final store = newStore('r');

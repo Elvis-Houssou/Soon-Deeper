@@ -186,4 +186,14 @@ void main() {
     expect((await SharedPreferences.getInstance()).getString(unfinishedSaveKey), isNull);
     await unmountApp(t);
   });
+
+  testWidgets('lien direct vers /export sans carnet : retour à la bibliothèque', (t) async {
+    final app = await start(t, Saved(), (_) async {});
+    containerOf(app).read(routerProvider).go('/export');
+    await settleIo(t);
+    expect(t.takeException(), isNull);
+    expect(find.byType(ExportScreen), findsNothing);
+    expect(find.text('Mes notes'), findsOneWidget);
+    await unmountApp(t);
+  });
 }
