@@ -335,6 +335,8 @@ class NoteRepository {
           categoryName: catNames[n.categoryId],
           themeNames: themeNames[n.id] ?? const [],
           bookmarked: marked.contains(n.id),
+          paper: Paper.values.asNameMap()[n.paper] ?? Paper.grid,
+          paperColor: n.paperColor == null ? null : Color(n.paperColor!),
         ),
     ];
   }

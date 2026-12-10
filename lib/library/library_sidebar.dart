@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/logo.dart';
+import '../app/theme.dart';
 import '../data/models.dart';
 import '../data/taxonomy_repository.dart';
 import '../l10n/app_localizations.dart';
@@ -12,13 +13,26 @@ import '../verses/verse_ref.dart';
 import 'library_controller.dart';
 
 /// Categories, themes, speakers, verses and bookmarks, each with counts.
-class LibrarySidebar extends ConsumerWidget {
-  const LibrarySidebar({super.key, this.inDrawer = false});
+/// Category and theme trees fold; the branch holding the selection starts open.
+class LibrarySidebar extends ConsumerStatefulWidget {
+  const LibrarySidebar({super.key, this.inDrawer = false, this.scrollController});
 
+  /// In a drawer or sheet: picking closes it.
   final bool inDrawer;
 
+  /// Set when hosted in a draggable sheet (transparent background).
+  final ScrollController? scrollController;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LibrarySidebar> createState() => _LibrarySidebarState();
+}
+
+class _LibrarySidebarState extends ConsumerState<LibrarySidebar> {
+  /// Folded state the user chose; absent = open only if it holds the selection.
+  final _open = <String, bool>{};
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final filter = ref.watch(libraryFilterProvider);
@@ -31,27 +45,55 @@ class LibrarySidebar extends ConsumerWidget {
 
     void pick(NoteFilter f, String? title) {
       notifier.select(f, title: title);
-      if (inDrawer) Navigator.of(context).pop();
+      if (widget.inDrawer) Navigator.of(context).pop();
     }
 
     Widget item(String label, int? count, bool on, VoidCallback onTap, {int depth = 0, IconData? icon}) =>
         _Item(label: label, count: count, selected: on, onTap: onTap, depth: depth, icon: icon);
 
+    bool holds(TreeNode n, String? id) => id != null && (n.id == id || n.children.any((c) => holds(c, id)));
+
     List<Widget> tree(List<TreeNode> nodes, String? selectedId, NoteFilter Function(String id) make, [int depth = 0]) =>
         [
           for (final n in nodes) ...[
-            item(n.name, n.noteCount, selectedId == n.id, () => pick(make(n.id), n.name), depth: depth),
-            ...tree(n.children, selectedId, make, depth + 1),
+            if (n.children.isEmpty)
+              item(n.name, n.noteCount, selectedId == n.id, () => pick(make(n.id), n.name), depth: depth)
+            else ...[
+              _Item(
+                label: n.name,
+                count: n.noteCount,
+                selected: selectedId == n.id,
+                onTap: () => pick(make(n.id), n.name),
+                depth: depth,
+                expanded: _open[n.id] ?? holds(n, selectedId),
+                onToggle: () => setState(() => _open[n.id] = !(_open[n.id] ?? holds(n, selectedId))),
+              ),
+              AnimatedSize(
+                duration: sdDur(context, SdMotion.base),
+                curve: SdMotion.enter,
+                alignment: Alignment.topCenter,
+                child: (_open[n.id] ?? holds(n, selectedId))
+                    ? Column(children: tree(n.children, selectedId, make, depth + 1))
+                    : const SizedBox(width: double.infinity),
+              ),
+            ],
           ],
         ];
 
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF0E1A3A) : const Color(0xFFF3F7FA),
+      color: widget.scrollController != null
+          ? Colors.transparent
+          : (dark ? const Color(0xFF0E1A3A) : const Color(0xFFF3F7FA)),
       child: SafeArea(
         child: ListView(
+          controller: widget.scrollController,
           padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
           children: [
-            const Padding(padding: EdgeInsets.fromLTRB(10, 0, 10, 8), child: Align(alignment: Alignment.centerLeft, child: SdLogo(wordmark: true))),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(10, 0, 10, 8),
+              child: Align(alignment: Alignment.centerLeft, child: SdLogo(wordmark: true)),
+            ),
             item(l.allNotes, null, filter.isEmpty, () => pick(const NoteFilter(), null), icon: LucideIcons.notebookText),
             if (cats.isNotEmpty) ...[
               _Header(l.categories),
@@ -91,7 +133,7 @@ class LibrarySidebar extends ConsumerWidget {
             ],
             const Divider(height: 32),
             item(l.trash, null, false, () {
-              if (inDrawer) Navigator.of(context).pop();
+              if (widget.inDrawer) Navigator.of(context).pop();
               context.push('/trash');
             }, icon: LucideIcons.trash2),
           ],
@@ -124,8 +166,13 @@ class _Item extends StatelessWidget {
     required this.onTap,
     this.depth = 0,
     this.icon,
+    this.expanded,
+    this.onToggle,
   });
 
+  /// Set for a node with children: shows a chevron that folds it.
+  final bool? expanded;
+  final VoidCallback? onToggle;
   final String label;
   final int? count;
   final bool selected;
@@ -160,6 +207,20 @@ class _Item extends StatelessWidget {
                   ),
                 ),
                 if (count != null) Text('$count', style: TextStyle(color: fg.withValues(alpha: .7), fontSize: 12)),
+                if (onToggle != null)
+                  InkResponse(
+                    onTap: onToggle,
+                    radius: 18,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: AnimatedRotation(
+                        turns: expanded! ? .25 : 0,
+                        duration: sdDur(context, SdMotion.base),
+                        curve: SdMotion.enter,
+                        child: Icon(LucideIcons.chevronRight, size: 16, color: fg),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

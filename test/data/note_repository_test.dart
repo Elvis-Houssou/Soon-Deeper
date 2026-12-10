@@ -28,6 +28,14 @@ void main() {
     expect(list.single.verses, [const VerseRef('PHP', 4, 7)]);
   });
 
+  test('le résumé porte le fond de la note', () async {
+    final id = await notes.createNote();
+    await notes.setPaper(id, Paper.color, color: const Color(0xFFEAF4EE));
+    final n = (await notes.watchNotes(const NoteFilter()).first).single;
+    expect(n.paper, Paper.color);
+    expect(n.paperColor, const Color(0xFFEAF4EE));
+  });
+
   test('recherche insensible aux accents et à la casse', () async {
     final id = await notes.createNote();
     await notes.saveContent(id, title: 'Ésaïe et la PAIX', plainText: 'texte');

@@ -13,9 +13,15 @@ class NoteSummary {
     this.categoryName,
     this.themeNames = const [],
     this.bookmarked = false,
+    this.paper = Paper.grid,
+    this.paperColor,
   });
 
   final String id;
+
+  /// Background, shown as the card's tone in the library.
+  final Paper paper;
+  final Color? paperColor;
 
   /// Stored title, else the first non-empty line; '' means "Untitled".
   final String title;

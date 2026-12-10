@@ -42,13 +42,13 @@ void main() {
     expect(find.textContaining('Touchez + pour commencer'), findsOneWidget);
   });
 
-  testWidgets('écran étroit : le rangement est dans le tiroir', (t) async {
+  testWidgets('écran étroit : le rangement est dans Parcourir', (t) async {
     final app = testApp(locale: const Locale('fr'));
     await seedNote(app, title: 'Amour', plainText: 'Jean 3:16');
     await t.pumpWidget(app);
     await t.pumpAndSettle();
     expect(find.text('Jean 3'), findsNothing);
-    await t.tap(find.byIcon(Icons.menu));
+    await t.tap(find.byKey(const Key('browse')));
     await t.pumpAndSettle();
     expect(find.text('Jean 3'), findsOneWidget);
   });

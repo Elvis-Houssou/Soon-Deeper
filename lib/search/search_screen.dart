@@ -56,7 +56,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               padding: const EdgeInsets.all(12),
               itemCount: _results.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
-              itemBuilder: (_, i) => NoteCard(_results[i]),
+              itemBuilder: (_, i) => SizedBox(height: 168, child: NoteCard(_results[i], index: i)),
             ),
     );
   }

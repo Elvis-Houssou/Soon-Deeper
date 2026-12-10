@@ -592,4 +592,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Get started';
+
+  @override
+  String get allChip => 'All';
+
+  @override
+  String get browse => 'Browse';
+
+  @override
+  String allOf(String name) {
+    return 'All $name';
+  }
 }

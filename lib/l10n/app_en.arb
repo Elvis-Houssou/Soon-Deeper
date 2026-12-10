@@ -236,5 +236,9 @@
   "welcomeTitle4": "Your preferences",
   "welcomeNext": "Next",
   "welcomeSkip": "Skip",
-  "welcomeStart": "Get started"
+  "welcomeStart": "Get started",
+  "allChip": "All",
+  "browse": "Browse",
+  "allOf": "All {name}",
+  "@allOf": {"placeholders": {"name": {"type": "String"}}}
 }

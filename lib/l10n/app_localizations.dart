@@ -1228,6 +1228,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get started'**
   String get welcomeStart;
+
+  /// No description provided for @allChip.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allChip;
+
+  /// No description provided for @browse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse'**
+  String get browse;
+
+  /// No description provided for @allOf.
+  ///
+  /// In en, this message translates to:
+  /// **'All {name}'**
+  String allOf(String name);
 }
 
 class _AppLocalizationsDelegate

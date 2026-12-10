@@ -236,5 +236,8 @@
   "welcomeTitle4": "Vos préférences",
   "welcomeNext": "Suivant",
   "welcomeSkip": "Passer",
-  "welcomeStart": "Commencer"
+  "welcomeStart": "Commencer",
+  "allChip": "Toutes",
+  "browse": "Parcourir",
+  "allOf": "Tout {name}"
 }
