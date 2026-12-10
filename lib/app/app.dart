@@ -8,7 +8,7 @@ import 'router.dart';
 import 'settings.dart';
 import 'theme.dart';
 
-final routerProvider = Provider<GoRouter>((ref) => buildRouter());
+final routerProvider = Provider<GoRouter>((ref) => buildRouter(ref));
 
 class SoonDeeperApp extends ConsumerWidget {
   const SoonDeeperApp({super.key});

@@ -21,4 +21,13 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('theme_mode'), 'dark');
   });
+
+  test('onboarded lu au démarrage', () async {
+    SharedPreferences.setMockInitialValues({'onboarded': true, 'default_paper': 'lined'});
+    final s = AppSettings.fromPrefs(await SharedPreferences.getInstance());
+    expect(s.onboarded, isTrue);
+    expect(s.defaultPaper, Paper.lined);
+    SharedPreferences.setMockInitialValues({});
+    expect(AppSettings.fromPrefs(await SharedPreferences.getInstance()).onboarded, isFalse);
+  });
 }

@@ -18,12 +18,16 @@ import 'package:super_editor/super_editor.dart';
 import 'package:super_editor/super_editor_test.dart';
 
 /// Builds the whole app with in-memory prefs and database and a forced [locale].
-UncontrolledProviderScope testApp({Locale? locale, List<Override> overrides = const []}) {
+UncontrolledProviderScope testApp({Locale? locale, bool onboarded = true, List<Override> overrides = const []}) {
   SharedPreferences.setMockInitialValues({});
   final db = AppDatabase.memory();
   final container = ProviderContainer(
     overrides: [
-      settingsProvider.overrideWith(() => SettingsNotifier(initial: AppSettings(locale: locale))),
+      settingsProvider.overrideWith(
+        () => SettingsNotifier(
+          initial: AppSettings(locale: locale, onboarded: onboarded),
+        ),
+      ),
       databaseProvider.overrideWithValue(db),
       imageStoreProvider.overrideWithValue(ImageStore(Directory.systemTemp.createTempSync('sd_store'))),
       ...overrides,

@@ -226,5 +226,15 @@
     }
   },
   "exportImagesHint": "Les pages sont enregistrées comme des images.",
-  "exportSaved": "PDF enregistré"
+  "exportSaved": "PDF enregistré",
+  "welcomeTitle1": "Écrivez librement",
+  "welcomeBody1": "Texte, stylet, photos et autocollants sur la même page.",
+  "welcomeTitle2": "Vos versets reconnus",
+  "welcomeBody2": "Tapez « Jean 3:16 » : le verset prend son style tout seul.",
+  "welcomeTitle3": "Tout retrouver",
+  "welcomeBody3": "Catégories, thèmes, orateurs, versets et marque-pages.",
+  "welcomeTitle4": "Vos préférences",
+  "welcomeNext": "Suivant",
+  "welcomeSkip": "Passer",
+  "welcomeStart": "Commencer"
 }

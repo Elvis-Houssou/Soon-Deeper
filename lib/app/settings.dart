@@ -11,7 +11,20 @@ class AppSettings {
     this.locale,
     this.defaultPaper = Paper.grid,
     this.defaultVerseStyleId = 'surligne',
+    this.onboarded = false,
   });
+
+  /// Settings saved on this device.
+  static AppSettings fromPrefs(SharedPreferences p) {
+    final loc = p.getString(SettingsNotifier._kLocale);
+    return AppSettings(
+      themeMode: ThemeMode.values.asNameMap()[p.getString(SettingsNotifier._kTheme)] ?? ThemeMode.system,
+      locale: loc == null ? null : Locale(loc),
+      defaultPaper: Paper.values.asNameMap()[p.getString(SettingsNotifier._kPaper)] ?? Paper.grid,
+      defaultVerseStyleId: p.getString(SettingsNotifier._kVerse) ?? 'surligne',
+      onboarded: p.getBool(SettingsNotifier._kOnboarded) ?? false,
+    );
+  }
 
   final ThemeMode themeMode;
 
@@ -22,16 +35,21 @@ class AppSettings {
   /// Style of verses that have no style of their own.
   final String defaultVerseStyleId;
 
+  /// The welcome screens were completed.
+  final bool onboarded;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     Locale? Function()? locale,
     Paper? defaultPaper,
     String? defaultVerseStyleId,
+    bool? onboarded,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     locale: locale != null ? locale() : this.locale,
     defaultPaper: defaultPaper ?? this.defaultPaper,
     defaultVerseStyleId: defaultVerseStyleId ?? this.defaultVerseStyleId,
+    onboarded: onboarded ?? this.onboarded,
   );
 }
 
@@ -43,7 +61,11 @@ class SettingsNotifier extends Notifier<AppSettings> {
 
   final AppSettings? initial;
 
-  static const _kTheme = 'theme_mode', _kLocale = 'locale', _kPaper = 'default_paper', _kVerse = 'default_verse_style';
+  static const _kTheme = 'theme_mode',
+      _kLocale = 'locale',
+      _kPaper = 'default_paper',
+      _kVerse = 'default_verse_style',
+      _kOnboarded = 'onboarded';
 
   @override
   AppSettings build() {
@@ -55,13 +77,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
     if (!ref.mounted) return;
-    final loc = p.getString(_kLocale);
-    state = AppSettings(
-      themeMode: ThemeMode.values.asNameMap()[p.getString(_kTheme)] ?? ThemeMode.system,
-      locale: loc == null ? null : Locale(loc),
-      defaultPaper: Paper.values.asNameMap()[p.getString(_kPaper)] ?? Paper.grid,
-      defaultVerseStyleId: p.getString(_kVerse) ?? 'surligne',
-    );
+    state = AppSettings.fromPrefs(p);
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
@@ -83,5 +99,10 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setDefaultVerseStyle(String id) async {
     state = state.copyWith(defaultVerseStyleId: id);
     await (await SharedPreferences.getInstance()).setString(_kVerse, id);
+  }
+
+  Future<void> setOnboarded() async {
+    state = state.copyWith(onboarded: true);
+    await (await SharedPreferences.getInstance()).setBool(_kOnboarded, true);
   }
 }

@@ -226,5 +226,15 @@
     }
   },
   "exportImagesHint": "Pages are saved as images.",
-  "exportSaved": "PDF saved"
+  "exportSaved": "PDF saved",
+  "welcomeTitle1": "Write freely",
+  "welcomeBody1": "Text, pen, photos and stickers on the same page.",
+  "welcomeTitle2": "Verses recognized",
+  "welcomeBody2": "Type “John 3:16” and the verse styles itself.",
+  "welcomeTitle3": "Find everything",
+  "welcomeBody3": "Categories, themes, speakers, verses and bookmarks.",
+  "welcomeTitle4": "Your preferences",
+  "welcomeNext": "Next",
+  "welcomeSkip": "Skip",
+  "welcomeStart": "Get started"
 }
