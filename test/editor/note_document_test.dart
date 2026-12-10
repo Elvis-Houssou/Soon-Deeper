@@ -25,13 +25,15 @@ void main() {
     final body = AttributedText('garde le cœur')
       ..addAttribution(const BackgroundColorAttribution(Color(0xFFFF8A6B)), const SpanRange(0, 4))
       ..addAttribution(const FontFamilyAttribution('Caveat'), const SpanRange(6, 12));
-    final d = MutableDocument(nodes: [
-      ParagraphNode(id: 'a', text: title, metadata: {'blockType': header1Attribution, 'textAlign': 'center'}),
-      ParagraphNode(id: 'b', text: body, metadata: {'sdStyle': 'prayer'}),
-      ListItemNode.unordered(id: 'c', text: AttributedText('premier')),
-      ListItemNode.ordered(id: 'd', text: AttributedText('deux'), indent: 1),
-      TaskNode(id: 'e', text: AttributedText('prier'), isComplete: true),
-    ]);
+    final d = MutableDocument(
+      nodes: [
+        ParagraphNode(id: 'a', text: title, metadata: {'blockType': header1Attribution, 'textAlign': 'center'}),
+        ParagraphNode(id: 'b', text: body, metadata: {'sdStyle': 'prayer'}),
+        ListItemNode.unordered(id: 'c', text: AttributedText('premier')),
+        ListItemNode.ordered(id: 'd', text: AttributedText('deux'), indent: 1),
+        TaskNode(id: 'e', text: AttributedText('prier'), isComplete: true),
+      ],
+    );
     final back = documentFromNote(documentJson: documentToJson(d), plainText: '');
     final nodes = back.toList();
     expect(plainTextOf(back), 'Paix\ngarde le cœur\npremier\ndeux\nprier');
@@ -50,16 +52,22 @@ void main() {
   });
 
   test('bloc verset : référence puis texte, métadonnées conservées', () {
-    final d = MutableDocument(nodes: [
-      ParagraphNode(id: 'v', text: AttributedText('Car Dieu'), metadata: {
-        'blockType': verseAttribution,
-        'refText': 'Jean 3:16',
-        'book': 'JHN',
-        'chapter': 3,
-        'verseStart': 16,
-        'styleId': 'neon',
-      }),
-    ]);
+    final d = MutableDocument(
+      nodes: [
+        ParagraphNode(
+          id: 'v',
+          text: AttributedText('Car Dieu'),
+          metadata: {
+            'blockType': verseAttribution,
+            'refText': 'Jean 3:16',
+            'book': 'JHN',
+            'chapter': 3,
+            'verseStart': 16,
+            'styleId': 'neon',
+          },
+        ),
+      ],
+    );
     expect(plainTextOf(d), 'Jean 3:16\nCar Dieu');
     final v = documentFromNote(documentJson: documentToJson(d), plainText: '').first;
     expect(v.getMetadataValue('blockType'), verseAttribution);

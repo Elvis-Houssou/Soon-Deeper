@@ -28,14 +28,22 @@ final libraryNotesProvider = StreamProvider<List<NoteSummary>>(
   (ref) => ref.watch(noteRepositoryProvider).watchNotes(ref.watch(libraryFilterProvider)),
 );
 
-final categoryTreeProvider =
-    StreamProvider<List<TreeNode>>((ref) => ref.watch(taxonomyRepositoryProvider).watchCategoryTree());
+final categoryTreeProvider = StreamProvider<List<TreeNode>>(
+  (ref) => ref.watch(taxonomyRepositoryProvider).watchCategoryTree(),
+);
 
-final themeTreeProvider = StreamProvider<List<TreeNode>>((ref) => ref.watch(taxonomyRepositoryProvider).watchThemeTree());
+final themeTreeProvider = StreamProvider<List<TreeNode>>(
+  (ref) => ref.watch(taxonomyRepositoryProvider).watchThemeTree(),
+);
 
-final speakersProvider = StreamProvider<List<SpeakerCount>>((ref) => ref.watch(taxonomyRepositoryProvider).watchSpeakers());
+final speakersProvider = StreamProvider<List<SpeakerCount>>(
+  (ref) => ref.watch(taxonomyRepositoryProvider).watchSpeakers(),
+);
 
-final verseIndexProvider =
-    StreamProvider<List<VerseIndexEntry>>((ref) => ref.watch(verseIndexRepositoryProvider).watchVerseIndex());
+final verseIndexProvider = StreamProvider<List<VerseIndexEntry>>(
+  (ref) => ref.watch(verseIndexRepositoryProvider).watchVerseIndex(),
+);
 
-final bookmarksProvider = StreamProvider<List<BookmarkEntry>>((ref) => ref.watch(bookmarkRepositoryProvider).watchBookmarks());
+final bookmarksProvider = StreamProvider<List<BookmarkEntry>>(
+  (ref) => ref.watch(bookmarkRepositoryProvider).watchBookmarks(),
+);

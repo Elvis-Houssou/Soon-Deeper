@@ -17,10 +17,12 @@ import 'package:super_editor/super_editor_test.dart';
 UncontrolledProviderScope testApp({Locale? locale}) {
   SharedPreferences.setMockInitialValues({});
   final db = AppDatabase.memory();
-  final container = ProviderContainer(overrides: [
-    settingsProvider.overrideWith(() => SettingsNotifier(initial: AppSettings(locale: locale))),
-    databaseProvider.overrideWithValue(db),
-  ]);
+  final container = ProviderContainer(
+    overrides: [
+      settingsProvider.overrideWith(() => SettingsNotifier(initial: AppSettings(locale: locale))),
+      databaseProvider.overrideWithValue(db),
+    ],
+  );
   return UncontrolledProviderScope(container: container, child: const SoonDeeperApp());
 }
 
@@ -82,11 +84,16 @@ Future<void> unmountApp(WidgetTester t) async {
 
 /// Records saveContent calls; everything else is unsupported.
 class FakeNoteRepository implements NoteRepository {
-  final saves = <({String id, String title, String plainText})>[];
+  final saves = <({String id, String title, String plainText, String? inkJson})>[];
 
   @override
-  Future<void> saveContent(String id, {required String title, required String plainText, String? documentJson}) async =>
-      saves.add((id: id, title: title, plainText: plainText));
+  Future<void> saveContent(
+    String id, {
+    required String title,
+    required String plainText,
+    String? documentJson,
+    String? inkJson,
+  }) async => saves.add((id: id, title: title, plainText: plainText, inkJson: inkJson));
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

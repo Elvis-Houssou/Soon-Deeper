@@ -7,16 +7,24 @@ import 'package:super_editor/super_editor.dart';
 
 /// Editor over [lines], caret at the end of block 0 (or [select] range in block 0).
 Editor editorWith(List<String> lines, {(int, int)? select}) {
-  final doc = MutableDocument(nodes: [
-    for (final (i, l) in lines.indexed) ParagraphNode(id: 'n$i', text: AttributedText(l)),
-  ]);
+  final doc = MutableDocument(
+    nodes: [for (final (i, l) in lines.indexed) ParagraphNode(id: 'n$i', text: AttributedText(l))],
+  );
   final composer = MutableDocumentComposer();
   final ed = createDefaultDocumentEditor(document: doc, composer: composer, isHistoryEnabled: true);
   final (a, b) = select ?? (lines.first.length, lines.first.length);
-  composer.setSelectionWithReason(DocumentSelection(
-    base: DocumentPosition(nodeId: 'n0', nodePosition: TextNodePosition(offset: a)),
-    extent: DocumentPosition(nodeId: 'n0', nodePosition: TextNodePosition(offset: b)),
-  ));
+  composer.setSelectionWithReason(
+    DocumentSelection(
+      base: DocumentPosition(
+        nodeId: 'n0',
+        nodePosition: TextNodePosition(offset: a),
+      ),
+      extent: DocumentPosition(
+        nodeId: 'n0',
+        nodePosition: TextNodePosition(offset: b),
+      ),
+    ),
+  );
   return ed;
 }
 

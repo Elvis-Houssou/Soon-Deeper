@@ -50,7 +50,7 @@ void main() {
       for (final text in ['a', 'ab', 'abc']) {
         c.onChangedDeferred(() {
           reads++;
-          return (title: 'T', plainText: text, documentJson: '{}');
+          return (title: 'T', plainText: text, documentJson: '{}', inkJson: null);
         });
       }
       expect(reads, 0);
@@ -58,6 +58,17 @@ void main() {
       expect(reads, 1);
       expect(repo.saves.single.plainText, 'abc');
       expect(c.hasEdits, isTrue);
+    });
+  });
+
+  test('l’encre seule compte comme une modification et est enregistrée', () {
+    fakeAsync((fa) {
+      final repo = FakeNoteRepository();
+      final c = NoteEditorController(repo, 'n1');
+      c.onChangedDeferred(() => (title: '', plainText: '', documentJson: null, inkJson: '{"v":1}'));
+      expect(c.hasEdits, isTrue);
+      fa.elapse(const Duration(milliseconds: 601));
+      expect(repo.saves.single.inkJson, '{"v":1}');
     });
   });
 }

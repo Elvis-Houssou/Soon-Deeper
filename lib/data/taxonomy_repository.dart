@@ -32,7 +32,9 @@ class TaxonomyRepository {
 
   Future<String> addCategory(String name, {String? parentId}) async {
     final id = _uuid.v4();
-    await db.into(db.categories).insert(CategoriesCompanion.insert(id: id, name: name.trim(), parentId: Value(parentId)));
+    await db
+        .into(db.categories)
+        .insert(CategoriesCompanion.insert(id: id, name: name.trim(), parentId: Value(parentId)));
     return id;
   }
 
@@ -41,14 +43,16 @@ class TaxonomyRepository {
 
   /// Children and notes move up to the parent (or to no category).
   Future<void> deleteCategory(String id) => db.transaction(() async {
-        final cat = await (db.select(db.categories)..where((t) => t.id.equals(id))).getSingleOrNull();
-        if (cat == null) return;
-        await (db.update(db.categories)..where((t) => t.parentId.equals(id)))
-            .write(CategoriesCompanion(parentId: Value(cat.parentId)));
-        await (db.update(db.notes)..where((t) => t.categoryId.equals(id)))
-            .write(NotesCompanion(categoryId: Value(cat.parentId)));
-        await (db.delete(db.categories)..where((t) => t.id.equals(id))).go();
-      });
+    final cat = await (db.select(db.categories)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (cat == null) return;
+    await (db.update(
+      db.categories,
+    )..where((t) => t.parentId.equals(id))).write(CategoriesCompanion(parentId: Value(cat.parentId)));
+    await (db.update(
+      db.notes,
+    )..where((t) => t.categoryId.equals(id))).write(NotesCompanion(categoryId: Value(cat.parentId)));
+    await (db.delete(db.categories)..where((t) => t.id.equals(id))).go();
+  });
 
   Stream<List<TreeNode>> watchCategoryTree() {
     final counts = db.customSelect(
@@ -56,9 +60,9 @@ class TaxonomyRepository {
       readsFrom: {db.notes, db.categories},
     );
     return counts.watch().asyncMap((rows) async {
-      final cats = await (db.select(db.categories)
-            ..orderBy([(t) => OrderingTerm.asc(t.position), (t) => OrderingTerm.asc(t.name)]))
-          .get();
+      final cats = await (db.select(
+        db.categories,
+      )..orderBy([(t) => OrderingTerm.asc(t.position), (t) => OrderingTerm.asc(t.name)])).get();
       return _tree([for (final c in cats) (c.id, c.name, c.parentId)], _countMap(rows));
     });
   }
@@ -76,11 +80,13 @@ class TaxonomyRepository {
 
   /// Only the note links disappear; sub-themes move up to the parent.
   Future<void> deleteTheme(String id) => db.transaction(() async {
-        final th = await (db.select(db.themes)..where((t) => t.id.equals(id))).getSingleOrNull();
-        if (th == null) return;
-        await (db.update(db.themes)..where((t) => t.parentId.equals(id))).write(ThemesCompanion(parentId: Value(th.parentId)));
-        await (db.delete(db.themes)..where((t) => t.id.equals(id))).go(); // links cascade
-      });
+    final th = await (db.select(db.themes)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (th == null) return;
+    await (db.update(
+      db.themes,
+    )..where((t) => t.parentId.equals(id))).write(ThemesCompanion(parentId: Value(th.parentId)));
+    await (db.delete(db.themes)..where((t) => t.id.equals(id))).go(); // links cascade
+  });
 
   Stream<List<TreeNode>> watchThemeTree() {
     final counts = db.customSelect(

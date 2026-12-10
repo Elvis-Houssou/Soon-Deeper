@@ -41,29 +41,34 @@ class TrashScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.trash)),
       body: list.isEmpty
           ? Center(child: Text(l.trashEmpty))
-          : ListView(children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                child: Text(l.trashInfo, style: Theme.of(context).textTheme.bodySmall),
-              ),
-              for (final n in list)
-                ListTile(
-                  title: Text(n.title.isEmpty ? l.untitled : n.title),
-                  subtitle: n.excerpt.isEmpty ? null : Text(n.excerpt, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    IconButton(
-                      tooltip: l.restore,
-                      icon: const Icon(Icons.restore),
-                      onPressed: () => repo.restoreNote(n.id),
-                    ),
-                    IconButton(
-                      tooltip: l.deleteForever,
-                      icon: const Icon(Icons.delete_forever_outlined),
-                      onPressed: () => confirmDelete(n),
-                    ),
-                  ]),
+          : ListView(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: Text(l.trashInfo, style: Theme.of(context).textTheme.bodySmall),
                 ),
-            ]),
+                for (final n in list)
+                  ListTile(
+                    title: Text(n.title.isEmpty ? l.untitled : n.title),
+                    subtitle: n.excerpt.isEmpty ? null : Text(n.excerpt, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: l.restore,
+                          icon: const Icon(Icons.restore),
+                          onPressed: () => repo.restoreNote(n.id),
+                        ),
+                        IconButton(
+                          tooltip: l.deleteForever,
+                          icon: const Icon(Icons.delete_forever_outlined),
+                          onPressed: () => confirmDelete(n),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
     );
   }
 }

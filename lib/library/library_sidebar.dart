@@ -35,8 +35,7 @@ class LibrarySidebar extends ConsumerWidget {
     Widget item(String label, int? count, bool on, VoidCallback onTap, {int depth = 0, IconData? icon}) =>
         _Item(label: label, count: count, selected: on, onTap: onTap, depth: depth, icon: icon);
 
-    List<Widget> tree(List<TreeNode> nodes, String? selectedId, NoteFilter Function(String id) make,
-            [int depth = 0]) =>
+    List<Widget> tree(List<TreeNode> nodes, String? selectedId, NoteFilter Function(String id) make, [int depth = 0]) =>
         [
           for (final n in nodes) ...[
             item(n.name, n.noteCount, selectedId == n.id, () => pick(make(n.id), n.name), depth: depth),
@@ -80,9 +79,13 @@ class LibrarySidebar extends ConsumerWidget {
             ],
             if (marks.isNotEmpty) ...[
               _Header(l.bookmarks),
-              item(l.bookmarks, marks.map((m) => m.noteId).toSet().length, filter.bookmarkedOnly,
-                  () => pick(const NoteFilter(bookmarkedOnly: true), l.bookmarks),
-                  icon: Icons.bookmark_outline),
+              item(
+                l.bookmarks,
+                marks.map((m) => m.noteId).toSet().length,
+                filter.bookmarkedOnly,
+                () => pick(const NoteFilter(bookmarkedOnly: true), l.bookmarks),
+                icon: Icons.bookmark_outline,
+              ),
             ],
             const Divider(height: 32),
             item(l.trash, null, false, () {
@@ -102,10 +105,19 @@ class _Wordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme.onSurface;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('soon', style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w300, fontSize: 11, letterSpacing: 4, color: c)),
-      Text('deeper', style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w300, fontSize: 22, color: c)),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'soon',
+          style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w300, fontSize: 11, letterSpacing: 4, color: c),
+        ),
+        Text(
+          'deeper',
+          style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w300, fontSize: 22, color: c),
+        ),
+      ],
+    );
   }
 }
 
@@ -115,15 +127,13 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(10, 18, 10, 6),
-        child: Text(
-          text.toUpperCase(),
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                letterSpacing: 1.6,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-        ),
-      );
+    padding: const EdgeInsets.fromLTRB(10, 18, 10, 6),
+    child: Text(
+      text.toUpperCase(),
+      style: Theme.of(context).textTheme.labelSmall
+          ?.copyWith(letterSpacing: 1.6, color: Theme.of(context).colorScheme.onSurfaceVariant),
+    ),
+  );
 }
 
 class _Item extends StatelessWidget {
@@ -159,11 +169,19 @@ class _Item extends StatelessWidget {
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            child: Row(children: [
-              if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: 8)],
-              Expanded(child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg, fontSize: 13.5))),
-              if (count != null) Text('$count', style: TextStyle(color: fg.withValues(alpha: .7), fontSize: 12)),
-            ]),
+            child: Row(
+              children: [
+                if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: 8)],
+                Expanded(
+                  child: Text(
+                    label,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: fg, fontSize: 13.5),
+                  ),
+                ),
+                if (count != null) Text('$count', style: TextStyle(color: fg.withValues(alpha: .7), fontSize: 12)),
+              ],
+            ),
           ),
         ),
       ),

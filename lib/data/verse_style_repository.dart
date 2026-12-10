@@ -20,12 +20,16 @@ class VerseStyleRepository {
   Future<String> saveStyle(VerseStyle style) async {
     final s = style.id.isEmpty ? style.copyWith(id: const Uuid().v4()) : style;
     final existing = await (db.select(db.verseStyles)..where((t) => t.id.equals(s.id))).getSingleOrNull();
-    await db.into(db.verseStyles).insertOnConflictUpdate(VerseStylesCompanion.insert(
-          id: s.id,
-          name: s.name,
-          json: jsonEncode(s.toJson()),
-          createdAt: existing?.createdAt ?? DateTime.now(),
-        ));
+    await db
+        .into(db.verseStyles)
+        .insertOnConflictUpdate(
+          VerseStylesCompanion.insert(
+            id: s.id,
+            name: s.name,
+            json: jsonEncode(s.toJson()),
+            createdAt: existing?.createdAt ?? DateTime.now(),
+          ),
+        );
     return s.id;
   }
 

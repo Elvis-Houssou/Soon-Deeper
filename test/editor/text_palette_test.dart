@@ -27,8 +27,14 @@ void selectInFirst(WidgetTester t, int from, int to) {
   ed.execute([
     ChangeSelectionRequest(
       DocumentSelection(
-        base: DocumentPosition(nodeId: id, nodePosition: TextNodePosition(offset: from)),
-        extent: DocumentPosition(nodeId: id, nodePosition: TextNodePosition(offset: to)),
+        base: DocumentPosition(
+          nodeId: id,
+          nodePosition: TextNodePosition(offset: from),
+        ),
+        extent: DocumentPosition(
+          nodeId: id,
+          nodePosition: TextNodePosition(offset: to),
+        ),
       ),
       SelectionChangeType.expandSelection,
       SelectionReason.userInteraction,
