@@ -95,12 +95,7 @@ void setVerseLayout(Editor ed, String nodeId, {double? scale, double? width, Str
     ReplaceNodeRequest(
       existingNodeId: nodeId,
       newNode: n.copyParagraphWith(
-        metadata: {
-          ...n.metadata,
-          'verseScale': ?scale,
-          'verseWidth': ?width,
-          'verseAlign': ?align,
-        },
+        metadata: {...n.metadata, 'verseScale': ?scale, 'verseWidth': ?width, 'verseAlign': ?align},
       ),
     ),
   ]);

@@ -45,6 +45,9 @@ import 'page_palette.dart';
 import 'paper_background.dart';
 import 'tool_sheet.dart';
 import '../insert/free_verse.dart';
+import '../editor/image_block.dart';
+
+import 'package:uuid/uuid.dart';
 
 /// Texte: typing edits the text; Stylet: the free layer catches pointers.
 /// Texte: typing; Stylet: ink; Insérer: page items and blocks; Page: background.
@@ -189,32 +192,93 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     ),
   );
 
-  /// Lifts the verse block [nodeId] out of the text onto the page, where it was, and selects it.
-  void _floatVerse(String nodeId) {
-    final node = _doc?.getNodeById(nodeId);
+  /// Takes the block [nodeId] out of the text (or swaps it for [keep]) and gives where it was, in page coordinates.
+  Rect? _liftBlock(String nodeId, {ParagraphNode? keep}) {
     final layout = _layoutKey.currentState as DocumentLayout?;
     final comp = layout?.getComponentByNodeId(nodeId)?.context.findRenderObject() as RenderBox?;
     final body = _canvasKey.currentContext?.findRenderObject() as RenderBox?;
-    if (node is! TextNode || comp == null || body == null || _ink == null) return;
+    final doc = _doc;
+    if (comp == null || body == null || _ink == null || doc == null) return null;
     final view = body.globalToLocal(comp.localToGlobal(Offset.zero)) & comp.size;
     final s = inkScale(_ink!.layer, _bodyWidth);
-    final page = Rect.fromLTWH(view.left / s, (view.top + _scroll.offset) / s, view.width / s, view.height / s);
-    final item = verseItemFrom(node, pageRect: page, baseWidth: view.width);
-    final doc = _doc!;
     // The caret moves to a neighbour before the block goes; a note keeps at least one paragraph.
-    final spare = doc.nodeCount == 1 ? ParagraphNode(id: Editor.createNodeId(), text: AttributedText()) : null;
-    final next = spare ?? doc.getNodeAfterById(nodeId) ?? doc.getNodeBeforeById(nodeId)!;
+    final spare = keep == null && doc.nodeCount == 1
+        ? ParagraphNode(id: Editor.createNodeId(), text: AttributedText())
+        : null;
+    final next = keep ?? spare ?? doc.getNodeAfterById(nodeId) ?? doc.getNodeBeforeById(nodeId)!;
     _ed!.execute([
-      if (spare != null) InsertNodeAfterNodeRequest(existingNodeId: nodeId, newNode: spare),
-      ChangeSelectionRequest(
-        DocumentSelection.collapsed(position: DocumentPosition(nodeId: next.id, nodePosition: next.beginningPosition)),
-        SelectionChangeType.placeCaret,
-        SelectionReason.contentChange,
-      ),
-      DeleteNodeRequest(nodeId: nodeId),
+      if (keep != null)
+        ReplaceNodeRequest(existingNodeId: nodeId, newNode: keep)
+      else ...[
+        if (spare != null) InsertNodeAfterNodeRequest(existingNodeId: nodeId, newNode: spare),
+        ChangeSelectionRequest(
+          DocumentSelection.collapsed(
+            position: DocumentPosition(nodeId: next.id, nodePosition: next.beginningPosition),
+          ),
+          SelectionChangeType.placeCaret,
+          SelectionReason.contentChange,
+        ),
+        DeleteNodeRequest(nodeId: nodeId),
+      ],
     ]);
+    return Rect.fromLTWH(view.left / s, (view.top + _scroll.offset) / s, view.width / s, view.height / s);
+  }
+
+  /// Lifts the verse block [nodeId] out of the text onto the page, where it was, and selects it.
+  void _floatVerse(String nodeId) {
+    final node = _doc?.getNodeById(nodeId);
+    if (node is! TextNode) return;
+    final width = (_layoutKey.currentState as DocumentLayout?)?.getComponentByNodeId(nodeId)?.context.size?.width;
+    final page = _liftBlock(nodeId);
+    if (page == null || width == null) return;
+    final item = verseItemFrom(node, pageRect: page, baseWidth: width);
     _ink!.addItem(item, viewWidth: _bodyWidth);
     _pickVerse(item.id);
+  }
+
+  /// Tap on an image block's picture: choose its place.
+  Future<void> _imageBlockMenu(String nodeId) async {
+    final node = _doc?.getNodeById(nodeId);
+    if (node is! ParagraphNode) return;
+    final current = node.getMetadataValue('imgLayout') as String? ?? 'inline';
+    final pick = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        child: Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: imageLayoutChoices(sheet, current: current, onPick: (p) => Navigator.pop(sheet, p)),
+        ),
+      ),
+    );
+    if (pick == null || pick == current || !mounted) return;
+    if (pick != 'behind' && pick != 'front') {
+      _ed!.execute([
+        ReplaceNodeRequest(
+          existingNodeId: nodeId,
+          newNode: node.copyParagraphWith(metadata: {...node.metadata, 'imgLayout': pick}),
+        ),
+      ]);
+      return;
+    }
+    // On the page: the picture becomes a free item where it was; text beside it stays as a paragraph.
+    final text = node.text.toPlainText().trim().isEmpty ? null : ParagraphNode(id: nodeId, text: node.text);
+    final ratio = (node.getMetadataValue('imgRatio') as num?)?.toDouble() ?? .75;
+    final r = _liftBlock(nodeId, keep: text);
+    if (r == null) return;
+    final w = current == 'inline' ? r.width : r.width * .4;
+    _ink!.addItem(
+      PageItem(
+        id: const Uuid().v4(),
+        kind: PageItemKind.image,
+        ref: node.getMetadataValue('img') as String? ?? '',
+        rect: Rect.fromLTWH(current == 'right' ? r.right - w : r.left, r.top, w, w * ratio),
+        behind: pick == 'behind',
+      ),
+      viewWidth: _bodyWidth,
+    );
   }
 
   /// Long press on a free verse: Insérer mode, with it selected and its actions shown.
@@ -516,6 +580,23 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                 focusNode: _stylusFocus,
                                                 child: Stack(
                                                   children: [
+                                                    // Always mounted: a child appearing here would shift the editor and rebuild it.
+                                                    Positioned.fill(
+                                                      child: Visibility(
+                                                        visible: _mode != NoteMode.insert,
+                                                        child: IgnorePointer(
+                                                          child: PageItemsView(
+                                                            key: const Key('behindItems'),
+                                                            controller: _ink!,
+                                                            scroll: _scroll,
+                                                            width: _bodyWidth,
+                                                            active: false,
+                                                            behind: true,
+                                                            store: ref.read(imageStoreProvider),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
                                                     Positioned.fill(
                                                       child: SuperEditor(
                                                         key: const Key('noteBody'),
@@ -533,6 +614,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                         ),
                                                         componentBuilders: [
                                                           VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
+                                                          ImageBlockComponentBuilder(
+                                                            store: ref.read(imageStoreProvider),
+                                                            onMenu: _imageBlockMenu,
+                                                          ),
                                                           const BoxedParagraphComponentBuilder(),
                                                           const SeparatorComponentBuilder(),
                                                           ...defaultComponentBuilders,
@@ -551,6 +636,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                         scroll: _scroll,
                                                         width: _bodyWidth,
                                                         active: _mode == NoteMode.insert,
+                                                        // In Insérer every item is on top, to be picked; otherwise those behind are drawn under the text.
+                                                        behind: _mode == NoteMode.insert ? null : false,
                                                         store: ref.read(imageStoreProvider),
                                                         onPickVerse: _pickVerse,
                                                         onEditVerse: (i) => editVerseItem(context, _ink!, i),

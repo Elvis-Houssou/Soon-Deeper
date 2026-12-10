@@ -94,7 +94,13 @@ class _LibrarySidebarState extends ConsumerState<LibrarySidebar> {
               padding: EdgeInsets.fromLTRB(10, 0, 10, 8),
               child: Align(alignment: Alignment.centerLeft, child: SdLogo(wordmark: true)),
             ),
-            item(l.allNotes, null, filter.isEmpty, () => pick(const NoteFilter(), null), icon: LucideIcons.notebookText),
+            item(
+              l.allNotes,
+              null,
+              filter.isEmpty,
+              () => pick(const NoteFilter(), null),
+              icon: LucideIcons.notebookText,
+            ),
             if (cats.isNotEmpty) ...[
               _Header(l.categories),
               ...tree(cats, filter.categoryId, (id) => NoteFilter(categoryId: id)),

@@ -8,6 +8,10 @@ import 'package:uuid/uuid.dart';
 /// `chapter`, `verseStart`, `verseEnd` and `styleId`.
 const verseAttribution = NamedAttribution('verse');
 
+/// Image block: meta `img` (image store name), `imgLayout` ('inline' | 'left' | 'right'), `imgRatio` (h / w);
+/// its text is the caption or the text beside the image.
+const imageAttribution = NamedAttribution('image');
+
 const _uuid = Uuid();
 
 /// Links between notes: `soondeeper://note/<id>`.
@@ -33,6 +37,7 @@ final _blockTypes = {
     header6Attribution,
     blockquoteAttribution,
     verseAttribution,
+    imageAttribution,
   ])
     a.id: a,
 };

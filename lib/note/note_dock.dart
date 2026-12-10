@@ -129,12 +129,9 @@ class _DockButtonState extends State<_DockButton> {
         : Colors.white.withValues(alpha: widget.enabled ? .78 : .3);
     Widget icon = Icon(widget.icon, size: 22, color: color);
     if (_taps > 0 && sdDur(context, SdMotion.base) != Duration.zero) {
-      icon = icon.animate(key: ValueKey(_taps)).scale(
-        begin: const Offset(.86, .86),
-        end: const Offset(1, 1),
-        duration: 450.ms,
-        curve: Curves.elasticOut,
-      );
+      icon = icon
+          .animate(key: ValueKey(_taps))
+          .scale(begin: const Offset(.86, .86), end: const Offset(1, 1), duration: 450.ms, curve: Curves.elasticOut);
     }
     return Tooltip(
       message: widget.tooltip,

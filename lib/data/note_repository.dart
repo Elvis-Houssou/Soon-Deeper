@@ -128,6 +128,8 @@ class NoteRepository {
     for (final n in rows) {
       final layer = inkFromJson(n.inkJson);
       refs.addAll([...imageRefs(layer), ?n.paperPhoto]);
+      // Image blocks in the text.
+      refs.addAll(RegExp(r'"img":"([^"\\]+)"').allMatches(n.documentJson ?? '').map((m) => m[1]!));
       // Ink this version cannot fully read keeps every name it mentions: never delete its photos.
       if (!inkReadable(n.inkJson) || _itemCount(n.inkJson) != layer.items.length) {
         refs.addAll(RegExp(r'"([^"\\]+)"').allMatches(n.inkJson!).map((m) => m[1]!));

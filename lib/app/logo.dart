@@ -47,7 +47,13 @@ class SdLogo extends StatelessWidget {
             ),
             Text(
               'deeper',
-              style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w300, fontSize: size * .9, height: 1.05, color: ink),
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontWeight: FontWeight.w300,
+                fontSize: size * .9,
+                height: 1.05,
+                color: ink,
+              ),
             ),
           ],
         ),
@@ -70,7 +76,10 @@ class AnimatedDrop extends StatefulWidget {
 class _AnimatedDropState extends State<AnimatedDrop> with SingleTickerProviderStateMixin {
   // 1.5 s outline, waves start .45 s before it ends and take .9 s + 2 × 130 ms stagger.
   static const _total = 2210;
-  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: _total));
+  late final _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: _total),
+  );
 
   @override
   void didChangeDependencies() {
@@ -101,7 +110,10 @@ class _AnimatedDropState extends State<AnimatedDrop> with SingleTickerProviderSt
       final ms = _c.value * _total;
       final outline = Curves.easeInOut.transform((ms / 1500).clamp(0, 1));
       final waves = ((ms - 1050) / 1160).clamp(0.0, 1.0);
-      return CustomPaint(size: Size.square(widget.size), painter: DropPainter(outline: outline, waves: waves));
+      return CustomPaint(
+        size: Size.square(widget.size),
+        painter: DropPainter(outline: outline, waves: waves),
+      );
     },
   );
 }

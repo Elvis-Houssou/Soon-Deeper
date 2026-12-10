@@ -21,6 +21,7 @@ import '../ink/ink_controller.dart';
 import '../ink/ink_model.dart';
 import '../l10n/app_localizations.dart';
 import 'crop_dialog.dart';
+import '../editor/image_block.dart';
 import 'free_verse.dart';
 import 'verse_ref_dialog.dart';
 import 'note_link_picker.dart';
@@ -134,6 +135,19 @@ class InsertPalette extends ConsumerWidget {
     final px = await _imageSize(store.fileFor(name)) ?? const Size(400, 300);
     final w = math.min(bodyWidth * 0.6, px.width);
     _place(PageItemKind.image, name, Size(w, w * px.height / px.width));
+  }
+
+  /// Behind / in front: the item stays on the page. Inline, left, right: it becomes an image block at the caret.
+  void _layoutItem(PageItem item, String layout) {
+    if (layout == 'behind' || layout == 'front') return ink.updateItem(item.copyWith(behind: layout == 'behind'));
+    ink.removeItem(item.id);
+    final b = _paragraph('', {
+      'blockType': imageAttribution,
+      'img': item.ref,
+      'imgLayout': layout,
+      'imgRatio': item.rect.height / item.rect.width,
+    });
+    _insertBlocks([b], caretIn: b);
   }
 
   String get _anchorId => editor.context.composer.selection?.extent.nodeId ?? editor.context.document.last.id;
@@ -302,6 +316,12 @@ class InsertPalette extends ConsumerWidget {
         children: [
           if (_itemActions(context, ref) case final actions when actions.isNotEmpty)
             SheetSection(l.secSelection, actions),
+          if (ink.layer.items.where((i) => i.id == ink.selectedItemId).firstOrNull case final i?
+              when i.kind == PageItemKind.image)
+            SheetSection(
+              l.imgLayout,
+              imageLayoutChoices(context, current: i.behind ? 'behind' : 'front', onPick: (p) => _layoutItem(i, p)),
+            ),
           Wrap(
             spacing: 4,
             runSpacing: 4,

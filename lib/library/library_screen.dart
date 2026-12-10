@@ -109,7 +109,12 @@ class LibraryScreen extends ConsumerWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontFamily: 'Outfit', fontSize: 32, fontWeight: FontWeight.w500, height: 1.1),
+                      style: const TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 32,
+                        fontWeight: FontWeight.w500,
+                        height: 1.1,
+                      ),
                     ),
                   ),
                   if (count != null && count > 0)

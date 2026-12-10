@@ -7,6 +7,7 @@ import '../app/theme.dart';
 import '../data/models.dart';
 import '../editor/block_effects.dart';
 import '../editor/editor_style.dart';
+import '../editor/image_block.dart';
 import '../editor/note_document.dart';
 import '../editor/separator_block.dart';
 import '../editor/verse_block.dart';
@@ -113,6 +114,20 @@ class NoteExportViewState extends ConsumerState<NoteExportView> {
                     constraints: BoxConstraints(minHeight: inkBottom),
                     child: Stack(
                       children: [
+                        // Pictures behind the text first.
+                        for (final i in _layer.items.where((i) => i.behind))
+                          Positioned.fromRect(
+                            rect: Rect.fromLTRB(
+                              i.rect.left * scale,
+                              i.rect.top * scale,
+                              i.rect.right * scale,
+                              i.rect.bottom * scale,
+                            ),
+                            child: Transform.rotate(
+                              angle: i.rotation,
+                              child: PageItemContent(item: i, store: store),
+                            ),
+                          ),
                         // Its own shrink-wrapped scrollable: SuperReader becomes a sliver under any
                         // ancestor scrollable, and the export screen has one.
                         IgnorePointer(
@@ -130,6 +145,7 @@ class NoteExportViewState extends ConsumerState<NoteExportView> {
                                     styleFor: styleFor,
                                     languageCode: Localizations.localeOf(context).languageCode,
                                   ),
+                                  ImageBlockComponentBuilder(store: store),
                                   const BoxedParagraphComponentBuilder(),
                                   const SeparatorComponentBuilder(),
                                   ...defaultComponentBuilders,
@@ -138,7 +154,7 @@ class NoteExportViewState extends ConsumerState<NoteExportView> {
                             ],
                           ),
                         ),
-                        for (final i in _layer.items)
+                        for (final i in _layer.items.where((i) => !i.behind))
                           Positioned.fromRect(
                             rect: Rect.fromLTRB(
                               i.rect.left * scale,

@@ -87,6 +87,7 @@ class PageItem {
     this.text,
     this.styleId,
     this.baseWidth,
+    this.behind = false,
   });
 
   final String id;
@@ -108,6 +109,9 @@ class PageItem {
   final String? styleId;
   final double? baseWidth;
 
+  /// Drawn under the text instead of over it.
+  final bool behind;
+
   PageItem copyWith({
     Rect? rect,
     double? rotation,
@@ -115,6 +119,7 @@ class PageItem {
     ImageFilterKind? filter,
     String? ref,
     String? text,
+    bool? behind,
   }) => PageItem(
     id: id,
     kind: kind,
@@ -126,6 +131,7 @@ class PageItem {
     text: text ?? this.text,
     styleId: styleId,
     baseWidth: baseWidth,
+    behind: behind ?? this.behind,
   );
 }
 
@@ -211,6 +217,7 @@ String? inkToJson(InkLayer layer) {
             'tx': ?i.text,
             'st': ?i.styleId,
             if (i.baseWidth != null) 'bw': _r(i.baseWidth!, 1),
+            if (i.behind) 'bh': true,
           },
       ],
   });
@@ -277,6 +284,7 @@ InkLayer inkFromJson(String? json) {
             text: m['tx'] as String?,
             styleId: m['st'] as String?,
             baseWidth: (m['bw'] as num?)?.toDouble(),
+            behind: m['bh'] == true,
           ),
         );
       } catch (_) {}

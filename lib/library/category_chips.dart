@@ -59,7 +59,8 @@ class _CategoryChipsState extends ConsumerState<CategoryChips> {
     final filter = ref.watch(libraryFilterProvider);
     final notifier = ref.read(libraryFilterProvider.notifier);
     final roots = ref.watch(categoryTreeProvider).value ?? const <TreeNode>[];
-    void pick(TreeNode? n) => n == null ? notifier.clear() : notifier.select(NoteFilter(categoryId: n.id), title: n.name);
+    void pick(TreeNode? n) =>
+        n == null ? notifier.clear() : notifier.select(NoteFilter(categoryId: n.id), title: n.name);
 
     final path = filter.categoryId == null ? null : categoryPath(roots, filter.categoryId!);
     if (filter.categoryId != null && path == null && ref.read(categoryTreeProvider).hasValue) {
@@ -77,12 +78,18 @@ class _CategoryChipsState extends ConsumerState<CategoryChips> {
       if (!filter.isEmpty && filter.categoryId == null)
         chip('chipClear', notifier.title ?? '', true, notifier.clear, LucideIcons.x),
       // A category with children shows them; a leaf shows its siblings; a root leaf, the roots.
-      if (path != null && path.last.children.isNotEmpty)
-        ...[back(at(2)), all(path.last), ...path.last.children.map(cat)]
-      else if (path != null && path.length > 1)
-        ...[back(at(3)), all(at(2)!), ...at(2)!.children.map(cat)]
-      else
-        ...[chip('chipAll', l.allChip, filter.isEmpty, notifier.clear), ...roots.map(cat)],
+      if (path != null && path.last.children.isNotEmpty) ...[
+        back(at(2)),
+        all(path.last),
+        ...path.last.children.map(cat),
+      ] else if (path != null && path.length > 1) ...[
+        back(at(3)),
+        all(at(2)!),
+        ...at(2)!.children.map(cat),
+      ] else ...[
+        chip('chipAll', l.allChip, filter.isEmpty, notifier.clear),
+        ...roots.map(cat),
+      ],
     ];
     final on = chips.where((c) => c.on).firstOrNull?.key;
     _measure(on);

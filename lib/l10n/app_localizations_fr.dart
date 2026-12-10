@@ -40,8 +40,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trash => 'Corbeille';
 
   @override
-  String get emptyLibrary =>
-      'Aucune note pour l’instant. Touchez + pour commencer.';
+  String get emptyLibrary => 'Aucune note pour l’instant. Touchez + pour commencer.';
 
   @override
   String get noNotesHere => 'Aucune note ici.';
@@ -113,8 +112,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ok => 'OK';
 
   @override
-  String get searchHint =>
-      'Rechercher dans les notes, les versets, les orateurs…';
+  String get searchHint => 'Rechercher dans les notes, les versets, les orateurs…';
 
   @override
   String get noResults => 'Aucun résultat.';
@@ -147,8 +145,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteForever => 'Supprimer définitivement';
 
   @override
-  String get deleteForeverConfirm =>
-      'Supprimer définitivement cette note ? Cette action est irréversible.';
+  String get deleteForeverConfirm => 'Supprimer définitivement cette note ? Cette action est irréversible.';
 
   @override
   String get delete => 'Supprimer';
@@ -157,8 +154,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trashEmpty => 'La corbeille est vide.';
 
   @override
-  String get trashInfo =>
-      'Les notes sont supprimées définitivement après 30 jours.';
+  String get trashInfo => 'Les notes sont supprimées définitivement après 30 jours.';
 
   @override
   String get quickTitle => 'Titre';
@@ -413,8 +409,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteSelection => 'Supprimer la sélection';
 
   @override
-  String get inkNewerVersion =>
-      'Dessin créé par une version plus récente de l\'appli';
+  String get inkNewerVersion => 'Dessin créé par une version plus récente de l\'appli';
 
   @override
   String get noteNotFound => 'Note introuvable';
@@ -552,12 +547,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette sauvegarde vient d\'une version plus récente de Soon Deeper. Mettez l\'application à jour.';
 
   @override
-  String get backupNotABackup =>
-      'Ce fichier n\'est pas une sauvegarde Soon Deeper.';
+  String get backupNotABackup => 'Ce fichier n\'est pas une sauvegarde Soon Deeper.';
 
   @override
-  String get backupDamaged =>
-      'Cette sauvegarde est abîmée. Rien n\'a été modifié.';
+  String get backupDamaged => 'Cette sauvegarde est abîmée. Rien n\'a été modifié.';
 
   @override
   String get exportPdf => 'Exporter en PDF';
@@ -577,8 +570,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get exportImagesHint =>
-      'Les pages sont enregistrées comme des images.';
+  String get exportImagesHint => 'Les pages sont enregistrées comme des images.';
 
   @override
   String get exportSaved => 'PDF enregistré';
@@ -587,22 +579,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get welcomeTitle1 => 'Écrivez librement';
 
   @override
-  String get welcomeBody1 =>
-      'Texte, stylet, photos et autocollants sur la même page.';
+  String get welcomeBody1 => 'Texte, stylet, photos et autocollants sur la même page.';
 
   @override
   String get welcomeTitle2 => 'Vos versets reconnus';
 
   @override
-  String get welcomeBody2 =>
-      'Tapez « Jean 3:16 » : le verset prend son style tout seul.';
+  String get welcomeBody2 => 'Tapez « Jean 3:16 » : le verset prend son style tout seul.';
 
   @override
   String get welcomeTitle3 => 'Tout retrouver';
 
   @override
-  String get welcomeBody3 =>
-      'Catégories, thèmes, orateurs, versets et marque-pages.';
+  String get welcomeBody3 => 'Catégories, thèmes, orateurs, versets et marque-pages.';
 
   @override
   String get welcomeTitle4 => 'Vos préférences';
@@ -683,4 +672,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recentVerses => 'Récents';
+
+  @override
+  String get imgLayout => 'Mise en page';
+
+  @override
+  String get imgInline => 'Dans le texte';
+
+  @override
+  String get imgLeft => 'À gauche';
+
+  @override
+  String get imgRight => 'À droite';
+
+  @override
+  String get imgBehind => 'Derrière le texte';
+
+  @override
+  String get imgFront => 'Devant le texte';
 }

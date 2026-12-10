@@ -48,7 +48,12 @@ class VerseIndexRepository {
         .get();
     return [
       for (final r in rows)
-        VerseRef(r.read<String>('book'), r.read<int>('chapter'), r.read<int?>('verse_start'), r.read<int?>('verse_end')),
+        VerseRef(
+          r.read<String>('book'),
+          r.read<int>('chapter'),
+          r.read<int?>('verse_start'),
+          r.read<int?>('verse_end'),
+        ),
     ];
   }
 }

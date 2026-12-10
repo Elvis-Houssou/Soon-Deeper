@@ -259,5 +259,11 @@
   "verseItemEdit": "Edit the verse",
   "verseText": "Verse text",
   "verseRefUnknown": "Reference not recognized",
-  "recentVerses": "Recent"
+  "recentVerses": "Recent",
+  "imgLayout": "Layout",
+  "imgInline": "In the text",
+  "imgLeft": "Left",
+  "imgRight": "Right",
+  "imgBehind": "Behind the text",
+  "imgFront": "In front of the text"
 }

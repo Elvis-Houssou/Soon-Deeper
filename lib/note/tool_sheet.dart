@@ -140,5 +140,4 @@ class SheetSection extends StatelessWidget {
 }
 
 /// Lays out [SheetSection]s: in rows on wide screens, stacked on phones.
-Widget sheetSections(Key key, List<Widget> sections) =>
-    Wrap(key: key, spacing: 28, runSpacing: 0, children: sections);
+Widget sheetSections(Key key, List<Widget> sections) => Wrap(key: key, spacing: 28, runSpacing: 0, children: sections);

@@ -258,5 +258,11 @@
   "verseItemEdit": "Modifier le verset",
   "verseText": "Texte du verset",
   "verseRefUnknown": "Référence non reconnue",
-  "recentVerses": "Récents"
+  "recentVerses": "Récents",
+  "imgLayout": "Mise en page",
+  "imgInline": "Dans le texte",
+  "imgLeft": "À gauche",
+  "imgRight": "À droite",
+  "imgBehind": "Derrière le texte",
+  "imgFront": "Devant le texte"
 }

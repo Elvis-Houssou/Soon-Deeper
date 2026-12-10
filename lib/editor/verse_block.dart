@@ -104,7 +104,7 @@ class VerseComponent extends StatefulWidget {
 }
 
 class _VerseComponentState extends State<VerseComponent>
-    with ProxyDocumentComponent<VerseComponent>, ProxyTextComposable {
+    with ProxyDocumentComponent<VerseComponent>, ProxyTextComposable, TapsIntoText<VerseComponent> {
   final _textKey = GlobalKey();
 
   @override
@@ -112,20 +112,6 @@ class _VerseComponentState extends State<VerseComponent>
 
   @override
   TextComposable get childTextComposable => childDocumentComponentKey.currentState as TextComposable;
-
-  /// A tap anywhere in the verse (frame, reference, margins) lands in its text: nearest line, else its end.
-  @override
-  NodePosition? getPositionAtOffset(Offset localOffset) {
-    final box = _textKey.currentContext?.findRenderObject() as RenderBox?;
-    final me = context.findRenderObject() as RenderBox?;
-    if (box == null || me == null) return super.getPositionAtOffset(localOffset);
-    final r = box.localToGlobal(Offset.zero, ancestor: me) & box.size;
-    final clamped = Offset(
-      localOffset.dx.clamp(r.left + 1, r.right - 1),
-      localOffset.dy.clamp(r.top + 1, r.bottom - 1),
-    );
-    return super.getPositionAtOffset(clamped) ?? getEndPosition();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -178,5 +164,21 @@ class _VerseComponentState extends State<VerseComponent>
         ),
       ),
     );
+  }
+}
+
+/// A tap anywhere in the block (frame, label, picture, margins) lands in its text: nearest line, else its end.
+mixin TapsIntoText<T extends StatefulWidget> on ProxyDocumentComponent<T> {
+  @override
+  NodePosition? getPositionAtOffset(Offset localOffset) {
+    final box = childDocumentComponentKey.currentContext?.findRenderObject() as RenderBox?;
+    final me = context.findRenderObject() as RenderBox?;
+    if (box == null || me == null) return super.getPositionAtOffset(localOffset);
+    final r = box.localToGlobal(Offset.zero, ancestor: me) & box.size;
+    final clamped = Offset(
+      localOffset.dx.clamp(r.left + 1, r.right - 1),
+      localOffset.dy.clamp(r.top + 1, r.bottom - 1),
+    );
+    return super.getPositionAtOffset(clamped) ?? getEndPosition();
   }
 }

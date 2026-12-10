@@ -48,7 +48,10 @@ class _NoteCardState extends State<NoteCard> {
     Widget tag(String text, Color bg, Color fg) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(SdRadius.chip)),
-      child: Text(text, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: fg)),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: fg),
+      ),
     );
     final soft = dark ? Colors.white.withValues(alpha: .14) : SdColors.abyss.withValues(alpha: .07);
 
@@ -76,7 +79,13 @@ class _NoteCardState extends State<NoteCard> {
                   note.title.isEmpty ? l.untitled : note.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: 'Outfit', fontSize: 17, fontWeight: FontWeight.w500, height: 1.2, color: ink),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 17,
+                    fontWeight: FontWeight.w500,
+                    height: 1.2,
+                    color: ink,
+                  ),
                 ),
                 if (note.excerpt.isNotEmpty && note.excerpt != note.title) ...[
                   const SizedBox(height: 6),

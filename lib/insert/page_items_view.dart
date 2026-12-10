@@ -31,7 +31,11 @@ class PageItemsView extends StatefulWidget {
     required this.store,
     this.onPickVerse,
     this.onEditVerse,
+    this.behind,
   });
+
+  /// Only the items behind the text (true), only those in front (false), or all (null).
+  final bool? behind;
 
   /// Long press on a free verse outside insert mode: the note picks it up.
   final void Function(String id)? onPickVerse;
@@ -137,7 +141,7 @@ class _PageItemsViewState extends State<PageItemsView> {
                   ),
                 ),
               ),
-            for (final i in _c.layer.items)
+            for (final i in _c.layer.items.where((i) => widget.behind == null || i.behind == widget.behind))
               Positioned.fromRect(
                 key: Key('item-${i.id}'),
                 rect: _view(i),
