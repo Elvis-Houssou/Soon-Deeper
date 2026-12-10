@@ -61,3 +61,28 @@ en forme se font sans effort.
 
 Valeurs exactes des courbes et durées : celles de tokens.json ; détails de mise en page des panneaux tant qu'ils
 reprennent la maquette.
+
+## Décisions du 10 déc. (2) : versets malléables, intro animée
+
+Demande : « on n'a pas la possibilité de diminuer la taille des versets […] placer, déplacer, sélectionner […]
+malléable […] dès qu'on clique sur une partie dans le verset, on puisse le modifier […] on peut le mettre n'importe où
+sur l'écran, mais pas en fond » ; « le logo […] c'est fade, il n'y a pas d'animation […] une petite transition avant
+d'arriver à la page d'accueil ».
+
+1. **Toucher un verset l'édite, où qu'on touche.** Toute la zone du verset (cadre, référence, marges) place le curseur
+   dans son texte. Le verset décoré reste affiché ; en édition, son cadre entoure le texte modifiable (inchangé).
+2. **Verset dans le texte : taille et place.** Le panneau du verset gagne « Taille et place » : taille du texte
+   (70 % à 160 %), largeur (½, ¾, pleine), position (gauche, centre, droite). Stocké dans le bloc.
+3. **Verset libre.** « Placer librement sur la page » transforme le bloc en objet de page, au même endroit : on le
+   déplace, le tourne, le redimensionne comme un autocollant ; il est toujours au-dessus du texte, jamais en fond.
+   Appui long dessus (dans tous les modes sauf Stylet) : il est saisi pour être déplacé (passe en mode Insérer).
+   Double appui : modifier sa référence et son texte. « Remettre dans le texte » le rend au flux, au curseur.
+   Son texte reste cherchable et sa référence indexée.
+4. **Intro animée au lancement.** Écran de démarrage natif Abysse avec la goutte, puis une courte scène (≈ 2 s) : la
+   goutte se dessine, trois ondes s'élargissent comme sur l'eau, « soon deeper » apparaît, puis fondu vers la
+   bibliothèque. Un toucher la passe ; « Réduire les animations » la saute. Pas d'intro au tout premier lancement
+   (l'accueil a déjà sa goutte animée).
+
+Choix d'images (laissé au constructeur, tranché ici) : « Dans le texte », « À gauche » et « À droite » sont des blocs
+image du texte ; à gauche/droite, l'image prend 40 % de la largeur avec un texte court à côté (modifiable en
+touchant l'image). « Derrière » et « Devant » sont des objets de page libres, sous ou sur le texte.
