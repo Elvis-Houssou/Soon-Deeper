@@ -9,6 +9,8 @@ import 'package:soon_deeper/app/settings.dart';
 import 'package:soon_deeper/data/database.dart';
 import 'package:soon_deeper/data/models.dart';
 import 'package:soon_deeper/data/note_repository.dart';
+import 'package:super_editor/super_editor.dart';
+import 'package:super_editor/super_editor_test.dart';
 
 /// Builds the whole app with in-memory prefs and database and a forced [locale].
 UncontrolledProviderScope testApp({Locale? locale}) {
@@ -45,12 +47,30 @@ Future<void> goTo(WidgetTester t, String location) async {
 
 Future<void> openNote(WidgetTester t, String id) => goTo(t, '/note/$id');
 
+/// Types [text] at the end of the note body, through the real input path.
+Future<void> typeInBody(WidgetTester t, String text) async {
+  final doc = t.widget<SuperEditor>(find.byKey(const Key('noteBody'))).editor.context.document;
+  final last = doc.last as TextNode;
+  await t.placeCaretInParagraph(last.id, last.text.length);
+  await t.typeImeText(text);
+}
+
+/// Unmounts the app and lets the editor finish its dispose-time frame callback.
+Future<void> unmountApp(WidgetTester t) async {
+  // Paused apps draw no frames: walk back to resumed first.
+  for (final s in [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+    t.binding.handleAppLifecycleStateChanged(s);
+  }
+  await t.pumpWidget(const SizedBox());
+  await t.pump();
+}
+
 /// Records saveContent calls; everything else is unsupported.
 class FakeNoteRepository implements NoteRepository {
   final saves = <({String id, String title, String plainText})>[];
 
   @override
-  Future<void> saveContent(String id, {required String title, required String plainText}) async =>
+  Future<void> saveContent(String id, {required String title, required String plainText, String? documentJson}) async =>
       saves.add((id: id, title: title, plainText: plainText));
 
   @override

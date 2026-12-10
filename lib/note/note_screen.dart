@@ -3,10 +3,13 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:super_editor/super_editor.dart';
 
 import '../app/providers.dart';
 import '../data/models.dart';
 import '../data/note_repository.dart';
+import '../editor/editor_style.dart';
+import '../editor/note_document.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 import '../verses/verse_parser.dart';
@@ -30,8 +33,10 @@ class NoteScreen extends ConsumerStatefulWidget {
 class _NoteScreenState extends ConsumerState<NoteScreen>
     with WidgetsBindingObserver {
   final _title = TextEditingController();
-  final _body = TextEditingController();
   final _bodyFocus = FocusNode();
+  MutableDocument? _doc;
+  final _composer = MutableDocumentComposer();
+  Editor? _ed;
   late final NoteRepository _repo = ref.read(noteRepositoryProvider);
   late final NoteEditorController _editor = NoteEditorController(
     _repo,
@@ -60,8 +65,17 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
     final n = await _repo.getNote(widget.noteId);
     if (!mounted || n == null) return;
     _title.text = n.title;
-    _body.text = n.plainText;
+    final doc = documentFromNote(documentJson: n.documentJson, plainText: n.plainText)
+      ..addListener((_) => _changed());
+    _ed = createDefaultDocumentEditor(document: doc, composer: _composer, isHistoryEnabled: true);
+    if (widget.isNew) {
+      final first = doc.first;
+      _composer.setSelectionWithReason(
+        DocumentSelection.collapsed(position: DocumentPosition(nodeId: first.id, nodePosition: first.endPosition)),
+      );
+    }
     setState(() {
+      _doc = doc;
       _note = n;
       _verses = _detect();
     });
@@ -70,13 +84,17 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
   List<VerseRef> _detect() {
     final seen = <VerseRef>{};
     return [
-      for (final m in findVerseRefs('${_title.text}\n${_body.text}'))
+      for (final m in findVerseRefs('${_title.text}\n$_bodyText'))
         if (seen.add(m.ref)) m.ref,
     ];
   }
 
+  String get _bodyText => _doc == null ? '' : plainTextOf(_doc!);
+
   void _changed() {
-    _editor.onChanged(title: _title.text, plainText: _body.text);
+    final doc = _doc;
+    if (doc == null) return;
+    _editor.onChanged(title: _title.text, plainText: plainTextOf(doc), documentJson: documentToJson(doc));
     final v = _detect();
     if (v.length != _verses.length ||
         !v.indexed.every((e) => _verses[e.$1] == e.$2)) {
@@ -100,7 +118,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
     // A new note left without typing anything goes to the trash, not the library.
     if (widget.isNew && !_editor.hasEdits) _repo.trashNote(widget.noteId);
     _title.dispose();
-    _body.dispose();
+    _ed?.dispose();
+    _composer.dispose();
     _bodyFocus.dispose();
     super.dispose();
   }
@@ -188,20 +207,13 @@ class _NoteScreenState extends ConsumerState<NoteScreen>
                     ),
                     const SizedBox(height: 12),
                     Expanded(
-                      child: TextField(
+                      child: SuperEditor(
                         key: const Key('noteBody'),
-                        controller: _body,
+                        editor: _ed!,
                         focusNode: _bodyFocus,
                         autofocus: widget.isNew,
-                        onChanged: (_) => _changed(),
-                        maxLines: null,
-                        expands: true,
-                        textAlignVertical: TextAlignVertical.top,
-                        keyboardType: TextInputType.multiline,
-                        style: theme.textTheme.bodyLarge?.copyWith(height: 1.6),
-                        decoration: InputDecoration.collapsed(
-                          hintText: l.noteBodyHint,
-                        ),
+                        stylesheet: noteStylesheet(theme),
+                        selectionStyle: noteSelectionStyle(theme),
                       ),
                     ),
                     if (_verses.isNotEmpty)

@@ -42,6 +42,7 @@ class NoteRepository {
       id: n.id,
       title: n.title,
       plainText: n.plainText,
+      documentJson: n.documentJson,
       paper: Paper.values.asNameMap()[n.paper] ?? Paper.grid,
       categoryId: n.categoryId,
       eventLabel: n.eventLabel,
@@ -53,10 +54,15 @@ class NoteRepository {
   }
 
   /// Saves text, then refreshes the full-text index and detected verses.
-  Future<void> saveContent(String id, {required String title, required String plainText}) =>
+  Future<void> saveContent(String id, {required String title, required String plainText, String? documentJson}) =>
       db.transaction(() async {
         await (db.update(db.notes)..where((t) => t.id.equals(id))).write(
-          NotesCompanion(title: Value(title), plainText: Value(plainText), updatedAt: Value(DateTime.now())),
+          NotesCompanion(
+            title: Value(title),
+            plainText: Value(plainText),
+            documentJson: documentJson == null ? const Value.absent() : Value(documentJson),
+            updatedAt: Value(DateTime.now()),
+          ),
         );
         await db.customUpdate(
           'UPDATE notes_fts SET title = ?, plain_text = ? WHERE note_id = ?',

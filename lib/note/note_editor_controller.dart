@@ -12,15 +12,15 @@ class NoteEditorController {
   final Duration debounce;
 
   Timer? _timer;
-  ({String title, String plainText})? _pending;
+  ({String title, String plainText, String? documentJson})? _pending;
 
   /// True once something was typed (used to drop never-written new notes).
   bool get hasEdits => _edited;
   bool _edited = false;
 
-  void onChanged({required String title, required String plainText}) {
+  void onChanged({required String title, required String plainText, String? documentJson}) {
     _edited = true;
-    _pending = (title: title, plainText: plainText);
+    _pending = (title: title, plainText: plainText, documentJson: documentJson);
     _timer?.cancel();
     _timer = Timer(debounce, flush);
   }
@@ -30,7 +30,7 @@ class NoteEditorController {
     final p = _pending;
     if (p == null) return;
     _pending = null;
-    await repo.saveContent(noteId, title: p.title, plainText: p.plainText);
+    await repo.saveContent(noteId, title: p.title, plainText: p.plainText, documentJson: p.documentJson);
   }
 
   void dispose() => flush();
