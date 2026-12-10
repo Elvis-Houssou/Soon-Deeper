@@ -44,6 +44,7 @@ import '../app/theme.dart';
 import 'page_palette.dart';
 import 'paper_background.dart';
 import 'tool_sheet.dart';
+import '../insert/free_verse.dart';
 
 /// Texte: typing edits the text; Stylet: the free layer catches pointers.
 /// Texte: typing; Stylet: ink; Insérer: page items and blocks; Page: background.
@@ -79,6 +80,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   /// Height of the open sheet: the page stops above it, so caret auto-scroll sees it.
   double _sheetH = 0;
   final _sheetKey = GlobalKey();
+  final _layoutKey = GlobalKey();
   double _bottomPad = 120;
   double _bodyWidth = 1;
   Ruler? _ruler;
@@ -175,10 +177,59 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (sheet) => ElementPanel(editor: _ed!, nodeId: _verseNodeId!, onDone: () => Navigator.pop(sheet)),
+    builder: (sheet) => ElementPanel(
+      editor: _ed!,
+      nodeId: _verseNodeId!,
+      onDone: () => Navigator.pop(sheet),
+      onFloat: () {
+        final id = _verseNodeId!;
+        Navigator.pop(sheet);
+        _floatVerse(id);
+      },
+    ),
   );
 
-  String get _bodyText => _doc == null ? '' : plainTextOf(_doc!);
+  /// Lifts the verse block [nodeId] out of the text onto the page, where it was, and selects it.
+  void _floatVerse(String nodeId) {
+    final node = _doc?.getNodeById(nodeId);
+    final layout = _layoutKey.currentState as DocumentLayout?;
+    final comp = layout?.getComponentByNodeId(nodeId)?.context.findRenderObject() as RenderBox?;
+    final body = _canvasKey.currentContext?.findRenderObject() as RenderBox?;
+    if (node is! TextNode || comp == null || body == null || _ink == null) return;
+    final view = body.globalToLocal(comp.localToGlobal(Offset.zero)) & comp.size;
+    final s = inkScale(_ink!.layer, _bodyWidth);
+    final page = Rect.fromLTWH(view.left / s, (view.top + _scroll.offset) / s, view.width / s, view.height / s);
+    final item = verseItemFrom(node, pageRect: page, baseWidth: view.width);
+    final doc = _doc!;
+    // The caret moves to a neighbour before the block goes; a note keeps at least one paragraph.
+    final spare = doc.nodeCount == 1 ? ParagraphNode(id: Editor.createNodeId(), text: AttributedText()) : null;
+    final next = spare ?? doc.getNodeAfterById(nodeId) ?? doc.getNodeBeforeById(nodeId)!;
+    _ed!.execute([
+      if (spare != null) InsertNodeAfterNodeRequest(existingNodeId: nodeId, newNode: spare),
+      ChangeSelectionRequest(
+        DocumentSelection.collapsed(position: DocumentPosition(nodeId: next.id, nodePosition: next.beginningPosition)),
+        SelectionChangeType.placeCaret,
+        SelectionReason.contentChange,
+      ),
+      DeleteNodeRequest(nodeId: nodeId),
+    ]);
+    _ink!.addItem(item, viewWidth: _bodyWidth);
+    _pickVerse(item.id);
+  }
+
+  /// Long press on a free verse: Insérer mode, with it selected and its actions shown.
+  void _pickVerse(String id) {
+    _setMode(NoteMode.insert);
+    _ink?.selectItem(id);
+    setState(() => _sheetOpen = true);
+    _updatePad();
+  }
+
+  /// The note's text with its free verses, for saving, search and verse chips.
+  String get _bodyText => [
+    if (_doc != null) plainTextOf(_doc!),
+    if (_ink != null && !_inkLocked) freeVersesText(_ink!.layer),
+  ].where((t) => t.isNotEmpty).join('\n');
 
   Timer? _detectTimer;
 
@@ -188,7 +239,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     _editor.onChangedDeferred(
       () => (
         title: _title.text,
-        plainText: plainTextOf(doc),
+        plainText: _bodyText,
         documentJson: documentToJson(doc),
         inkJson: _inkLocked ? null : _ink?.toJson() ?? (_hadInk ? '' : null),
       ),
@@ -468,6 +519,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                     Positioned.fill(
                                                       child: SuperEditor(
                                                         key: const Key('noteBody'),
+                                                        documentLayoutKey: _layoutKey,
                                                         editor: _ed!,
                                                         focusNode: _bodyFocus,
                                                         scrollController: _scroll,
@@ -500,6 +552,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                         width: _bodyWidth,
                                                         active: _mode == NoteMode.insert,
                                                         store: ref.read(imageStoreProvider),
+                                                        onPickVerse: _pickVerse,
+                                                        onEditVerse: (i) => editVerseItem(context, _ink!, i),
                                                       ),
                                                     ),
                                                     Positioned.fill(
@@ -595,7 +649,12 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                             if (wide && _verseNodeId != null)
                               SizedBox(
                                 width: 280,
-                                child: ElementPanel(key: ValueKey(_verseNodeId), editor: _ed!, nodeId: _verseNodeId!),
+                                child: ElementPanel(
+                                  key: ValueKey(_verseNodeId),
+                                  editor: _ed!,
+                                  nodeId: _verseNodeId!,
+                                  onFloat: () => _floatVerse(_verseNodeId!),
+                                ),
                               ),
                           ],
                         ),

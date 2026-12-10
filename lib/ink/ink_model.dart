@@ -70,11 +70,11 @@ class InkStroke {
   }
 }
 
-enum PageItemKind { image, sticker }
+enum PageItemKind { image, sticker, verse }
 
 enum ImageFilterKind { none, warm, cool, mono, sepia, fade }
 
-/// A photo or sticker of the free layer, in page coordinates like strokes.
+/// A photo, sticker or free verse of the free layer, in page coordinates like strokes.
 class PageItem {
   const PageItem({
     required this.id,
@@ -84,12 +84,15 @@ class PageItem {
     this.rotation = 0,
     this.crop = const Rect.fromLTWH(0, 0, 1, 1),
     this.filter = ImageFilterKind.none,
+    this.text,
+    this.styleId,
+    this.baseWidth,
   });
 
   final String id;
   final PageItemKind kind;
 
-  /// Image file name in the image store, or sticker id.
+  /// Image file name in the image store, sticker id, or a verse's reference label.
   final String ref;
   final Rect rect;
 
@@ -100,14 +103,29 @@ class PageItem {
   final Rect crop;
   final ImageFilterKind filter;
 
-  PageItem copyWith({Rect? rect, double? rotation, Rect? crop, ImageFilterKind? filter}) => PageItem(
+  /// Free verse: its text, its style, and the width it is laid out at before being scaled into [rect].
+  final String? text;
+  final String? styleId;
+  final double? baseWidth;
+
+  PageItem copyWith({
+    Rect? rect,
+    double? rotation,
+    Rect? crop,
+    ImageFilterKind? filter,
+    String? ref,
+    String? text,
+  }) => PageItem(
     id: id,
     kind: kind,
-    ref: ref,
+    ref: ref ?? this.ref,
     rect: rect ?? this.rect,
     rotation: rotation ?? this.rotation,
     crop: crop ?? this.crop,
     filter: filter ?? this.filter,
+    text: text ?? this.text,
+    styleId: styleId,
+    baseWidth: baseWidth,
   );
 }
 
@@ -190,6 +208,9 @@ String? inkToJson(InkLayer layer) {
             if (i.crop != const Rect.fromLTWH(0, 0, 1, 1))
               'crop': [_r(i.crop.left, 4), _r(i.crop.top, 4), _r(i.crop.right, 4), _r(i.crop.bottom, 4)],
             if (i.filter != ImageFilterKind.none) 'f': i.filter.name,
+            'tx': ?i.text,
+            'st': ?i.styleId,
+            if (i.baseWidth != null) 'bw': _r(i.baseWidth!, 1),
           },
       ],
   });
@@ -253,6 +274,9 @@ InkLayer inkFromJson(String? json) {
                 ? const Rect.fromLTWH(0, 0, 1, 1)
                 : Rect.fromLTRB(crop[0].toDouble(), crop[1].toDouble(), crop[2].toDouble(), crop[3].toDouble()),
             filter: m['f'] == null ? ImageFilterKind.none : ImageFilterKind.values.byName(m['f'] as String),
+            text: m['tx'] as String?,
+            styleId: m['st'] as String?,
+            baseWidth: (m['bw'] as num?)?.toDouble(),
           ),
         );
       } catch (_) {}

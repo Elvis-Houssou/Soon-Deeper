@@ -23,6 +23,7 @@ import '../l10n/app_localizations.dart';
 import '../verses/verse_parser.dart';
 import '../verses/verse_ref.dart';
 import 'crop_dialog.dart';
+import 'free_verse.dart';
 import 'note_link_picker.dart';
 import 'page_items_view.dart';
 import 'sticker_picker.dart';
@@ -381,6 +382,25 @@ class InsertPalette extends ConsumerWidget {
     final store = ref.read(imageStoreProvider);
     final image = item.kind == PageItemKind.image;
     return [
+      if (item.kind == PageItemKind.verse) ...[
+        FilledButton.tonalIcon(
+          key: const Key('verseItemEdit'),
+          icon: const Icon(LucideIcons.penLine, size: 18),
+          label: Text(l.verseItemEdit),
+          onPressed: () => editVerseItem(context, ink, item),
+        ),
+        FilledButton.tonalIcon(
+          key: const Key('verseInline'),
+          icon: const Icon(LucideIcons.textCursorInput, size: 18),
+          label: Text(l.verseInline),
+          onPressed: () {
+            final v = verseNodeFrom(item);
+            ink.removeItem(item.id);
+            _insertBlocks([v], caretIn: v);
+            onTextInserted();
+          },
+        ),
+      ],
       IconButton(
         key: const Key('itemDelete'),
         tooltip: l.itemDelete,

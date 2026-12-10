@@ -18,7 +18,10 @@ import 'verse_block.dart';
 /// Settings of the selected verse block (mockup §1, right panel): style
 /// gallery and actions. A right column on wide screens, a bottom sheet on phones.
 class ElementPanel extends ConsumerStatefulWidget {
-  const ElementPanel({super.key, required this.editor, required this.nodeId, this.onDone});
+  const ElementPanel({super.key, required this.editor, required this.nodeId, this.onDone, this.onFloat});
+
+  /// « Placer librement sur la page »: the note lifts the verse out of the text.
+  final VoidCallback? onFloat;
 
   final Editor editor;
   final String nodeId;
@@ -148,6 +151,15 @@ class _ElementPanelState extends ConsumerState<ElementPanel> {
                   ),
               ],
             ),
+            if (widget.onFloat != null) ...[
+              const SizedBox(height: 10),
+              FilledButton.tonalIcon(
+                key: const Key('verseFloat'),
+                icon: const Icon(LucideIcons.move, size: 18),
+                label: Text(l.verseFloat),
+                onPressed: widget.onFloat,
+              ),
+            ],
             const SizedBox(height: 16),
             action(
               'applyToAll',
@@ -161,12 +173,7 @@ class _ElementPanelState extends ConsumerState<ElementPanel> {
               l.useAsDefault,
               () => ref.read(settingsProvider.notifier).setDefaultVerseStyle(current.id),
             ),
-            action(
-              'saveAsStyle',
-              LucideIcons.save,
-              l.saveAsStyle,
-              () => context.push('/styles/new', extra: current),
-            ),
+            action('saveAsStyle', LucideIcons.save, l.saveAsStyle, () => context.push('/styles/new', extra: current)),
             if (verseRef != null)
               action(
                 'seeNotesWithPassage',

@@ -1,14 +1,20 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../app/providers.dart';
 import '../data/image_store.dart';
 import '../ink/ink_controller.dart';
 import '../ink/ink_model.dart';
 import '../l10n/app_localizations.dart';
+import '../verses/verse_style.dart';
+import '../verses/verse_view.dart';
+import 'free_verse.dart';
 import 'image_filters.dart';
 
 /// Photos and stickers of the free layer, under the ink and over the text.
@@ -23,7 +29,15 @@ class PageItemsView extends StatefulWidget {
     required this.width,
     required this.active,
     required this.store,
+    this.onPickVerse,
+    this.onEditVerse,
   });
+
+  /// Long press on a free verse outside insert mode: the note picks it up.
+  final void Function(String id)? onPickVerse;
+
+  /// Double tap on a free verse in insert mode.
+  final void Function(PageItem item)? onEditVerse;
 
   final InkController controller;
   final ScrollController scroll;
@@ -98,44 +112,49 @@ class _PageItemsViewState extends State<PageItemsView> {
   }
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-    ignoring: !widget.active,
-    child: ListenableBuilder(
-      listenable: Listenable.merge([_c, widget.scroll]),
-      builder: (context, _) {
-        final accent = Theme.of(context).colorScheme.primary;
-        final sel = widget.active ? _c.layer.items.where((i) => i.id == _c.selectedItemId).firstOrNull : null;
-        RenderBox? box() => context.findRenderObject() as RenderBox?;
-        return ClipRect(
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              if (widget.active)
-                Positioned.fill(
-                  // The items layer covers the editor: it scrolls the note itself.
-                  child: Listener(
-                    onPointerSignal: (s) {
-                      if (s is PointerScrollEvent) _scrollBy(-s.scrollDelta.dy);
-                    },
-                    onPointerPanZoomUpdate: (e) => _scrollBy(e.panDelta.dy),
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _c.selectItem(null),
-                      onVerticalDragUpdate: (d) => _scrollBy(d.delta.dy),
-                    ),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([_c, widget.scroll]),
+    builder: (context, _) {
+      final accent = Theme.of(context).colorScheme.primary;
+      final sel = widget.active ? _c.layer.items.where((i) => i.id == _c.selectedItemId).firstOrNull : null;
+      RenderBox? box() => context.findRenderObject() as RenderBox?;
+      return ClipRect(
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            if (widget.active)
+              Positioned.fill(
+                // The items layer covers the editor: it scrolls the note itself.
+                child: Listener(
+                  onPointerSignal: (s) {
+                    if (s is PointerScrollEvent) _scrollBy(-s.scrollDelta.dy);
+                  },
+                  onPointerPanZoomUpdate: (e) => _scrollBy(e.panDelta.dy),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _c.selectItem(null),
+                    onVerticalDragUpdate: (d) => _scrollBy(d.delta.dy),
                   ),
                 ),
-              for (final i in _c.layer.items)
-                Positioned.fromRect(
-                  key: Key('item-${i.id}'),
-                  rect: _view(i),
+              ),
+            for (final i in _c.layer.items)
+              Positioned.fromRect(
+                key: Key('item-${i.id}'),
+                rect: _view(i),
+                // Outside insert mode only a free verse answers, to a long press.
+                child: IgnorePointer(
+                  ignoring: !widget.active && (i.kind != PageItemKind.verse || widget.onPickVerse == null),
                   child: GestureDetector(
                     dragStartBehavior: DragStartBehavior.down,
-                    onTap: () => _c.selectItem(i.id),
-                    onPanStart: (d) => _begin(i, d.globalPosition),
-                    onPanUpdate: (d) => _move(d.globalPosition),
-                    onPanEnd: (_) => _end(),
-                    onPanCancel: _end,
+                    onLongPress: widget.active ? null : () => widget.onPickVerse?.call(i.id),
+                    onTap: widget.active ? () => _c.selectItem(i.id) : null,
+                    onDoubleTap: widget.active && i.kind == PageItemKind.verse && widget.onEditVerse != null
+                        ? () => widget.onEditVerse!(i)
+                        : null,
+                    onPanStart: widget.active ? (d) => _begin(i, d.globalPosition) : null,
+                    onPanUpdate: widget.active ? (d) => _move(d.globalPosition) : null,
+                    onPanEnd: widget.active ? (_) => _end() : null,
+                    onPanCancel: widget.active ? _end : null,
                     child: Transform.rotate(
                       angle: i.rotation,
                       child: DecoratedBox(
@@ -146,55 +165,74 @@ class _PageItemsViewState extends State<PageItemsView> {
                     ),
                   ),
                 ),
-              if (sel != null)
-                ...() {
-                  final r = _view(sel);
-                  final c = r.center;
-                  final corner = c + _rotate(Offset(r.width / 2, r.height / 2), sel.rotation);
-                  final top = c + _rotate(Offset(0, -r.height / 2 - _rotateGap), sel.rotation);
-                  Widget handle(String key, Offset at, IconData icon, GestureDragUpdateCallback onUpdate) => Positioned(
-                    left: at.dx - _handle / 2,
-                    top: at.dy - _handle / 2,
-                    width: _handle,
-                    height: _handle,
-                    child: GestureDetector(
-                      key: Key(key),
-                      dragStartBehavior: DragStartBehavior.down,
-                      onPanStart: (d) => _begin(sel, d.globalPosition),
-                      onPanUpdate: onUpdate,
-                      onPanEnd: (_) => _end(),
-                      onPanCancel: _end,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-                        child: Icon(icon, size: 16, color: Colors.white),
-                      ),
+              ),
+            if (sel != null)
+              ...() {
+                final r = _view(sel);
+                final c = r.center;
+                final corner = c + _rotate(Offset(r.width / 2, r.height / 2), sel.rotation);
+                final top = c + _rotate(Offset(0, -r.height / 2 - _rotateGap), sel.rotation);
+                Widget handle(String key, Offset at, IconData icon, GestureDragUpdateCallback onUpdate) => Positioned(
+                  left: at.dx - _handle / 2,
+                  top: at.dy - _handle / 2,
+                  width: _handle,
+                  height: _handle,
+                  child: GestureDetector(
+                    key: Key(key),
+                    dragStartBehavior: DragStartBehavior.down,
+                    onPanStart: (d) => _begin(sel, d.globalPosition),
+                    onPanUpdate: onUpdate,
+                    onPanEnd: (_) => _end(),
+                    onPanCancel: _end,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+                      child: Icon(icon, size: 16, color: Colors.white),
                     ),
-                  );
-                  return [
-                    handle('itemResize', corner, LucideIcons.maximize2, (d) => _resize(d.globalPosition)),
-                    handle('itemRotate', top, LucideIcons.rotateCw, (d) {
-                      final center = box()?.localToGlobal(_view(_start ?? sel).center) ?? Offset.zero;
-                      _turn(d.globalPosition, center);
-                    }),
-                  ];
-                }(),
-            ],
-          ),
-        );
-      },
-    ),
+                  ),
+                );
+                return [
+                  handle('itemResize', corner, LucideIcons.maximize2, (d) => _resize(d.globalPosition)),
+                  handle('itemRotate', top, LucideIcons.rotateCw, (d) {
+                    final center = box()?.localToGlobal(_view(_start ?? sel).center) ?? Offset.zero;
+                    _turn(d.globalPosition, center);
+                  }),
+                ];
+              }(),
+          ],
+        ),
+      );
+    },
   );
 }
 
 /// One item at its displayed size: a cropped, filtered image or a sticker.
-class PageItemContent extends StatelessWidget {
+class PageItemContent extends ConsumerWidget {
   const PageItemContent({super.key, required this.item, required this.store});
 
   final PageItem item;
   final ImageStore store;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (item.kind == PageItemKind.verse) {
+      final style = resolveVerseStyle(
+        item.styleId,
+        ref.watch(customVerseStylesProvider).value ?? const [],
+        ref.watch(settingsProvider.select((s) => s.defaultVerseStyleId)),
+      );
+      // Laid out at its original width, then scaled into the item's frame.
+      return FittedBox(
+        fit: BoxFit.contain,
+        child: SizedBox(
+          width: item.baseWidth ?? item.rect.width,
+          child: VerseView(
+            style: style,
+            refLabel: verseItemLabel(item, Localizations.localeOf(context).languageCode),
+            text: item.text ?? '',
+          ),
+        ),
+      );
+    }
     if (item.kind == PageItemKind.sticker) {
       return SvgPicture.asset('assets/stickers/${item.ref}.svg', fit: BoxFit.contain);
     }
