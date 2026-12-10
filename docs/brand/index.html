@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soon Deeper : kit de marque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --abyss:#0B1530;--deep:#0F3B4C;--aqua:#5EE6D0;--teal:#0E7C70;--blue:#2F7CF6;--foam:#F7FAFC;
+    --coral:#FF8A6B;--saffron:#F6B93B;--sage:#8FBF9F;--lilac:#A99BE6;
+    --line:#E3E9EF;--muted:#5B6B80;--enter:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--foam);color:var(--abyss);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+  a{color:var(--teal)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* Hero: the drop draws itself, once */
+  .hero{background:linear-gradient(165deg,var(--abyss),var(--deep));color:#E8EEF2;padding:84px 0 72px;overflow:hidden;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+  .hero svg.drop{width:168px;height:168px}
+  .wm{font-family:Outfit;line-height:1}
+  .wm small{display:block;font-size:18px;letter-spacing:.42em;color:var(--aqua);margin-bottom:8px}
+  .wm b{font-weight:300;font-size:84px;letter-spacing:.01em}
+  .hero p{max-width:46ch;color:#B9C7D6;margin:22px 0 0}
+  .ripple{position:absolute;border:1.5px solid var(--aqua);border-radius:50%;opacity:0;pointer-events:none}
+
+  section{padding:64px 0 8px}
+  h2{font:500 30px/1.15 Outfit;margin:0 0 6px}
+  .lede{color:var(--muted);max-width:62ch;margin:0 0 28px}
+  h3{font:600 17px/1.3 Outfit;margin:0 0 4px}
+  .note{font-size:13px;color:var(--muted)}
+
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .tile{border-radius:20px;padding:28px;display:flex;align-items:center;justify-content:center;min-height:170px;background:#fff;border:1px solid var(--line)}
+  .tile.dark{background:linear-gradient(160deg,var(--abyss),var(--deep));border:0;color:#E8EEF2}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+  .lockup{display:flex;align-items:center;gap:16px}
+  .lockup svg{width:64px;height:64px}
+  .lockup .wm small{font-size:13px;color:inherit;opacity:.8}
+  .lockup .wm b{font-size:44px}
+
+  .icons{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+  .appicon{border-radius:22.3%;box-shadow:0 10px 30px rgba(11,21,48,.25)}
+  .clear{position:relative;padding:28px;border:1.5px dashed #C4D1DD;border-radius:16px;display:inline-block}
+  .clear::after{content:"";position:absolute;inset:12px;border:1px dashed var(--coral);border-radius:10px}
+
+  .sw{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .sw div{height:84px}
+  .sw p{margin:0;padding:10px 12px;font-size:13px;line-height:1.4}
+  .sw b{display:block;font:600 14px Outfit}
+  .pens{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .pen{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);box-shadow:inset 0 0 0 3px #fff}
+
+  .type{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .spec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+  .scale div{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .scale span{font-size:12px;color:var(--muted);width:92px;flex:none}
+
+  .lucide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .lu{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;font-size:12px;color:var(--muted)}
+  .lu svg{width:24px;height:24px;stroke-width:1.75;color:var(--abyss);display:block;margin:0 auto 8px}
+
+  .stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+  .st{aspect-ratio:1;border-radius:18px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;transition:transform .26s var(--enter)}
+  .st img{width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(11,21,48,.12))}
+  .st:hover,.st:focus-visible{transform:translateY(-3px) rotate(-4deg)}
+  .group{font:600 14px Outfit;margin:22px 0 10px}
+
+  .motion{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .demo{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;min-height:200px;position:relative;overflow:hidden}
+  .demo button{font:600 14px Manrope;border:0;border-radius:999px;padding:10px 16px;background:var(--abyss);color:#fff;cursor:pointer}
+  .stage{height:120px;position:relative;margin-top:14px;border-radius:14px;background:var(--foam);overflow:hidden}
+  .sheet{position:absolute;left:8px;right:8px;bottom:0;height:78px;border-radius:18px 18px 0 0;background:#fff;box-shadow:0 -8px 30px rgba(11,21,48,.14);transform:translateY(100%)}
+  .verse{position:absolute;left:12px;top:30px;font-size:14px;padding:2px 4px}
+  .verse i{font-style:normal;background:linear-gradient(transparent 58%,rgba(255,138,107,.38) 58%);background-size:0 100%;background-repeat:no-repeat}
+  .dont{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .dont figure{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+  .dont .tile{min-height:120px;border:0;padding:0}
+  footer{padding:56px 0 64px;color:var(--muted);font-size:13px}
+  @media (max-width:640px){.hero .wrap{grid-template-columns:1fr}.wm b{font-size:60px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="drop" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EE6D0"/><stop offset="1" stop-color="#2F7CF6"/></linearGradient></defs>
+      <path id="h-drop" d="M32 4C44 20 52 30 52 40A20 20 0 0 1 12 40C12 30 20 20 32 4Z" fill="none" stroke="url(#hd)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path class="h-wave" d="M20 40Q32 34 44 40" fill="none" stroke="#5EE6D0" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="h-wave" d="M23 47Q32 42 41 47" fill="none" stroke="#5EE6D0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <path class="h-wave" d="M27 53Q32 50 37 53" fill="none" stroke="#5EE6D0" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+    </svg>
+    <div>
+      <div class="wm"><small>soon</small><b>deeper</b></div>
+      <p>Le kit de marque de Soon Deeper : le logo, les couleurs, les typographies, les icônes, les autocollants et la façon dont l'application bouge. Tout ce qui est ici se retrouve tel quel dans l'application.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="logo">
+  <h2>Le logo</h2>
+  <p class="lede">Une goutte et trois ondes : on descend dans la Parole, et ce qu'on y reçoit s'étend. Le mot « soon » reste petit et espacé, « deeper » porte le nom.</p>
+  <div class="grid g2">
+    <figure><div class="tile"><div class="lockup"><img src="logo-symbole-clair.svg" alt="" width="64" height="64"><div class="wm"><small>soon</small><b>deeper</b></div></div></div><figcaption>Version principale, sur fond clair. Fichier : logo-horizontal-clair.svg</figcaption></figure>
+    <figure><div class="tile dark"><div class="lockup"><img src="logo-symbole-sombre.svg" alt="" width="64" height="64"><div class="wm"><small>soon</small><b>deeper</b></div></div></div><figcaption>Sur fond sombre. Fichier : logo-horizontal-sombre.svg</figcaption></figure>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <figure><div class="tile"><img src="logo-symbole-clair.svg" alt="Symbole clair" width="88" height="88"></div><figcaption>Symbole seul, clair</figcaption></figure>
+    <figure><div class="tile dark"><img src="logo-symbole-sombre.svg" alt="Symbole sombre" width="88" height="88"></div><figcaption>Symbole seul, sombre</figcaption></figure>
+    <figure><div class="tile" style="color:var(--abyss)"><svg width="88" height="88" viewBox="0 0 64 64" aria-label="Symbole monochrome"><use href="#mono"/></svg></div><figcaption>Monochrome : prend la couleur du texte (logo-symbole-mono.svg)</figcaption></figure>
+  </div>
+  <svg width="0" height="0" style="position:absolute"><symbol id="mono" viewBox="0 0 64 64"><path d="M32 4C44 20 52 30 52 40A20 20 0 0 1 12 40C12 30 20 20 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 40Q32 34 44 40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M23 47Q32 42 41 47" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" opacity=".7"/><path d="M27 53Q32 50 37 53" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" opacity=".45"/></symbol></svg>
+
+  <div class="grid g2" style="margin-top:32px">
+    <div>
+      <h3>Icône d'application</h3>
+      <p class="note">Fond Abysse vers Profondeur, goutte au centre. Les stores reçoivent le carré plein (icone-app-1024.png) : iOS et Android arrondissent eux-mêmes. Android utilise aussi l'icône adaptative (premier plan, fond, version monochrome pour les icônes thématiques).</p>
+      <div class="icons" style="margin-top:16px">
+        <img class="appicon" src="icone-app.svg" alt="Icône 120 px" width="120" height="120">
+        <img class="appicon" src="icone-app.svg" alt="Icône 76 px" width="76" height="76">
+        <img class="appicon" src="icone-app.svg" alt="Icône 48 px" width="48" height="48">
+        <img class="appicon" src="icone-app.svg" alt="Icône 29 px" width="29" height="29">
+      </div>
+    </div>
+    <div>
+      <h3>Marge de protection et taille minimale</h3>
+      <p class="note">Laisser autour du logo un espace égal à la hauteur d'une onde (pointillé corail). Le symbole ne descend pas sous 20 px ; le logo horizontal, pas sous 96 px de large.</p>
+      <div class="clear" style="margin-top:16px"><div class="lockup"><img src="logo-symbole-clair.svg" alt="" width="48" height="48"><div class="wm"><small style="font-size:10px">soon</small><b style="font-size:32px">deeper</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="couleurs">
+  <h2>Les couleurs</h2>
+  <p class="lede">L'Abysse et l'Écume font le jour et la nuit de l'application ; l'Aqua et la Sarcelle la guident. Le blanc est une vraie couleur ici : papier, cartes, et encre sur les pages sombres.</p>
+  <div class="grid g3">
+    <div class="sw"><div style="background:#0B1530"></div><p><b>Abysse</b>#0B1530 · texte, fond sombre</p></div>
+    <div class="sw"><div style="background:#0F3B4C"></div><p><b>Profondeur</b>#0F3B4C · dégradés</p></div>
+    <div class="sw"><div style="background:#5EE6D0"></div><p><b>Aqua</b>#5EE6D0 · accent sur sombre</p></div>
+    <div class="sw"><div style="background:#0E7C70"></div><p><b>Sarcelle</b>#0E7C70 · accent sur clair</p></div>
+    <div class="sw"><div style="background:#F7FAFC;border-bottom:1px solid var(--line)"></div><p><b>Écume</b>#F7FAFC · fond de l'application</p></div>
+    <div class="sw"><div style="background:#FFFFFF;border-bottom:1px solid var(--line)"></div><p><b>Blanc</b>#FFFFFF · papier, encre sur sombre</p></div>
+  </div>
+  <h3 style="margin-top:28px">Surligneurs et encres</h3>
+  <p class="note">Le corail est la couleur des versets par défaut. Les encres proposées d'abord, dans cet ordre, pour le texte et le stylet :</p>
+  <div class="pens" role="list">
+    <span class="pen" role="listitem" title="Abysse" style="background:#0B1530"></span>
+    <span class="pen" role="listitem" title="Blanc" style="background:#FFFFFF"></span>
+    <span class="pen" role="listitem" title="Sarcelle" style="background:#0E7C70"></span>
+    <span class="pen" role="listitem" title="Bleu" style="background:#2F7CF6"></span>
+    <span class="pen" role="listitem" title="Corail" style="background:#FF8A6B"></span>
+    <span class="pen" role="listitem" title="Safran" style="background:#F6B93B"></span>
+    <span class="pen" role="listitem" title="Sauge" style="background:#8FBF9F"></span>
+    <span class="pen" role="listitem" title="Lilas" style="background:#A99BE6"></span>
+    <span class="pen" role="listitem" title="Rouge" style="background:#E5484D"></span>
+    <span class="pen" role="listitem" title="Ardoise" style="background:#6B7A90"></span>
+  </div>
+</section>
+
+<section id="typo">
+  <h2>Les typographies</h2>
+  <p class="lede">Outfit pour ce qu'on nomme, Manrope pour ce qu'on lit, Caveat pour ce qu'on griffonne.</p>
+  <div class="type">
+    <div class="spec scale">
+      <div><span>Grand titre · 34</span><b style="font:500 34px/1.1 Outfit">La paix qui surpasse</b></div>
+      <div><span>Titre · 26</span><b style="font:500 26px/1.15 Outfit">Culte du dimanche</b></div>
+      <div><span>Intertitre · 19</span><b style="font:600 19px/1.25 Outfit">1. Une garde, pas une absence</b></div>
+      <div><span>Texte · 16</span><span style="width:auto;font-size:16px;color:var(--abyss)">Et la paix de Dieu gardera vos cœurs.</span></div>
+      <div><span>Interface · 14</span><span style="width:auto;font:600 14px Manrope;color:var(--abyss)">Nouvelle note</span></div>
+    </div>
+    <div class="spec">
+      <div style="font:400 30px/1.3 Caveat;color:var(--teal)">Relire Ésaïe 26:3 cette semaine</div>
+      <p class="note">Caveat sert aux annotations « à la main » et au style de verset manuscrit. L'utilisateur peut ajouter d'autres polices.</p>
+    </div>
+  </div>
+</section>
+
+<section id="icones">
+  <h2>Les icônes</h2>
+  <p class="lede">Lucide, trait de 1,75 px, coins arrondis : la même finesse que l'écriture. Pas d'icônes pleines, sauf pour l'état actif (marque-page posé).</p>
+  <div class="lucide-grid">
+    <div class="lu"><i data-lucide="type"></i>Texte</div>
+    <div class="lu"><i data-lucide="pen-line"></i>Stylet</div>
+    <div class="lu"><i data-lucide="image-plus"></i>Insérer</div>
+    <div class="lu"><i data-lucide="palette"></i>Couleurs</div>
+    <div class="lu"><i data-lucide="layers"></i>Page</div>
+    <div class="lu"><i data-lucide="sticker"></i>Autocollant</div>
+    <div class="lu"><i data-lucide="book-open-text"></i>Verset</div>
+    <div class="lu"><i data-lucide="mic-vocal"></i>Orateur</div>
+    <div class="lu"><i data-lucide="bookmark"></i>Marque-page</div>
+    <div class="lu"><i data-lucide="search"></i>Rechercher</div>
+    <div class="lu"><i data-lucide="folder-tree"></i>Catégories</div>
+    <div class="lu"><i data-lucide="file-down"></i>Exporter</div>
+    <div class="lu"><i data-lucide="undo-2"></i>Annuler</div>
+    <div class="lu"><i data-lucide="music-2"></i>Ambiance</div>
+    <div class="lu"><i data-lucide="settings-2"></i>Réglages</div>
+    <div class="lu"><i data-lucide="trash-2"></i>Corbeille</div>
+  </div>
+</section>
+
+<section id="autocollants">
+  <h2>Les autocollants</h2>
+  <p class="lede">Fluent Emoji 3D de Microsoft (licence MIT) : volume doux, couleurs chaudes, lisibles en petit. Rangés par thème pour les trouver vite.</p>
+  <div id="stickers"></div>
+</section>
+
+<section id="mouvement">
+  <h2>Le mouvement</h2>
+  <p class="lede">Tout ce qui bouge répond à un geste et montre ce qui a changé. Un seul moment orchestré par écran. Si l'appareil demande moins d'animations, rien ne glisse.</p>
+  <div class="motion">
+    <div class="demo"><h3>Un panneau monte du dock</h3><p class="note">380 ms, sortie douce (expo).</p><button type="button" id="b-sheet">Ouvrir</button><div class="stage"><div class="sheet" id="d-sheet"></div></div></div>
+    <div class="demo"><h3>Un verset est reconnu</h3><p class="note">Le surlignage se pose de gauche à droite, 700 ms.</p><button type="button" id="b-verse">Taper « Jean 3:16 »</button><div class="stage"><div class="verse"><b style="display:block;font-size:11px;color:#B4472A;letter-spacing:.06em">JEAN 3:16</b><i id="d-verse">Car Dieu a tant aimé le monde</i></div></div></div>
+    <div class="demo"><h3>Un appui répond</h3><p class="note">Le bouton s'enfonce (120 ms), l'icône rebondit.</p><button type="button" id="b-press"><span style="display:inline-flex;gap:8px;align-items:center"><i data-lucide="bookmark" style="width:18px;height:18px"></i>Marquer</span></button><div class="stage" style="display:grid;place-items:center"><span id="d-mark" style="color:var(--coral)"><i data-lucide="bookmark" style="width:44px;height:44px"></i></span></div></div>
+  </div>
+</section>
+
+<section id="eviter">
+  <h2>À éviter</h2>
+  <div class="dont">
+    <figure><div class="tile"><img src="logo-symbole-clair.svg" alt="" width="70" style="transform:scaleX(1.4)"></div><figcaption>Déformer la goutte.</figcaption></figure>
+    <figure><div class="tile" style="background:#F6B93B;border-radius:14px"><img src="logo-symbole-clair.svg" alt="" width="70"></div><figcaption>La poser sur une couleur vive : prendre la version mono.</figcaption></figure>
+    <figure><div class="tile"><div class="wm"><b style="font-size:34px;font-weight:700">DEEPER</b></div></div><figcaption>Écrire le nom en capitales grasses.</figcaption></figure>
+  </div>
+</section>
+
+<footer>Fichiers sources dans docs/brand : SVG du logo, icônes d'application, tokens.json (couleurs, typos, rayons, mouvements) utilisé par l'application.</footer>
+</main>
+
+<script>
+const groups = {
+  "Foi": ["Latin cross","Dove","Church","Open book","Candle","Smiling face with halo","Bell","Trumpet"],
+  "Cœur": ["Red heart","Two hearts","Fire","Sparkles","Glowing star","Crown","Gem stone","Hundred points"],
+  "Création": ["Sunrise","Sun","Rainbow","Cloud","Mountain","Water wave","Droplet","Seedling","Herb","Olive","Sunflower","Bouquet"],
+  "Récits bibliques": ["Bread","Fish","Grapes","Wine glass","Sheaf of rice","Lion","Ewe","Anchor","Key","Shield"],
+  "Notes": ["Light bulb","Pushpin","Bookmark","Check mark button","Hourglass not done","Musical notes"]
+};
+const url = n => `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${encodeURIComponent(n)}/3D/${n.toLowerCase().replaceAll(' ','_')}_3d.png`;
+const host = document.getElementById('stickers');
+for (const [g, names] of Object.entries(groups)) {
+  host.insertAdjacentHTML('beforeend', `<div class="group">${g}</div><div class="stickers">${names.map(n=>`<button class="st" type="button" title="${n}"><img src="${url(n)}" alt="${n}" loading="lazy"></button>`).join('')}</div>`);
+}
+lucide.createIcons();
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.gsap && !reduce) {
+  // The one orchestrated moment: the drop draws itself, the waves spread.
+  const drop = document.getElementById('h-drop'), len = drop.getTotalLength();
+  gsap.set(drop, {strokeDasharray: len, strokeDashoffset: len});
+  gsap.set('.h-wave', {scaleX: 0, transformOrigin: '50% 50%'});
+  gsap.timeline({defaults: {ease: 'expo.out'}})
+    .to(drop, {strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut'})
+    .to('.h-wave', {scaleX: 1, duration: .9, stagger: .14}, '-=.5')
+    .from('.hero .wm small', {y: 10, opacity: 0, duration: .8}, '-=.9')
+    .from('.hero .wm b', {y: 18, opacity: 0, duration: 1}, '-=.7')
+    .from('.hero p', {opacity: 0, duration: .8}, '-=.6');
+
+  let open = false;
+  document.getElementById('b-sheet').onclick = e => {
+    open = !open; e.target.textContent = open ? 'Fermer' : 'Ouvrir';
+    gsap.to('#d-sheet', {yPercent: open ? 0 : 100, duration: open ? .38 : .26, ease: open ? 'expo.out' : 'expo.in'});
+  };
+  document.getElementById('b-verse').onclick = () =>
+    gsap.fromTo('#d-verse', {backgroundSize: '0% 100%'}, {backgroundSize: '100% 100%', duration: .7, ease: 'power2.out'});
+  document.getElementById('b-press').onclick = e => {
+    gsap.fromTo(e.currentTarget, {scale: .94}, {scale: 1, duration: .3, ease: 'back.out(3)'});
+    gsap.fromTo('#d-mark', {scale: .6, rotate: -12}, {scale: 1, rotate: 0, duration: .55, ease: 'back.out(2.4)'});
+  };
+} else {
+  document.getElementById('d-verse').style.backgroundSize = '100% 100%';
+}
+</script>
+</body>
+</html>
