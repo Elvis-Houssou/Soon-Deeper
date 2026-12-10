@@ -75,6 +75,9 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   NoteMode _mode = NoteMode.text;
   bool _sheetOpen = false;
   bool _kbUp = false;
+
+  /// Height of the open sheet: the page stops above it, so caret auto-scroll sees it.
+  double _sheetH = 0;
   final _sheetKey = GlobalKey();
   double _bottomPad = 120;
   double _bodyWidth = 1;
@@ -216,7 +219,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final pos = _scroll.position;
     // Last lines and the caret scroll above the dock, and above the sheet when it is open.
     final sheet = _sheetOpen ? (_sheetKey.currentContext?.size?.height ?? 0) : 0.0;
-    final base = math.max(_mode == NoteMode.stylus ? 600.0 : 120.0, sheet + 48);
+    if ((sheet - _sheetH).abs() > 1) setState(() => _sheetH = sheet);
+    final base = _mode == NoteMode.stylus ? 600.0 : 120.0;
     final layer = _ink!.layer;
     final inkBottom = layer.isEmpty ? 0.0 : layer.bounds.bottom * inkScale(layer, _bodyWidth);
     double need;
@@ -332,7 +336,10 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     VerseStyle styleFor(String? id) => resolveVerseStyle(id, customStyles, defaultStyle);
     final inkSettings = ref.watch(inkSettingsProvider);
     final kbUp = MediaQuery.viewInsetsOf(context).bottom > 0;
-    if (kbUp && !_kbUp && _sheetOpen) WidgetsBinding.instance.addPostFrameCallback((_) => _closeSheet());
+    // Only this screen's keyboard: a picker or dialog over it keeps the sheet (and its palette) alive.
+    if (kbUp && !_kbUp && _sheetOpen && (ModalRoute.of(context)?.isCurrent ?? true)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _closeSheet());
+    }
     _kbUp = kbUp;
     final cats = ref.watch(categoryTreeProvider).value ?? const [];
     final crumbs = note?.categoryId == null ? null : categoryPath(cats, note!.categoryId!);
@@ -409,195 +416,199 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
           ? const SizedBox.shrink()
           : Stack(
               children: [
-                Column(
-                  children: [
-                    Expanded(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(
-                            child: PaperBackground(
-                              paper: note.paper,
-                              color: note.paperColor,
-                              photo: note.paperPhoto,
-                              store: ref.read(imageStoreProvider),
-                              theme: theme,
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-                                child: Column(
-                                  children: [
-                                    TextField(
-                                      controller: _title,
-                                      onChanged: (_) => _changed(),
-                                      textInputAction: TextInputAction.next,
-                                      onSubmitted: (_) => _bodyFocus.requestFocus(),
-                                      style: theme.textTheme.headlineMedium?.copyWith(
-                                        fontSize: 28,
-                                        fontWeight: FontWeight.w500,
+                Padding(
+                  padding: EdgeInsets.only(bottom: _sheetOpen ? _sheetH : 0),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: PaperBackground(
+                                paper: note.paper,
+                                color: note.paperColor,
+                                photo: note.paperPhoto,
+                                store: ref.read(imageStoreProvider),
+                                theme: theme,
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                                  child: Column(
+                                    children: [
+                                      TextField(
+                                        controller: _title,
+                                        onChanged: (_) => _changed(),
+                                        textInputAction: TextInputAction.next,
+                                        onSubmitted: (_) => _bodyFocus.requestFocus(),
+                                        style: theme.textTheme.headlineMedium?.copyWith(
+                                          fontSize: 28,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                        decoration: InputDecoration.collapsed(hintText: l.noteTitleHint),
                                       ),
-                                      decoration: InputDecoration.collapsed(hintText: l.noteTitleHint),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    Expanded(
-                                      child: LayoutBuilder(
-                                        builder: (context, box) {
-                                          _bodyWidth = box.maxWidth;
-                                          return CallbackShortcuts(
-                                            bindings: {
-                                              if (_mode == NoteMode.stylus || _mode == NoteMode.insert) ...{
-                                                const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () =>
-                                                    _ink!.undo(),
-                                                const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): () =>
-                                                    _ink!.undo(),
-                                                const SingleActivator(LogicalKeyboardKey.keyY, control: true): () =>
-                                                    _ink!.redo(),
-                                                const SingleActivator(
-                                                  LogicalKeyboardKey.keyZ,
-                                                  control: true,
-                                                  shift: true,
-                                                ): () =>
-                                                    _ink!.redo(),
+                                      const SizedBox(height: 12),
+                                      Expanded(
+                                        child: LayoutBuilder(
+                                          builder: (context, box) {
+                                            _bodyWidth = box.maxWidth;
+                                            return CallbackShortcuts(
+                                              bindings: {
+                                                if (_mode == NoteMode.stylus || _mode == NoteMode.insert) ...{
+                                                  const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () =>
+                                                      _ink!.undo(),
+                                                  const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): () =>
+                                                      _ink!.undo(),
+                                                  const SingleActivator(LogicalKeyboardKey.keyY, control: true): () =>
+                                                      _ink!.redo(),
+                                                  const SingleActivator(
+                                                    LogicalKeyboardKey.keyZ,
+                                                    control: true,
+                                                    shift: true,
+                                                  ): () =>
+                                                      _ink!.redo(),
+                                                },
                                               },
-                                            },
-                                            child: Focus(
-                                              focusNode: _stylusFocus,
-                                              child: Stack(
-                                                children: [
-                                                  Positioned.fill(
-                                                    child: SuperEditor(
-                                                      key: const Key('noteBody'),
-                                                      editor: _ed!,
-                                                      focusNode: _bodyFocus,
-                                                      scrollController: _scroll,
-                                                      // One IME role per note: a linked note opens over this one.
-                                                      inputRole: 'note-${widget.noteId}',
-                                                      autofocus: widget.isNew,
-                                                      stylesheet: noteStylesheet(
-                                                        theme,
-                                                        verseStyle: styleFor,
-                                                        bottomPadding: _bottomPad,
-                                                      ),
-                                                      componentBuilders: [
-                                                        VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
-                                                        const BoxedParagraphComponentBuilder(),
-                                                        const SeparatorComponentBuilder(),
-                                                        ...defaultComponentBuilders,
-                                                      ],
-                                                      selectionStyle: noteSelectionStyle(theme),
-                                                      // The palette's menus take focus: keep the selection they act on.
-                                                      selectionPolicies: const SuperEditorSelectionPolicies(
-                                                        clearSelectionWhenEditorLosesFocus: false,
-                                                        clearSelectionWhenImeConnectionCloses: false,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Positioned.fill(
-                                                    child: PageItemsView(
-                                                      controller: _ink!,
-                                                      scroll: _scroll,
-                                                      width: _bodyWidth,
-                                                      active: _mode == NoteMode.insert,
-                                                      store: ref.read(imageStoreProvider),
-                                                    ),
-                                                  ),
-                                                  Positioned.fill(
-                                                    child: InkCanvas(
-                                                      key: _canvasKey,
-                                                      controller: _ink!,
-                                                      scroll: _scroll,
-                                                      pen: inkSettings.current,
-                                                      ruler: inkSettings.rulerOn
-                                                          ? (_ruler ??= Ruler(
-                                                              center: Offset(_bodyWidth / 2, 220),
-                                                              length: math.min(600, _bodyWidth - 80),
-                                                            ))
-                                                          : (_ruler = null), // off: comes back centered next time
-                                                      onRulerChanged: (r) => setState(() => _ruler = r),
-                                                      active: _mode == NoteMode.stylus,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    if (!_sheetOpen && (_verses.isNotEmpty || _linkNoteId != null))
-                                      SafeArea(
-                                        top: false,
-                                        child: Container(
-                                          height: 52,
-                                          // Sits above the floating dock.
-                                          margin: const EdgeInsets.only(bottom: 84),
-                                          child: ListView(
-                                            scrollDirection: Axis.horizontal,
-                                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                            children: [
-                                              if (_linkNoteId case final target?)
-                                                Padding(
-                                                  padding: const EdgeInsets.only(right: 6),
-                                                  child: FutureBuilder(
-                                                    key: ValueKey(target),
-                                                    future: _repo.getNote(target),
-                                                    builder: (context, snap) {
-                                                      final n = snap.data;
-                                                      final found = n != null && !n.trashed;
-                                                      return ActionChip(
-                                                        key: const Key('openLink'),
-                                                        avatar: const Icon(LucideIcons.link, size: 18),
-                                                        label: Text(
-                                                          !snap.hasData && snap.connectionState != ConnectionState.done
-                                                              ? '…'
-                                                              : found
-                                                              ? (n.title.isEmpty ? l.untitled : n.title)
-                                                              : l.noteNotFound,
+                                              child: Focus(
+                                                focusNode: _stylusFocus,
+                                                child: Stack(
+                                                  children: [
+                                                    Positioned.fill(
+                                                      child: SuperEditor(
+                                                        key: const Key('noteBody'),
+                                                        editor: _ed!,
+                                                        focusNode: _bodyFocus,
+                                                        scrollController: _scroll,
+                                                        // One IME role per note: a linked note opens over this one.
+                                                        inputRole: 'note-${widget.noteId}',
+                                                        autofocus: widget.isNew,
+                                                        stylesheet: noteStylesheet(
+                                                          theme,
+                                                          verseStyle: styleFor,
+                                                          bottomPadding: _bottomPad,
                                                         ),
-                                                        onPressed: found ? () => context.push('/note/$target') : null,
-                                                      );
-                                                    },
-                                                  ),
-                                                ),
-                                              for (final v in _verses)
-                                                Padding(
-                                                  padding: const EdgeInsets.only(right: 6),
-                                                  child: ActionChip(
-                                                    label: Text(formatVerseRef(v, lang)),
-                                                    backgroundColor: const Color(0xFFFFE6DE),
-                                                    labelStyle: const TextStyle(
-                                                      color: Color(0xFF9A3A1F),
-                                                      fontWeight: FontWeight.w600,
+                                                        componentBuilders: [
+                                                          VerseComponentBuilder(styleFor: styleFor, languageCode: lang),
+                                                          const BoxedParagraphComponentBuilder(),
+                                                          const SeparatorComponentBuilder(),
+                                                          ...defaultComponentBuilders,
+                                                        ],
+                                                        selectionStyle: noteSelectionStyle(theme),
+                                                        // The palette's menus take focus: keep the selection they act on.
+                                                        selectionPolicies: const SuperEditorSelectionPolicies(
+                                                          clearSelectionWhenEditorLosesFocus: false,
+                                                          clearSelectionWhenImeConnectionCloses: false,
+                                                        ),
+                                                      ),
                                                     ),
-                                                    side: BorderSide.none,
-                                                    onPressed: () {
-                                                      ref
-                                                          .read(libraryFilterProvider.notifier)
-                                                          .select(
-                                                            NoteFilter(verseBook: v.book, verseChapter: v.chapter),
-                                                            title: formatVerseRef(VerseRef(v.book, v.chapter), lang),
-                                                          );
-                                                      context.go('/');
-                                                    },
-                                                  ),
+                                                    Positioned.fill(
+                                                      child: PageItemsView(
+                                                        controller: _ink!,
+                                                        scroll: _scroll,
+                                                        width: _bodyWidth,
+                                                        active: _mode == NoteMode.insert,
+                                                        store: ref.read(imageStoreProvider),
+                                                      ),
+                                                    ),
+                                                    Positioned.fill(
+                                                      child: InkCanvas(
+                                                        key: _canvasKey,
+                                                        controller: _ink!,
+                                                        scroll: _scroll,
+                                                        pen: inkSettings.current,
+                                                        ruler: inkSettings.rulerOn
+                                                            ? (_ruler ??= Ruler(
+                                                                center: Offset(_bodyWidth / 2, 220),
+                                                                length: math.min(600, _bodyWidth - 80),
+                                                              ))
+                                                            : (_ruler = null), // off: comes back centered next time
+                                                        onRulerChanged: (r) => setState(() => _ruler = r),
+                                                        active: _mode == NoteMode.stylus,
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
-                                            ],
-                                          ),
+                                              ),
+                                            );
+                                          },
                                         ),
                                       ),
-                                  ],
+                                      if (!_sheetOpen && (_verses.isNotEmpty || _linkNoteId != null))
+                                        SafeArea(
+                                          top: false,
+                                          child: Container(
+                                            height: 52,
+                                            // Sits above the floating dock.
+                                            margin: const EdgeInsets.only(bottom: 84),
+                                            child: ListView(
+                                              scrollDirection: Axis.horizontal,
+                                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                              children: [
+                                                if (_linkNoteId case final target?)
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(right: 6),
+                                                    child: FutureBuilder(
+                                                      key: ValueKey(target),
+                                                      future: _repo.getNote(target),
+                                                      builder: (context, snap) {
+                                                        final n = snap.data;
+                                                        final found = n != null && !n.trashed;
+                                                        return ActionChip(
+                                                          key: const Key('openLink'),
+                                                          avatar: const Icon(LucideIcons.link, size: 18),
+                                                          label: Text(
+                                                            !snap.hasData &&
+                                                                    snap.connectionState != ConnectionState.done
+                                                                ? '…'
+                                                                : found
+                                                                ? (n.title.isEmpty ? l.untitled : n.title)
+                                                                : l.noteNotFound,
+                                                          ),
+                                                          onPressed: found ? () => context.push('/note/$target') : null,
+                                                        );
+                                                      },
+                                                    ),
+                                                  ),
+                                                for (final v in _verses)
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(right: 6),
+                                                    child: ActionChip(
+                                                      label: Text(formatVerseRef(v, lang)),
+                                                      backgroundColor: const Color(0xFFFFE6DE),
+                                                      labelStyle: const TextStyle(
+                                                        color: Color(0xFF9A3A1F),
+                                                        fontWeight: FontWeight.w600,
+                                                      ),
+                                                      side: BorderSide.none,
+                                                      onPressed: () {
+                                                        ref
+                                                            .read(libraryFilterProvider.notifier)
+                                                            .select(
+                                                              NoteFilter(verseBook: v.book, verseChapter: v.chapter),
+                                                              title: formatVerseRef(VerseRef(v.book, v.chapter), lang),
+                                                            );
+                                                        context.go('/');
+                                                      },
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          if (wide && _verseNodeId != null)
-                            SizedBox(
-                              width: 280,
-                              child: ElementPanel(key: ValueKey(_verseNodeId), editor: _ed!, nodeId: _verseNodeId!),
-                            ),
-                        ],
+                            if (wide && _verseNodeId != null)
+                              SizedBox(
+                                width: 280,
+                                child: ElementPanel(key: ValueKey(_verseNodeId), editor: _ed!, nodeId: _verseNodeId!),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 Positioned(
                   left: 0,
