@@ -111,10 +111,12 @@ void ptr(
 ScrollPosition scrollOf(WidgetTester t) =>
     t.widget<SuperEditor>(find.byKey(const Key('noteBody'))).scrollController!.position;
 
-/// Makes the page scrollable by drawing near its bottom.
+/// Makes the page scrollable by drawing near its bottom (above the tool sheet when open).
 Future<void> extendPage(WidgetTester t) async {
   final r = bodyRect(t);
-  await draw(t, Offset(r.left + 50, r.bottom - 20), Offset(r.left + 60, r.bottom - 20));
+  final handle = find.byKey(const Key('sheetHandle'));
+  final bottom = handle.evaluate().isEmpty ? r.bottom : t.getTopLeft(handle).dy;
+  await draw(t, Offset(r.left + 50, bottom - 20), Offset(r.left + 60, bottom - 20));
   await t.pumpAndSettle();
 }
 
@@ -250,6 +252,7 @@ void main() {
   testWidgets('pavé tactile : deux doigts font défiler en mode Stylet', (t) async {
     await newNote(t);
     await stylusMode(t);
+    await stylusMode(t); // sheet closed: the whole page is free
     await extendPage(t);
     final c = bodyRect(t).center;
     t.binding.handlePointerEvent(PointerPanZoomStartEvent(position: c, pointer: 40));

@@ -1,4 +1,5 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -11,6 +12,8 @@ import 'package:super_editor/super_editor.dart';
 import 'package:uuid/uuid.dart';
 
 import '../app/providers.dart';
+import '../app/theme.dart';
+import '../note/tool_sheet.dart';
 import '../editor/note_document.dart';
 import '../editor/separator_block.dart';
 import '../editor/verse_auto_format.dart';
@@ -293,52 +296,79 @@ class InsertPalette extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    Widget button(String key, IconData icon, String label, VoidCallback onTap) => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 2),
-      child: TextButton.icon(key: Key(key), icon: Icon(icon), label: Text(label), onPressed: onTap),
+    final scheme = Theme.of(context).colorScheme;
+    Widget button(String key, IconData icon, String label, VoidCallback onTap) => SizedBox(
+      width: 84,
+      child: InkWell(
+        key: Key(key),
+        borderRadius: BorderRadius.circular(SdRadius.control),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: scheme.primary.withValues(alpha: .12),
+                  borderRadius: BorderRadius.circular(SdRadius.control),
+                ),
+                child: Icon(icon, color: scheme.primary),
+              ),
+              const SizedBox(height: 6),
+              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
+            ],
+          ),
+        ),
+      ),
     );
     return ListenableBuilder(
       listenable: ink,
-      builder: (context, _) => SingleChildScrollView(
+      builder: (context, _) => Column(
         key: const Key('insertPalette'),
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        child: Row(
-          children: [
-            ..._itemActions(context, ref),
-            button('insert-photo', LucideIcons.imagePlus, l.insertPhoto, () => _photo(context, ref)),
-            button('insert-sticker', LucideIcons.sticker, l.insertSticker, () async {
-              final id = await pickSticker(context);
-              if (id != null) _place(PageItemKind.sticker, id, const Size(96, 96));
-            }),
-            button('insert-box', LucideIcons.square, l.insertBox, () {
-              final p = _paragraph('', {'sdFrame': true});
-              _insertBlocks([p], caretIn: p);
-            }),
-            PopupMenuButton<String>(
-              tooltip: l.insertSeparator,
-              onSelected: (style) {
-                final p = _paragraph();
-                _insertBlocks([
-                  HorizontalRuleNode(id: const Uuid().v4(), metadata: {'sepStyle': style}),
-                  p,
-                ], caretIn: p);
-              },
-              itemBuilder: (_) => [
-                for (final s in separatorStyles)
-                  PopupMenuItem(
-                    key: Key('separator-$s'),
-                    value: s,
-                    child: SizedBox(width: 160, child: SeparatorPreview(style: s)),
-                  ),
-              ],
-              child: IgnorePointer(child: button('insert-separator', LucideIcons.minus, l.insertSeparator, () {})),
-            ),
-            button('insert-verse', LucideIcons.bookOpenText, l.insertVerse, () => _verse(context)),
-            button('insert-speaker', LucideIcons.mic, l.insertSpeaker, () => _speaker(context, ref)),
-            button('insert-link', LucideIcons.link, l.insertLink, () => _link(context, ref)),
-          ],
-        ),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (_itemActions(context, ref) case final actions when actions.isNotEmpty)
+            SheetSection(l.secSelection, actions),
+          Wrap(
+            spacing: 4,
+            runSpacing: 4,
+            children: [
+              button('insert-photo', LucideIcons.imagePlus, l.insertPhoto, () => _photo(context, ref)),
+              button('insert-sticker', LucideIcons.sticker, l.insertSticker, () async {
+                final id = await pickSticker(context);
+                if (id != null) _place(PageItemKind.sticker, id, const Size(96, 96));
+              }),
+              button('insert-box', LucideIcons.square, l.insertBox, () {
+                final p = _paragraph('', {'sdFrame': true});
+                _insertBlocks([p], caretIn: p);
+              }),
+              PopupMenuButton<String>(
+                tooltip: l.insertSeparator,
+                onSelected: (style) {
+                  final p = _paragraph();
+                  _insertBlocks([
+                    HorizontalRuleNode(id: const Uuid().v4(), metadata: {'sepStyle': style}),
+                    p,
+                  ], caretIn: p);
+                },
+                itemBuilder: (_) => [
+                  for (final s in separatorStyles)
+                    PopupMenuItem(
+                      key: Key('separator-$s'),
+                      value: s,
+                      child: SizedBox(width: 160, child: SeparatorPreview(style: s)),
+                    ),
+                ],
+                child: IgnorePointer(child: button('insert-separator', LucideIcons.minus, l.insertSeparator, () {})),
+              ),
+              button('insert-verse', LucideIcons.bookOpenText, l.insertVerse, () => _verse(context)),
+              button('insert-speaker', LucideIcons.mic, l.insertSpeaker, () => _speaker(context, ref)),
+              button('insert-link', LucideIcons.link, l.insertLink, () => _link(context, ref)),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -416,7 +446,6 @@ class InsertPalette extends ConsumerWidget {
             ),
           ),
       ],
-      const SizedBox(height: 32, child: VerticalDivider(width: 16)),
     ];
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
+import 'tool_sheet.dart';
 import '../app/settings.dart';
 import '../app/theme.dart';
 import '../data/models.dart';
@@ -72,49 +73,44 @@ class PagePalette extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final accent = Theme.of(context).colorScheme.primary;
     final store = ref.read(imageStoreProvider);
-    return SingleChildScrollView(
-      key: const Key('pagePalette'),
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      child: Row(
-        children: [
-          for (final p in Paper.values)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 3),
-              child: Tooltip(
-                message: paperName(l, p),
-                child: InkWell(
-                  key: Key('paper-${p.name}'),
-                  borderRadius: BorderRadius.circular(8),
-                  onTap: () => _pick(context, ref, p),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: note.paper == p ? accent : Theme.of(context).colorScheme.outlineVariant,
-                        width: note.paper == p ? 3 : 1,
-                      ),
-                    ),
-                    child: switch (p) {
-                      Paper.photo when note.paperPhoto == null => const Icon(LucideIcons.imagePlus),
-                      Paper.color when note.paperColor == null => const Icon(LucideIcons.palette),
-                      _ => PaperBackground(
-                        paper: p,
-                        color: note.paperColor,
-                        photo: note.paperPhoto,
-                        store: store,
-                        child: const SizedBox.expand(),
-                      ),
-                    },
-                  ),
-                ),
-              ),
+    Widget swatch(Paper p) => Tooltip(
+      message: paperName(l, p),
+      child: InkWell(
+        key: Key('paper-${p.name}'),
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => _pick(context, ref, p),
+        child: Container(
+          width: 48,
+          height: 64,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: note.paper == p ? accent : Theme.of(context).colorScheme.outlineVariant,
+              width: note.paper == p ? 3 : 1,
             ),
-        ],
+          ),
+          child: switch (p) {
+            Paper.photo when note.paperPhoto == null => const Icon(LucideIcons.imagePlus),
+            Paper.color when note.paperColor == null => const Icon(LucideIcons.palette),
+            _ => PaperBackground(
+              paper: p,
+              color: note.paperColor,
+              photo: note.paperPhoto,
+              store: store,
+              child: const SizedBox.expand(),
+            ),
+          },
+        ),
       ),
     );
+    const patterns = [Paper.blank, Paper.grid, Paper.lined, Paper.dotted];
+    return sheetSections(const Key('pagePalette'), [
+      SheetSection(l.secBackground, [
+        for (final p in Paper.values)
+          if (!patterns.contains(p)) swatch(p),
+      ]),
+      SheetSection(l.secPattern, [for (final p in patterns) swatch(p)]),
+    ]);
   }
 }

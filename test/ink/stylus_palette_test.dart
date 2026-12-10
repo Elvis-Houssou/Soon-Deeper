@@ -110,7 +110,9 @@ void main() {
 
   testWidgets('outils dans l’ordre de la maquette', (t) async {
     await openStylus(t);
-    final keys = ['fountain', 'pen', 'pencil', 'brush', 'highlighter', 'eraser', 'lasso', 'shape', 'ruler'];
+    // The ruler lives in its own « Règle et favoris » section.
+    expect(find.byKey(const Key('tool-ruler')), findsOneWidget);
+    final keys = ['fountain', 'pen', 'pencil', 'brush', 'highlighter', 'eraser', 'lasso', 'shape'];
     final xs = [for (final k in keys) t.getCenter(find.byKey(Key('tool-$k'))).dx];
     for (var i = 1; i < xs.length; i++) {
       expect(xs[i], greaterThan(xs[i - 1]));

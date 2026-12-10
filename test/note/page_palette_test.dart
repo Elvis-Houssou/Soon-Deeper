@@ -45,8 +45,11 @@ void main() {
   testWidgets('palette Page dans l’ordre de la maquette', (t) async {
     await openPage(t, appWithPhoto(null));
     double x(String n) => t.getCenter(find.byKey(Key('paper-$n'))).dx;
-    for (var i = 1; i < names.length; i++) {
-      expect(x(names[i]), greaterThan(x(names[i - 1])));
+    // Two sections: backgrounds, then patterns.
+    for (final group in [names.sublist(4), names.sublist(0, 4)]) {
+      for (var i = 1; i < group.length; i++) {
+        expect(x(group[i]), greaterThan(x(group[i - 1])));
+      }
     }
     await unmountApp(t);
   });

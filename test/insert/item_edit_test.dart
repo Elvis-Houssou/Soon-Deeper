@@ -118,7 +118,7 @@ void main() {
     await t.pumpAndSettle();
     final scroll = t.widget<SuperEditor>(find.byKey(const Key('noteBody')).last).scrollController!;
     expect(scroll.offset, 0);
-    await t.dragFrom(const Offset(640, 700), const Offset(0, -300));
+    await t.dragFrom(const Offset(640, 500), const Offset(0, -300));
     await t.pumpAndSettle();
     expect(scroll.offset, greaterThan(100));
     await unmountApp(t);

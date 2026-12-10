@@ -239,5 +239,15 @@
   "welcomeStart": "Commencer",
   "allChip": "Toutes",
   "browse": "Parcourir",
-  "allOf": "Tout {name}"
+  "allOf": "Tout {name}",
+  "secStyles": "Styles",
+  "secFormat": "Mise en forme",
+  "secColor": "Couleur",
+  "secHighlight": "Surligner",
+  "secTools": "Outils",
+  "secStroke": "Épaisseur et opacité",
+  "secRuler": "Règle et favoris",
+  "secSelection": "Sélection",
+  "secBackground": "Fond",
+  "secPattern": "Motif"
 }

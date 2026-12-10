@@ -626,4 +626,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String allOf(String name) {
     return 'Tout $name';
   }
+
+  @override
+  String get secStyles => 'Styles';
+
+  @override
+  String get secFormat => 'Mise en forme';
+
+  @override
+  String get secColor => 'Couleur';
+
+  @override
+  String get secHighlight => 'Surligner';
+
+  @override
+  String get secTools => 'Outils';
+
+  @override
+  String get secStroke => 'Épaisseur et opacité';
+
+  @override
+  String get secRuler => 'Règle et favoris';
+
+  @override
+  String get secSelection => 'Sélection';
+
+  @override
+  String get secBackground => 'Fond';
+
+  @override
+  String get secPattern => 'Motif';
 }

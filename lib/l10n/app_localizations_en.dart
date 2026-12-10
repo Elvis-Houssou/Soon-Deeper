@@ -603,4 +603,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String allOf(String name) {
     return 'All $name';
   }
+
+  @override
+  String get secStyles => 'Styles';
+
+  @override
+  String get secFormat => 'Formatting';
+
+  @override
+  String get secColor => 'Color';
+
+  @override
+  String get secHighlight => 'Highlight';
+
+  @override
+  String get secTools => 'Tools';
+
+  @override
+  String get secStroke => 'Width and opacity';
+
+  @override
+  String get secRuler => 'Ruler and favorites';
+
+  @override
+  String get secSelection => 'Selection';
+
+  @override
+  String get secBackground => 'Background';
+
+  @override
+  String get secPattern => 'Pattern';
 }

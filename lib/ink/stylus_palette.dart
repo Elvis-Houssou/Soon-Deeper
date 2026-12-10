@@ -3,7 +3,8 @@ import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../editor/text_palette.dart' show paletteColors;
+import '../app/theme.dart';
+import '../note/tool_sheet.dart';
 import '../l10n/app_localizations.dart';
 import 'ink_controller.dart';
 import 'ink_model.dart';
@@ -69,132 +70,131 @@ class StylusPalette extends ConsumerWidget {
         child: CircleAvatar(
           radius: 14,
           backgroundColor: on ? scheme.primary : Colors.transparent,
-          child: CircleAvatar(radius: 11, backgroundColor: c),
+          child: CircleAvatar(
+            radius: 11,
+            backgroundColor: Colors.black12,
+            child: CircleAvatar(radius: 10, backgroundColor: c),
+          ),
         ),
       ),
     );
-    Widget sep() => const SizedBox(height: 32, child: VerticalDivider(width: 16));
 
     return ListenableBuilder(
       listenable: ink,
-      builder: (context, _) => SingleChildScrollView(
-        key: const Key('stylusPalette'),
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: Row(
-          children: [
-            if (ink.selection.isNotEmpty) ...[
-              for (final c in paletteColors) dot('lassoColor-${_hex(c)}', c, false, () => ink.recolorSelection(c)),
-              IconButton(
-                key: const Key('lassoDelete'),
-                tooltip: l.deleteSelection,
-                icon: const Icon(LucideIcons.trash2),
-                onPressed: ink.deleteSelection,
-              ),
-              sep(),
-            ],
-            for (final (i, f) in s.favorites.indexed)
-              GestureDetector(
-                key: Key('fav-$i'),
-                onLongPress: () => n.unpin(i),
-                child: IconButton(
-                  tooltip: '${toolName(l, f.tool)} · ${l.unpinTool}',
-                  icon: Icon(_icons[f.tool], color: f.color),
-                  onPressed: () => n.applyFavorite(i),
-                ),
-              ),
-            if (s.favorites.isNotEmpty) sep(),
-            for (final t in paletteTools)
-              IconButton(
-                key: Key('tool-${t.name}'),
-                tooltip: toolName(l, t),
-                isSelected: s.tool == t,
-                style: IconButton.styleFrom(backgroundColor: s.tool == t ? scheme.primaryContainer : null),
-                icon: Icon(_icons[t], color: t == InkTool.eraser || t == InkTool.lasso ? null : s.pens[t]!.color),
-                onPressed: () {
-                  n.selectTool(t);
-                  if (t != InkTool.lasso) ink.clearSelection();
-                },
-              ),
+      builder: (context, _) => sheetSections(const Key('stylusPalette'), [
+        if (ink.selection.isNotEmpty)
+          SheetSection(l.secSelection, [
+            for (final c in SdColors.inks) dot('lassoColor-${_hex(c)}', c, false, () => ink.recolorSelection(c)),
             IconButton(
-              key: const Key('tool-ruler'),
-              tooltip: l.toolRuler,
-              style: IconButton.styleFrom(backgroundColor: s.rulerOn ? scheme.primaryContainer : null),
-              icon: const Icon(LucideIcons.ruler),
-              onPressed: n.toggleRuler,
+              key: const Key('lassoDelete'),
+              tooltip: l.deleteSelection,
+              icon: const Icon(LucideIcons.trash2),
+              onPressed: ink.deleteSelection,
             ),
-            sep(),
-            Tooltip(
-              message: l.inkWidth,
-              child: SizedBox(
-                width: 150,
-                child: Slider(
-                  key: const Key('inkWidth'),
-                  min: 1,
-                  max: 40,
-                  value: pen.width.clamp(1, 40),
-                  label: pen.width.round().toString(),
-                  onChanged: (v) => n.updateCurrent(width: v),
-                ),
-              ),
-            ),
-            Tooltip(
-              message: l.inkOpacity,
-              child: SizedBox(
-                width: 150,
-                child: Slider(
-                  key: const Key('inkOpacity'),
-                  min: 0.1,
-                  max: 1,
-                  value: pen.opacity.clamp(0.1, 1),
-                  onChanged: (v) => n.updateCurrent(opacity: v),
-                ),
-              ),
-            ),
-            sep(),
-            for (final c in paletteColors)
-              dot('inkColor-${_hex(c)}', c, pen.color == c, () => n.updateCurrent(color: c)),
+          ]),
+        SheetSection(l.secTools, [
+          for (final t in paletteTools)
             IconButton(
-              key: const Key('inkColor-custom'),
-              tooltip: l.colorCustom,
-              icon: const Icon(LucideIcons.pipette),
-              onPressed: () async {
-                var picked = pen.color;
-                final ok = await ColorPicker(
-                  color: picked,
-                  enableShadesSelection: false,
-                  pickersEnabled: const {
-                    ColorPickerType.wheel: true,
-                    ColorPickerType.primary: false,
-                    ColorPickerType.accent: false,
-                  },
-                  onColorChanged: (c) => picked = c,
-                ).showPickerDialog(context);
-                if (ok) n.updateCurrent(color: picked);
+              key: Key('tool-${t.name}'),
+              tooltip: toolName(l, t),
+              isSelected: s.tool == t,
+              style: IconButton.styleFrom(backgroundColor: s.tool == t ? scheme.primaryContainer : null),
+              icon: Icon(_icons[t], color: t == InkTool.eraser || t == InkTool.lasso ? null : s.pens[t]!.color),
+              onPressed: () {
+                n.selectTool(t);
+                if (t != InkTool.lasso) ink.clearSelection();
               },
             ),
-            sep(),
-            IconButton(
-              key: const Key('inkUndo'),
-              tooltip: l.undo,
-              icon: const Icon(LucideIcons.undo2),
-              onPressed: ink.canUndo ? ink.undo : null,
+          IconButton(
+            key: const Key('inkUndo'),
+            tooltip: l.undo,
+            icon: const Icon(LucideIcons.undo2),
+            onPressed: ink.canUndo ? ink.undo : null,
+          ),
+          IconButton(
+            key: const Key('inkRedo'),
+            tooltip: l.redo,
+            icon: const Icon(LucideIcons.redo2),
+            onPressed: ink.canRedo ? ink.redo : null,
+          ),
+        ]),
+        SheetSection(l.secStroke, [
+          Tooltip(
+            message: l.inkWidth,
+            child: SizedBox(
+              width: 150,
+              child: Slider(
+                key: const Key('inkWidth'),
+                min: 1,
+                max: 40,
+                value: pen.width.clamp(1, 40),
+                label: pen.width.round().toString(),
+                onChanged: (v) => n.updateCurrent(width: v),
+              ),
             ),
-            IconButton(
-              key: const Key('inkRedo'),
-              tooltip: l.redo,
-              icon: const Icon(LucideIcons.redo2),
-              onPressed: ink.canRedo ? ink.redo : null,
+          ),
+          Tooltip(
+            message: l.inkOpacity,
+            child: SizedBox(
+              width: 150,
+              child: Slider(
+                key: const Key('inkOpacity'),
+                min: 0.1,
+                max: 1,
+                value: pen.opacity.clamp(0.1, 1),
+                onChanged: (v) => n.updateCurrent(opacity: v),
+              ),
             ),
-            IconButton(
-              key: const Key('pinTool'),
-              tooltip: l.pinTool,
-              icon: const Icon(LucideIcons.pin),
-              onPressed: n.pin,
+          ),
+        ]),
+        SheetSection(l.secColor, [
+          for (final c in SdColors.inks) dot('inkColor-${_hex(c)}', c, pen.color == c, () => n.updateCurrent(color: c)),
+          IconButton(
+            key: const Key('inkColor-custom'),
+            tooltip: l.colorCustom,
+            icon: const Icon(LucideIcons.pipette),
+            onPressed: () async {
+              var picked = pen.color;
+              final ok = await ColorPicker(
+                color: picked,
+                enableShadesSelection: false,
+                pickersEnabled: const {
+                  ColorPickerType.wheel: true,
+                  ColorPickerType.primary: false,
+                  ColorPickerType.accent: false,
+                },
+                onColorChanged: (c) => picked = c,
+              ).showPickerDialog(context);
+              if (ok) n.updateCurrent(color: picked);
+            },
+          ),
+        ]),
+        SheetSection(l.secRuler, [
+          IconButton(
+            key: const Key('tool-ruler'),
+            tooltip: l.toolRuler,
+            style: IconButton.styleFrom(backgroundColor: s.rulerOn ? scheme.primaryContainer : null),
+            icon: const Icon(LucideIcons.ruler),
+            onPressed: n.toggleRuler,
+          ),
+          IconButton(
+            key: const Key('pinTool'),
+            tooltip: l.pinTool,
+            icon: const Icon(LucideIcons.pin),
+            onPressed: n.pin,
+          ),
+          for (final (i, f) in s.favorites.indexed)
+            GestureDetector(
+              key: Key('fav-$i'),
+              onLongPress: () => n.unpin(i),
+              child: IconButton(
+                tooltip: '${toolName(l, f.tool)} · ${l.unpinTool}',
+                icon: Icon(_icons[f.tool], color: f.color),
+                onPressed: () => n.applyFavorite(i),
+              ),
             ),
-          ],
-        ),
-      ),
+        ]),
+      ]),
     );
   }
 }

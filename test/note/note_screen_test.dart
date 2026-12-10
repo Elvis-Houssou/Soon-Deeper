@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:super_editor/super_editor.dart';
@@ -41,7 +42,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('newNote')));
     await t.pumpAndSettle();
-    await t.tap(find.byType(BackButton));
+    await t.tap(find.byIcon(LucideIcons.chevronLeft));
     await t.pumpAndSettle();
     expect(find.text('Sans titre'), findsNothing);
   });

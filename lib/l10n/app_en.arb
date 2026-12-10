@@ -240,5 +240,15 @@
   "allChip": "All",
   "browse": "Browse",
   "allOf": "All {name}",
-  "@allOf": {"placeholders": {"name": {"type": "String"}}}
+  "@allOf": {"placeholders": {"name": {"type": "String"}}},
+  "secStyles": "Styles",
+  "secFormat": "Formatting",
+  "secColor": "Color",
+  "secHighlight": "Highlight",
+  "secTools": "Tools",
+  "secStroke": "Width and opacity",
+  "secRuler": "Ruler and favorites",
+  "secSelection": "Selection",
+  "secBackground": "Background",
+  "secPattern": "Pattern"
 }

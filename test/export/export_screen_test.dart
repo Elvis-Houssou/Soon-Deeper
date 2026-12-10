@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soon_deeper/app/app.dart';
@@ -64,7 +65,7 @@ void main() {
     final app = await start(t, saved, (app) async => id = await seedNote(app, title: 'Culte du soir', plainText: 'x'));
     containerOf(app).read(routerProvider).go('/note/$id');
     await settleIo(t);
-    await t.tap(find.byIcon(Icons.more_vert));
+    await t.tap(find.byIcon(LucideIcons.ellipsis));
     await t.pumpAndSettle();
     await tapWithIo(t, 'exportPdf');
     expect(find.text('Les pages sont enregistrées comme des images.'), findsOneWidget);

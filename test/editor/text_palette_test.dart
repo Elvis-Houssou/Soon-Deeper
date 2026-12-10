@@ -19,6 +19,8 @@ Future<void> newNoteWith(WidgetTester t, String text) async {
   await t.pumpAndSettle();
   await typeInBody(t, text);
   await t.pumpAndSettle();
+  await t.tap(find.byKey(const Key('mode-text')));
+  await t.pumpAndSettle();
 }
 
 void selectInFirst(WidgetTester t, int from, int to) {
@@ -75,16 +77,16 @@ void main() {
     await unmountApp(t);
   });
 
-  testWidgets('téléphone : la palette défile, aucun débordement', (t) async {
+  testWidgets('téléphone : le panneau Texte tient sans débordement', (t) async {
     t.view.physicalSize = const Size(375, 812);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await newNoteWith(t, 'x');
     expect(find.byKey(const Key('textPalette')), findsOneWidget);
     expect(t.takeException(), isNull);
-    await t.drag(find.byKey(const Key('textPalette')), const Offset(-600, 0));
+    await t.ensureVisible(find.byKey(const Key('frame')));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('redo')), findsOneWidget);
+    expect(t.getRect(find.byKey(const Key('frame'))).right, lessThanOrEqualTo(375));
     await unmountApp(t);
   });
 }

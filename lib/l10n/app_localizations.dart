@@ -1246,6 +1246,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All {name}'**
   String allOf(String name);
+
+  /// No description provided for @secStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'Styles'**
+  String get secStyles;
+
+  /// No description provided for @secFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Formatting'**
+  String get secFormat;
+
+  /// No description provided for @secColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get secColor;
+
+  /// No description provided for @secHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight'**
+  String get secHighlight;
+
+  /// No description provided for @secTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get secTools;
+
+  /// No description provided for @secStroke.
+  ///
+  /// In en, this message translates to:
+  /// **'Width and opacity'**
+  String get secStroke;
+
+  /// No description provided for @secRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruler and favorites'**
+  String get secRuler;
+
+  /// No description provided for @secSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection'**
+  String get secSelection;
+
+  /// No description provided for @secBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get secBackground;
+
+  /// No description provided for @secPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get secPattern;
 }
 
 class _AppLocalizationsDelegate
