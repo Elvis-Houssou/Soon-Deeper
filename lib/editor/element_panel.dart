@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -106,26 +107,26 @@ class _ElementPanelState extends ConsumerState<ElementPanel> {
             const SizedBox(height: 16),
             action(
               'applyToAll',
-              Icons.repeat,
+              LucideIcons.repeat,
               l.applyToAllVerses,
               () => applyVerseStyleToAll(widget.editor, current.id),
             ),
             action(
               'makeDefault',
-              Icons.star_outline,
+              LucideIcons.star,
               l.useAsDefault,
               () => ref.read(settingsProvider.notifier).setDefaultVerseStyle(current.id),
             ),
             action(
               'saveAsStyle',
-              Icons.save_outlined,
+              LucideIcons.save,
               l.saveAsStyle,
               () => context.push('/styles/new', extra: current),
             ),
             if (verseRef != null)
               action(
                 'seeNotesWithPassage',
-                Icons.link,
+                LucideIcons.link,
                 l.seeNotesWith(formatVerseRef(VerseRef(verseRef.book, verseRef.chapter), lang)),
                 () {
                   ref
@@ -138,7 +139,7 @@ class _ElementPanelState extends ConsumerState<ElementPanel> {
                   context.go('/');
                 },
               ),
-            action('unverse', Icons.format_clear, l.removeVerseStyle, () {
+            action('unverse', LucideIcons.removeFormatting, l.removeVerseStyle, () {
               unverse(widget.editor, widget.nodeId);
               widget.onDone?.call();
             }),

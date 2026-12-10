@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,7 +34,7 @@ Future<NoteSummary?> pickNoteToLink(BuildContext context, WidgetRef ref, String 
                   TextField(
                     key: const Key('linkSearch'),
                     autofocus: true,
-                    decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.searchHint),
+                    decoration: InputDecoration(prefixIcon: const Icon(LucideIcons.search), hintText: l.searchHint),
                     onChanged: (v) => setState(() => query = v),
                   ),
                   Expanded(
@@ -42,7 +43,7 @@ Future<NoteSummary?> pickNoteToLink(BuildContext context, WidgetRef ref, String 
                         for (final n in shown)
                           ListTile(
                             key: Key('linkTarget-${n.id}'),
-                            leading: const Icon(Icons.description_outlined),
+                            leading: const Icon(LucideIcons.fileText),
                             title: Text(n.title.isEmpty ? l.untitled : n.title),
                             onTap: () => Navigator.pop(ctx, n),
                           ),

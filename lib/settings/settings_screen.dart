@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,15 +25,15 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 16),
           ListTile(
             key: const Key('myVerseStyles'),
-            leading: const Icon(Icons.format_quote_outlined),
+            leading: const Icon(LucideIcons.quote),
             title: Text(l.myVerseStyles),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const Icon(LucideIcons.chevronRight),
             onTap: () => context.push('/styles'),
           ),
           ListTile(
-            leading: const Icon(Icons.delete_outline),
+            leading: const Icon(LucideIcons.trash2),
             title: Text(l.trash),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const Icon(LucideIcons.chevronRight),
             onTap: () => context.push('/trash'),
           ),
         ],

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,14 +86,14 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
         if (_busy) const LinearProgressIndicator(),
         ListTile(
           key: const Key('backupCreate'),
-          leading: const Icon(Icons.archive_outlined),
+          leading: const Icon(LucideIcons.archive),
           title: Text(l.backupCreate),
           enabled: !_busy,
           onTap: _create,
         ),
         ListTile(
           key: const Key('backupRestore'),
-          leading: const Icon(Icons.unarchive_outlined),
+          leading: const Icon(LucideIcons.archiveRestore),
           title: Text(l.backupRestore),
           enabled: !_busy,
           onTap: _restore,

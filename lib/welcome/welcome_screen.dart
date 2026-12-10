@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,9 +66,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       controller: _pages,
                       onPageChanged: (p) => setState(() => _page = p),
                       children: [
-                        intro(0, Icons.edit_note, l.welcomeTitle1, l.welcomeBody1),
-                        intro(1, Icons.menu_book_outlined, l.welcomeTitle2, l.welcomeBody2),
-                        intro(2, Icons.travel_explore, l.welcomeTitle3, l.welcomeBody3),
+                        intro(0, LucideIcons.notebookPen, l.welcomeTitle1, l.welcomeBody1),
+                        intro(1, LucideIcons.bookOpenText, l.welcomeTitle2, l.welcomeBody2),
+                        intro(2, LucideIcons.scanSearch, l.welcomeTitle3, l.welcomeBody3),
                         ListView(
                           key: const Key('welcomePage-3'),
                           padding: const EdgeInsets.symmetric(vertical: 24),

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,14 +12,14 @@ import 'ink_settings.dart';
 String _hex(Color c) => c.toARGB32().toRadixString(16).substring(2).toUpperCase();
 
 const _icons = <InkTool, IconData>{
-  InkTool.fountain: Icons.edit,
-  InkTool.pen: Icons.create,
-  InkTool.pencil: Icons.mode_edit_outline,
-  InkTool.brush: Icons.brush,
-  InkTool.highlighter: Icons.highlight,
-  InkTool.eraser: Icons.cleaning_services,
-  InkTool.lasso: Icons.gesture,
-  InkTool.shape: Icons.category,
+  InkTool.fountain: LucideIcons.penLine,
+  InkTool.pen: LucideIcons.pen,
+  InkTool.pencil: LucideIcons.pencil,
+  InkTool.brush: LucideIcons.brush,
+  InkTool.highlighter: LucideIcons.highlighter,
+  InkTool.eraser: LucideIcons.eraser,
+  InkTool.lasso: LucideIcons.lassoSelect,
+  InkTool.shape: LucideIcons.shapes,
 };
 
 /// Tools in the mockup's order (§2); the ruler toggle comes after them.
@@ -87,7 +88,7 @@ class StylusPalette extends ConsumerWidget {
               IconButton(
                 key: const Key('lassoDelete'),
                 tooltip: l.deleteSelection,
-                icon: const Icon(Icons.delete_outline),
+                icon: const Icon(LucideIcons.trash2),
                 onPressed: ink.deleteSelection,
               ),
               sep(),
@@ -119,7 +120,7 @@ class StylusPalette extends ConsumerWidget {
               key: const Key('tool-ruler'),
               tooltip: l.toolRuler,
               style: IconButton.styleFrom(backgroundColor: s.rulerOn ? scheme.primaryContainer : null),
-              icon: const Icon(Icons.straighten),
+              icon: const Icon(LucideIcons.ruler),
               onPressed: n.toggleRuler,
             ),
             sep(),
@@ -156,7 +157,7 @@ class StylusPalette extends ConsumerWidget {
             IconButton(
               key: const Key('inkColor-custom'),
               tooltip: l.colorCustom,
-              icon: const Icon(Icons.colorize),
+              icon: const Icon(LucideIcons.pipette),
               onPressed: () async {
                 var picked = pen.color;
                 final ok = await ColorPicker(
@@ -176,19 +177,19 @@ class StylusPalette extends ConsumerWidget {
             IconButton(
               key: const Key('inkUndo'),
               tooltip: l.undo,
-              icon: const Icon(Icons.undo),
+              icon: const Icon(LucideIcons.undo2),
               onPressed: ink.canUndo ? ink.undo : null,
             ),
             IconButton(
               key: const Key('inkRedo'),
               tooltip: l.redo,
-              icon: const Icon(Icons.redo),
+              icon: const Icon(LucideIcons.redo2),
               onPressed: ink.canRedo ? ink.redo : null,
             ),
             IconButton(
               key: const Key('pinTool'),
               tooltip: l.pinTool,
-              icon: const Icon(Icons.push_pin_outlined),
+              icon: const Icon(LucideIcons.pin),
               onPressed: n.pin,
             ),
           ],

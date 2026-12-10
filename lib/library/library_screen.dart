@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,7 +69,7 @@ class LibraryScreen extends ConsumerWidget {
           IconButton(
             key: const Key('exportNotebook'),
             tooltip: l.exportNotebook,
-            icon: const Icon(Icons.picture_as_pdf_outlined),
+            icon: const Icon(LucideIcons.fileDown),
             onPressed: switch (notes.value) {
               final list? when list.isNotEmpty => () => context.push(
                 '/export',
@@ -77,10 +78,10 @@ class LibraryScreen extends ConsumerWidget {
               _ => null,
             },
           ),
-          IconButton(tooltip: l.search, icon: const Icon(Icons.search), onPressed: () => context.push('/search')),
+          IconButton(tooltip: l.search, icon: const Icon(LucideIcons.search), onPressed: () => context.push('/search')),
           IconButton(
             tooltip: l.settings,
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(LucideIcons.settings2),
             onPressed: () => context.push('/settings'),
           ),
         ],
@@ -95,7 +96,7 @@ class LibraryScreen extends ConsumerWidget {
           final id = await ref.read(noteRepositoryProvider).createNote(paper: paper);
           if (context.mounted) context.push('/note/$id', extra: true);
         },
-        child: const Icon(Icons.add),
+        child: const Icon(LucideIcons.plus),
       ),
     );
 

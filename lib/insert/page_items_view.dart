@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -170,8 +171,8 @@ class _PageItemsViewState extends State<PageItemsView> {
                     ),
                   );
                   return [
-                    handle('itemResize', corner, Icons.open_in_full, (d) => _resize(d.globalPosition)),
-                    handle('itemRotate', top, Icons.rotate_right, (d) {
+                    handle('itemResize', corner, LucideIcons.maximize2, (d) => _resize(d.globalPosition)),
+                    handle('itemRotate', top, LucideIcons.rotateCw, (d) {
                       final center = box()?.localToGlobal(_view(_start ?? sel).center) ?? Offset.zero;
                       _turn(d.globalPosition, center);
                     }),
@@ -259,7 +260,7 @@ class _Missing extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.broken_image_outlined, color: scheme.onSurfaceVariant),
+            Icon(LucideIcons.imageOff, color: scheme.onSurfaceVariant),
             Text(AppLocalizations.of(context).imageMissing, style: TextStyle(color: scheme.onSurfaceVariant)),
           ],
         ),

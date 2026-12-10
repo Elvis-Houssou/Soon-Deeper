@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:super_editor/super_editor.dart';
@@ -99,7 +100,7 @@ class TextPalette extends StatelessWidget {
               PopupMenuButton<String>(
                 key: const Key('font'),
                 tooltip: l.font,
-                icon: const Icon(Icons.font_download_outlined),
+                icon: const Icon(LucideIcons.type),
                 itemBuilder: (_) => [
                   for (final f in paletteFonts)
                     PopupMenuItem(
@@ -109,35 +110,35 @@ class TextPalette extends StatelessWidget {
                 ],
                 onSelected: (f) => setFont(editor, f == 'Manrope' ? null : f),
               ),
-              icon('sizeDown', Icons.text_decrease, l.textSizeDown, () => stepFontSize(editor, -1)),
-              icon('sizeUp', Icons.text_increase, l.textSizeUp, () => stepFontSize(editor, 1)),
+              icon('sizeDown', LucideIcons.aArrowDown, l.textSizeDown, () => stepFontSize(editor, -1)),
+              icon('sizeUp', LucideIcons.aArrowUp, l.textSizeUp, () => stepFontSize(editor, 1)),
               sep(),
-              icon('bold', Icons.format_bold, l.bold, () => toggleInline(editor, boldAttribution)),
-              icon('italic', Icons.format_italic, l.italic, () => toggleInline(editor, italicsAttribution)),
-              icon('underline', Icons.format_underline, l.underline, () => toggleInline(editor, underlineAttribution)),
+              icon('bold', LucideIcons.bold, l.bold, () => toggleInline(editor, boldAttribution)),
+              icon('italic', LucideIcons.italic, l.italic, () => toggleInline(editor, italicsAttribution)),
+              icon('underline', LucideIcons.underline, l.underline, () => toggleInline(editor, underlineAttribution)),
               icon(
                 'strikethrough',
-                Icons.format_strikethrough,
+                LucideIcons.strikethrough,
                 l.strikethrough,
                 () => toggleInline(editor, strikethroughAttribution),
               ),
               sep(),
               _ColorMenu(
                 buttonKey: const Key('textColor'),
-                icon: Icons.format_color_text,
+                icon: LucideIcons.baseline,
                 tooltip: l.textColor,
                 onColor: (c) => setTextColor(editor, c),
               ),
               _ColorMenu(
                 buttonKey: const Key('highlighter'),
-                icon: Icons.border_color_outlined,
+                icon: LucideIcons.highlighter,
                 tooltip: l.highlighter,
                 onColor: (c) => setHighlight(editor, c),
               ),
               PopupMenuButton<TextAlign>(
                 key: const Key('align'),
                 tooltip: l.alignment,
-                icon: const Icon(Icons.format_align_left),
+                icon: const Icon(LucideIcons.alignLeft),
                 itemBuilder: (_) => [
                   PopupMenuItem(value: TextAlign.left, child: Text(l.alignLeft)),
                   PopupMenuItem(value: TextAlign.center, child: Text(l.alignCenter)),
@@ -145,14 +146,14 @@ class TextPalette extends StatelessWidget {
                 ],
                 onSelected: (a) => setAlignment(editor, a),
               ),
-              icon('bullets', Icons.format_list_bulleted, l.bullets, () => toggleList(editor, ListItemType.unordered)),
-              icon('numbers', Icons.format_list_numbered, l.numbers, () => toggleList(editor, ListItemType.ordered)),
-              icon('todo', Icons.check_box_outlined, l.checklist, () => toggleTodo(editor)),
-              icon('frame', Icons.crop_square, l.frame, () => toggleFrame(editor)),
+              icon('bullets', LucideIcons.list, l.bullets, () => toggleList(editor, ListItemType.unordered)),
+              icon('numbers', LucideIcons.listOrdered, l.numbers, () => toggleList(editor, ListItemType.ordered)),
+              icon('todo', LucideIcons.squareCheck, l.checklist, () => toggleTodo(editor)),
+              icon('frame', LucideIcons.square, l.frame, () => toggleFrame(editor)),
               PopupMenuButton<String>(
                 key: const Key('effect'),
                 tooltip: l.effect,
-                icon: const Icon(Icons.auto_awesome_outlined),
+                icon: const Icon(LucideIcons.sparkles),
                 itemBuilder: (_) => [
                   PopupMenuItem(value: 'shadow', child: Text(l.effectShadow)),
                   PopupMenuItem(value: 'glow', child: Text(l.effectGlow)),
@@ -160,8 +161,8 @@ class TextPalette extends StatelessWidget {
                 onSelected: (e) => setEffect(editor, e),
               ),
               sep(),
-              icon('undo', Icons.undo, l.undo, editor.undo),
-              icon('redo', Icons.redo, l.redo, editor.redo),
+              icon('undo', LucideIcons.undo2, l.undo, editor.undo),
+              icon('redo', LucideIcons.redo2, l.redo, editor.redo),
             ],
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -40,12 +41,12 @@ Future<String?> _pickImage(BuildContext context) async {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(LucideIcons.images),
               title: Text(l.photoGallery),
               onTap: () => Navigator.pop(sheet, ImageSource.gallery),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_camera_outlined),
+              leading: const Icon(LucideIcons.camera),
               title: Text(l.photoCamera),
               onTap: () => Navigator.pop(sheet, ImageSource.camera),
             ),
@@ -211,13 +212,13 @@ class InsertPalette extends ConsumerWidget {
             for (final s in speakers)
               ListTile(
                 key: Key('speaker-${s.id}'),
-                leading: const Icon(Icons.mic_none),
+                leading: const Icon(LucideIcons.mic),
                 title: Text(s.name),
                 onTap: () => Navigator.pop(sheet, (s.id, s.name)),
               ),
             ListTile(
               key: const Key('speakerNew'),
-              leading: const Icon(Icons.add),
+              leading: const Icon(LucideIcons.plus),
               title: Text(l.newSpeaker),
               onTap: () async {
                 final c = TextEditingController();
@@ -305,12 +306,12 @@ class InsertPalette extends ConsumerWidget {
         child: Row(
           children: [
             ..._itemActions(context, ref),
-            button('insert-photo', Icons.add_photo_alternate_outlined, l.insertPhoto, () => _photo(context, ref)),
-            button('insert-sticker', Icons.emoji_symbols_outlined, l.insertSticker, () async {
+            button('insert-photo', LucideIcons.imagePlus, l.insertPhoto, () => _photo(context, ref)),
+            button('insert-sticker', LucideIcons.sticker, l.insertSticker, () async {
               final id = await pickSticker(context);
               if (id != null) _place(PageItemKind.sticker, id, const Size(96, 96));
             }),
-            button('insert-box', Icons.crop_square, l.insertBox, () {
+            button('insert-box', LucideIcons.square, l.insertBox, () {
               final p = _paragraph('', {'sdFrame': true});
               _insertBlocks([p], caretIn: p);
             }),
@@ -331,11 +332,11 @@ class InsertPalette extends ConsumerWidget {
                     child: SizedBox(width: 160, child: SeparatorPreview(style: s)),
                   ),
               ],
-              child: IgnorePointer(child: button('insert-separator', Icons.horizontal_rule, l.insertSeparator, () {})),
+              child: IgnorePointer(child: button('insert-separator', LucideIcons.minus, l.insertSeparator, () {})),
             ),
-            button('insert-verse', Icons.menu_book_outlined, l.insertVerse, () => _verse(context)),
-            button('insert-speaker', Icons.mic_none, l.insertSpeaker, () => _speaker(context, ref)),
-            button('insert-link', Icons.link, l.insertLink, () => _link(context, ref)),
+            button('insert-verse', LucideIcons.bookOpenText, l.insertVerse, () => _verse(context)),
+            button('insert-speaker', LucideIcons.mic, l.insertSpeaker, () => _speaker(context, ref)),
+            button('insert-link', LucideIcons.link, l.insertLink, () => _link(context, ref)),
           ],
         ),
       ),
@@ -353,14 +354,14 @@ class InsertPalette extends ConsumerWidget {
       IconButton(
         key: const Key('itemDelete'),
         tooltip: l.itemDelete,
-        icon: const Icon(Icons.delete_outline),
+        icon: const Icon(LucideIcons.trash2),
         onPressed: () => ink.removeItem(item.id),
       ),
       if (image && store.fileFor(item.ref).existsSync()) ...[
         IconButton(
           key: const Key('itemCrop'),
           tooltip: l.itemCrop,
-          icon: const Icon(Icons.crop),
+          icon: const Icon(LucideIcons.crop),
           onPressed: () async {
             // Whole image's aspect, from the displayed part and the crop.
             final aspect = (item.rect.width / item.crop.width) / (item.rect.height / item.crop.height);

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,7 +51,7 @@ class LibrarySidebar extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
           children: [
             const Padding(padding: EdgeInsets.fromLTRB(10, 0, 10, 8), child: _Wordmark()),
-            item(l.allNotes, null, filter.isEmpty, () => pick(const NoteFilter(), null), icon: Icons.notes),
+            item(l.allNotes, null, filter.isEmpty, () => pick(const NoteFilter(), null), icon: LucideIcons.notebookText),
             if (cats.isNotEmpty) ...[
               _Header(l.categories),
               ...tree(cats, filter.categoryId, (id) => NoteFilter(categoryId: id)),
@@ -84,14 +85,14 @@ class LibrarySidebar extends ConsumerWidget {
                 marks.map((m) => m.noteId).toSet().length,
                 filter.bookmarkedOnly,
                 () => pick(const NoteFilter(bookmarkedOnly: true), l.bookmarks),
-                icon: Icons.bookmark_outline,
+                icon: LucideIcons.bookmark,
               ),
             ],
             const Divider(height: 32),
             item(l.trash, null, false, () {
               if (inDrawer) Navigator.of(context).pop();
               context.push('/trash');
-            }, icon: Icons.delete_outline),
+            }, icon: LucideIcons.trash2),
           ],
         ),
       ),

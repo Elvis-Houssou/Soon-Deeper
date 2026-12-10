@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
@@ -402,7 +403,7 @@ class InkCanvasState extends State<InkCanvas> {
                             width: 28,
                             height: 28,
                             decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-                            child: const Icon(Icons.open_in_full, size: 16, color: Colors.white),
+                            child: const Icon(LucideIcons.maximize2, size: 16, color: Colors.white),
                           ),
                         ),
                       ),

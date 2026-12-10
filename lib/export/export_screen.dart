@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/rendering.dart';
@@ -132,7 +133,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
             FilledButton.icon(
               key: const Key('exportStart'),
               onPressed: _busy ? null : _export,
-              icon: const Icon(Icons.picture_as_pdf_outlined),
+              icon: const Icon(LucideIcons.fileDown),
               label: Text(l.exportStart),
             ),
             if (_busy) ...[

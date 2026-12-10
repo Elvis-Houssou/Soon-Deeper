@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -139,7 +140,7 @@ class _StyleCreatorScreenState extends ConsumerState<StyleCreatorScreen> {
             IconButton(
               key: const Key('color-custom'),
               tooltip: l.colorCustom,
-              icon: const Icon(Icons.colorize),
+              icon: const Icon(LucideIcons.pipette),
               onPressed: () async {
                 var picked = s.color;
                 final ok = await ColorPicker(
@@ -210,7 +211,7 @@ class _StyleCreatorScreenState extends ConsumerState<StyleCreatorScreen> {
         FilledButton.icon(
           key: const Key('saveStyle'),
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-          icon: const Icon(Icons.save_outlined),
+          icon: const Icon(LucideIcons.save),
           label: Text(l.save),
           onPressed: _save,
         ),
@@ -279,7 +280,7 @@ class VerseStylesScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('newStyle'),
         onPressed: () => context.push('/styles/new'),
-        icon: const Icon(Icons.add),
+        icon: const Icon(LucideIcons.plus),
         label: Text(l.newStyle),
       ),
       body: ListView(
@@ -317,13 +318,13 @@ class VerseStylesScreen extends ConsumerWidget {
                   IconButton(
                     key: Key('editStyle-$i'),
                     tooltip: l.edit,
-                    icon: const Icon(Icons.edit_outlined),
+                    icon: const Icon(LucideIcons.penLine),
                     onPressed: () => context.push('/styles/${s.id}'),
                   ),
                   IconButton(
                     key: Key('deleteStyle-$i'),
                     tooltip: l.delete,
-                    icon: const Icon(Icons.delete_outline),
+                    icon: const Icon(LucideIcons.trash2),
                     onPressed: () async {
                       final ok = await showDialog<bool>(
                         context: context,

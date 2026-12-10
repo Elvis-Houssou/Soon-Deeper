@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -113,7 +114,7 @@ class _NoteMetadataSheetState extends ConsumerState<NoteMetadataSheet> {
                   ),
                   IconButton(
                     tooltip: l.newCategory,
-                    icon: const Icon(Icons.create_new_folder_outlined),
+                    icon: const Icon(LucideIcons.folderPlus),
                     onPressed: () async {
                       final name = await _askName(l.newCategory);
                       if (name == null) return;
@@ -143,7 +144,7 @@ class _NoteMetadataSheetState extends ConsumerState<NoteMetadataSheet> {
                       },
                     ),
                   ActionChip(
-                    avatar: const Icon(Icons.add, size: 16),
+                    avatar: const Icon(LucideIcons.plus, size: 16),
                     label: Text(l.newTheme),
                     onPressed: () async {
                       final name = await _askName(l.newTheme);
@@ -174,7 +175,7 @@ class _NoteMetadataSheetState extends ConsumerState<NoteMetadataSheet> {
                       },
                     ),
                   ActionChip(
-                    avatar: const Icon(Icons.add, size: 16),
+                    avatar: const Icon(LucideIcons.plus, size: 16),
                     label: Text(l.newSpeaker),
                     onPressed: () async {
                       final name = await _askName(l.newSpeaker);

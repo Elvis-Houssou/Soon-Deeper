@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -98,8 +99,8 @@ class PagePalette extends ConsumerWidget {
                       ),
                     ),
                     child: switch (p) {
-                      Paper.photo when note.paperPhoto == null => const Icon(Icons.add_photo_alternate_outlined),
-                      Paper.color when note.paperColor == null => const Icon(Icons.palette_outlined),
+                      Paper.photo when note.paperPhoto == null => const Icon(LucideIcons.imagePlus),
+                      Paper.color when note.paperColor == null => const Icon(LucideIcons.palette),
                       _ => PaperBackground(
                         paper: p,
                         color: note.paperColor,

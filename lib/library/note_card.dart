@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,7 +56,7 @@ class NoteCard extends StatelessWidget {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  if (note.bookmarked) Icon(Icons.bookmark, size: 14, color: theme.colorScheme.primary),
+                  if (note.bookmarked) Icon(LucideIcons.bookmark, size: 14, color: theme.colorScheme.primary),
                   Text(
                     MaterialLocalizations.of(context).formatMediumDate(note.updatedAt),
                     style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),

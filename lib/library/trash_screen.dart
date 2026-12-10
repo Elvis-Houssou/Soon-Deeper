@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,12 +57,12 @@ class TrashScreen extends ConsumerWidget {
                       children: [
                         IconButton(
                           tooltip: l.restore,
-                          icon: const Icon(Icons.restore),
+                          icon: const Icon(LucideIcons.archiveRestore),
                           onPressed: () => repo.restoreNote(n.id),
                         ),
                         IconButton(
                           tooltip: l.deleteForever,
-                          icon: const Icon(Icons.delete_forever_outlined),
+                          icon: const Icon(LucideIcons.trash),
                           onPressed: () => confirmDelete(n),
                         ),
                       ],

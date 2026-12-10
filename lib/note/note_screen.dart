@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
@@ -310,12 +311,12 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
             IconButton(
               key: const Key('verseStyleButton'),
               tooltip: l.verseStyle,
-              icon: const Icon(Icons.palette_outlined),
+              icon: const Icon(LucideIcons.palette),
               onPressed: _openVersePanel,
             ),
           IconButton(
             tooltip: l.bookmark,
-            icon: Icon(noteMarks.isEmpty ? Icons.bookmark_outline : Icons.bookmark),
+            icon: Icon(LucideIcons.bookmark, color: noteMarks.isEmpty ? null : SdColors.coral),
             onPressed: () async {
               final repo = ref.read(bookmarkRepositoryProvider);
               if (noteMarks.isEmpty) {
@@ -327,7 +328,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
               }
             },
           ),
-          IconButton(tooltip: l.info, icon: const Icon(Icons.info_outline), onPressed: _openInfo),
+          IconButton(tooltip: l.info, icon: const Icon(LucideIcons.info), onPressed: _openInfo),
           PopupMenuButton<void>(
             itemBuilder: (_) => [
               PopupMenuItem(
@@ -368,24 +369,24 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                         segments: [
                           ButtonSegment(
                             value: NoteMode.text,
-                            icon: const Icon(Icons.text_fields, key: Key('mode-text')),
+                            icon: const Icon(LucideIcons.type, key: Key('mode-text')),
                             tooltip: l.modeText,
                           ),
                           ButtonSegment(
                             value: NoteMode.stylus,
-                            icon: const Icon(Icons.draw_outlined, key: Key('mode-stylus')),
+                            icon: const Icon(LucideIcons.penLine, key: Key('mode-stylus')),
                             enabled: !_inkLocked,
                             tooltip: _inkLocked ? l.inkNewerVersion : l.modeStylus,
                           ),
                           ButtonSegment(
                             value: NoteMode.insert,
-                            icon: const Icon(Icons.add_box_outlined, key: Key('mode-insert')),
+                            icon: const Icon(LucideIcons.squarePlus, key: Key('mode-insert')),
                             enabled: !_inkLocked,
                             tooltip: _inkLocked ? l.inkNewerVersion : l.modeInsert,
                           ),
                           ButtonSegment(
                             value: NoteMode.page,
-                            icon: const Icon(Icons.wallpaper, key: Key('mode-page')),
+                            icon: const Icon(LucideIcons.wallpaper, key: Key('mode-page')),
                             tooltip: l.modePage,
                           ),
                         ],
@@ -546,7 +547,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                   final found = n != null && !n.trashed;
                                                   return ActionChip(
                                                     key: const Key('openLink'),
-                                                    avatar: const Icon(Icons.link, size: 18),
+                                                    avatar: const Icon(LucideIcons.link, size: 18),
                                                     label: Text(
                                                       !snap.hasData && snap.connectionState != ConnectionState.done
                                                           ? '…'
