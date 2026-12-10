@@ -2,6 +2,11 @@ import 'dart:io';
 
 import 'package:uuid/uuid.dart';
 
+final _refPattern = RegExp(r'^[A-Za-z0-9-]{1,64}(\.[a-z0-9]{1,5})?$');
+
+/// A store file name: anything else (paths, `..`) never reaches the disk.
+bool isValidImageRef(String ref) => _refPattern.hasMatch(ref);
+
 /// Image files of the notes, kept in the app's folder and named by uuid.
 class ImageStore {
   ImageStore(this.root);
@@ -20,7 +25,21 @@ class ImageStore {
     return ref;
   }
 
-  File fileFor(String ref) => File('${_dir.path}/$ref');
+  File fileFor(String ref) => File('${_dir.path}/${isValidImageRef(ref) ? ref : '_invalid_'}');
+
+  Future<void> writeFile(String ref, List<int> bytes) async {
+    if (!isValidImageRef(ref)) throw ArgumentError.value(ref, 'ref');
+    await _dir.create(recursive: true);
+    await fileFor(ref).writeAsBytes(bytes, flush: true);
+  }
+
+  Future<List<String>> listRefs() async {
+    if (!await _dir.exists()) return [];
+    return [
+      await for (final f in _dir.list())
+        if (f is File && isValidImageRef(f.uri.pathSegments.last)) f.uri.pathSegments.last,
+    ]..sort();
+  }
 
   /// Deletes files no note refers to (trash included); returns how many.
   Future<int> collectGarbage(Set<String> referenced) async {

@@ -19,4 +19,14 @@ void main() {
     expect(store.fileFor(ref).existsSync(), isFalse);
     expect(await ImageStore(Directory('${tmp.path}/vide')).collectGarbage({}), 0);
   });
+
+  test('ref invalide jamais sur le disque', () async {
+    final tmp = await Directory.systemTemp.createTemp('sd_img');
+    addTearDown(() => tmp.delete(recursive: true));
+    final store = ImageStore(Directory('${tmp.path}/root'));
+    expect(store.fileFor('../x').path, endsWith('_invalid_'));
+    expect(store.fileFor('a/b.png').path, endsWith('_invalid_'));
+    expect(isValidImageRef('3f2a-b.png'), isTrue);
+    await expectLater(store.writeFile('..\\x', [1]), throwsArgumentError);
+  });
 }
