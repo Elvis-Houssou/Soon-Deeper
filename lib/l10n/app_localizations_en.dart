@@ -366,4 +366,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeStylus => 'Stylus';
+
+  @override
+  String get toolFountain => 'Fountain pen';
+
+  @override
+  String get toolPen => 'Pen';
+
+  @override
+  String get toolPencil => 'Pencil';
+
+  @override
+  String get toolBrush => 'Brush';
+
+  @override
+  String get toolHighlighter => 'Highlighter';
+
+  @override
+  String get toolEraser => 'Eraser';
+
+  @override
+  String get toolLasso => 'Lasso';
+
+  @override
+  String get toolShape => 'Shapes';
+
+  @override
+  String get toolRuler => 'Ruler';
+
+  @override
+  String get inkWidth => 'Thickness';
+
+  @override
+  String get inkOpacity => 'Opacity';
+
+  @override
+  String get pinTool => 'Pin tool';
+
+  @override
+  String get unpinTool => 'Remove from favorites';
+
+  @override
+  String get deleteSelection => 'Delete selection';
 }

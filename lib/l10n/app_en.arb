@@ -143,5 +143,19 @@
   "edit": "Edit",
   "sampleVerse": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
   "modeText": "Text",
-  "modeStylus": "Stylus"
+  "modeStylus": "Stylus",
+  "toolFountain": "Fountain pen",
+  "toolPen": "Pen",
+  "toolPencil": "Pencil",
+  "toolBrush": "Brush",
+  "toolHighlighter": "Highlighter",
+  "toolEraser": "Eraser",
+  "toolLasso": "Lasso",
+  "toolShape": "Shapes",
+  "toolRuler": "Ruler",
+  "inkWidth": "Thickness",
+  "inkOpacity": "Opacity",
+  "pinTool": "Pin tool",
+  "unpinTool": "Remove from favorites",
+  "deleteSelection": "Delete selection"
 }

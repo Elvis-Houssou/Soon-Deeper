@@ -143,5 +143,19 @@
   "edit": "Modifier",
   "sampleVerse": "Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.",
   "modeText": "Texte",
-  "modeStylus": "Stylet"
+  "modeStylus": "Stylet",
+  "toolFountain": "Plume",
+  "toolPen": "Stylo",
+  "toolPencil": "Crayon",
+  "toolBrush": "Pinceau",
+  "toolHighlighter": "Surligneur",
+  "toolEraser": "Gomme",
+  "toolLasso": "Lasso",
+  "toolShape": "Formes",
+  "toolRuler": "Règle",
+  "inkWidth": "Épaisseur",
+  "inkOpacity": "Opacité",
+  "pinTool": "Épingler l'outil",
+  "unpinTool": "Retirer des favoris",
+  "deleteSelection": "Supprimer la sélection"
 }

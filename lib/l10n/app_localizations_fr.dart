@@ -369,4 +369,46 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modeStylus => 'Stylet';
+
+  @override
+  String get toolFountain => 'Plume';
+
+  @override
+  String get toolPen => 'Stylo';
+
+  @override
+  String get toolPencil => 'Crayon';
+
+  @override
+  String get toolBrush => 'Pinceau';
+
+  @override
+  String get toolHighlighter => 'Surligneur';
+
+  @override
+  String get toolEraser => 'Gomme';
+
+  @override
+  String get toolLasso => 'Lasso';
+
+  @override
+  String get toolShape => 'Formes';
+
+  @override
+  String get toolRuler => 'Règle';
+
+  @override
+  String get inkWidth => 'Épaisseur';
+
+  @override
+  String get inkOpacity => 'Opacité';
+
+  @override
+  String get pinTool => 'Épingler l\'outil';
+
+  @override
+  String get unpinTool => 'Retirer des favoris';
+
+  @override
+  String get deleteSelection => 'Supprimer la sélection';
 }

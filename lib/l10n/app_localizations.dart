@@ -790,6 +790,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stylus'**
   String get modeStylus;
+
+  /// No description provided for @toolFountain.
+  ///
+  /// In en, this message translates to:
+  /// **'Fountain pen'**
+  String get toolFountain;
+
+  /// No description provided for @toolPen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pen'**
+  String get toolPen;
+
+  /// No description provided for @toolPencil.
+  ///
+  /// In en, this message translates to:
+  /// **'Pencil'**
+  String get toolPencil;
+
+  /// No description provided for @toolBrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get toolBrush;
+
+  /// No description provided for @toolHighlighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlighter'**
+  String get toolHighlighter;
+
+  /// No description provided for @toolEraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get toolEraser;
+
+  /// No description provided for @toolLasso.
+  ///
+  /// In en, this message translates to:
+  /// **'Lasso'**
+  String get toolLasso;
+
+  /// No description provided for @toolShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes'**
+  String get toolShape;
+
+  /// No description provided for @toolRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruler'**
+  String get toolRuler;
+
+  /// No description provided for @inkWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Thickness'**
+  String get inkWidth;
+
+  /// No description provided for @inkOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity'**
+  String get inkOpacity;
+
+  /// No description provided for @pinTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin tool'**
+  String get pinTool;
+
+  /// No description provided for @unpinTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get unpinTool;
+
+  /// No description provided for @deleteSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete selection'**
+  String get deleteSelection;
 }
 
 class _AppLocalizationsDelegate

@@ -21,6 +21,9 @@ import '../editor/verse_block.dart';
 import '../ink/ink_canvas.dart';
 import '../ink/ink_controller.dart';
 import '../ink/ink_model.dart';
+import '../ink/ink_settings.dart';
+import '../ink/ruler.dart';
+import '../ink/stylus_palette.dart';
 import '../l10n/app_localizations.dart';
 import '../library/library_controller.dart';
 import '../verses/verse_parser.dart';
@@ -59,6 +62,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   NoteMode _mode = NoteMode.text;
   double _bottomPad = 120;
   double _bodyWidth = 1;
+  Ruler? _ruler;
 
   /// Once the note has had ink, an empty layer is saved as '' (cleared).
   bool _hadInk = false;
@@ -256,6 +260,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     final customStyles = ref.watch(customVerseStylesProvider).value ?? const <VerseStyle>[];
     final defaultStyle = ref.watch(settingsProvider.select((s) => s.defaultVerseStyleId));
     VerseStyle styleFor(String? id) => resolveVerseStyle(id, customStyles, defaultStyle);
+    final inkSettings = ref.watch(inkSettingsProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -325,7 +330,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                     Expanded(
                       child: _mode == NoteMode.text
                           ? TextPalette(editor: _ed!, customStyles: customStyles)
-                          : const SizedBox(height: 56),
+                          : StylusPalette(ink: _ink!),
                     ),
                   ],
                 ),
@@ -407,7 +412,11 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                   key: _canvasKey,
                                                   controller: _ink!,
                                                   scroll: _scroll,
-                                                  pen: defaultPens[InkTool.fountain]!,
+                                                  pen: inkSettings.current,
+                                                  ruler: inkSettings.rulerOn
+                                                      ? (_ruler ??= Ruler(center: Offset(_bodyWidth / 2, 220)))
+                                                      : null,
+                                                  onRulerChanged: (r) => setState(() => _ruler = r),
                                                   active: _mode == NoteMode.stylus,
                                                 ),
                                               ),
