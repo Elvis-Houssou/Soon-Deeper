@@ -104,6 +104,50 @@ class _ElementPanelState extends ConsumerState<ElementPanel> {
                   ),
               ],
             ),
+            const SizedBox(height: 18),
+            Text(l.verseSizePlace.toUpperCase(), style: heading),
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Text(l.verseTextSize, style: theme.textTheme.bodySmall),
+                Expanded(
+                  child: Slider(
+                    key: const Key('verseScale'),
+                    min: .7,
+                    max: 1.6,
+                    divisions: 9,
+                    value: ((node.getMetadataValue('verseScale') as num?)?.toDouble() ?? 1).clamp(.7, 1.6),
+                    label: '${(((node.getMetadataValue('verseScale') as num?) ?? 1) * 100).round()} %',
+                    onChanged: (v) => setVerseLayout(widget.editor, widget.nodeId, scale: v),
+                  ),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final (w, label) in [(.5, '½'), (.75, '¾'), (1.0, l.verseWidthFull)])
+                  ChoiceChip(
+                    key: Key('verseWidth-${(w * 100).round()}'),
+                    label: Text(label),
+                    selected: ((node.getMetadataValue('verseWidth') as num?) ?? 1) == w,
+                    onSelected: (_) => setVerseLayout(widget.editor, widget.nodeId, width: w),
+                  ),
+                const SizedBox(width: 8),
+                for (final (a, icon) in [
+                  ('start', LucideIcons.alignLeft),
+                  ('center', LucideIcons.alignCenter),
+                  ('end', LucideIcons.alignRight),
+                ])
+                  ChoiceChip(
+                    key: Key('verseAlign-$a'),
+                    label: Icon(icon, size: 18),
+                    selected: (node.getMetadataValue('verseAlign') ?? 'start') == a,
+                    onSelected: (_) => setVerseLayout(widget.editor, widget.nodeId, align: a),
+                  ),
+              ],
+            ),
             const SizedBox(height: 16),
             action(
               'applyToAll',

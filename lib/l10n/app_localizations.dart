@@ -1306,6 +1306,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pattern'**
   String get secPattern;
+
+  /// No description provided for @verseSizePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Size and place'**
+  String get verseSizePlace;
+
+  /// No description provided for @verseTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get verseTextSize;
+
+  /// No description provided for @verseWidthFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get verseWidthFull;
+
+  /// No description provided for @verseFloat.
+  ///
+  /// In en, this message translates to:
+  /// **'Place freely on the page'**
+  String get verseFloat;
+
+  /// No description provided for @verseInline.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back in the text'**
+  String get verseInline;
+
+  /// No description provided for @verseItemEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the verse'**
+  String get verseItemEdit;
+
+  /// No description provided for @verseText.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse text'**
+  String get verseText;
 }
 
 class _AppLocalizationsDelegate

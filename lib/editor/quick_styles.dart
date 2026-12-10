@@ -86,6 +86,26 @@ void setVerseStyle(Editor ed, String nodeId, String? styleId) {
   ]);
 }
 
+/// Size of a verse's text ([scale], 1 = normal), its width as a share of the page ([width]) and where it sits
+/// ([align]: 'start', 'center' or 'end'). Null leaves a value as it is.
+void setVerseLayout(Editor ed, String nodeId, {double? scale, double? width, String? align}) {
+  final n = ed.context.document.getNodeById(nodeId);
+  if (n is! ParagraphNode || !_isVerse(n)) return;
+  ed.execute([
+    ReplaceNodeRequest(
+      existingNodeId: nodeId,
+      newNode: n.copyParagraphWith(
+        metadata: {
+          ...n.metadata,
+          'verseScale': ?scale,
+          'verseWidth': ?width,
+          'verseAlign': ?align,
+        },
+      ),
+    ),
+  ]);
+}
+
 /// Gives every verse block of the note the style [styleId], in one edit.
 void applyVerseStyleToAll(Editor ed, String? styleId) => ed.execute([
   for (final n in ed.context.document)

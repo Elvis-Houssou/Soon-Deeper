@@ -32,6 +32,9 @@ class VerseComponentBuilder implements ComponentBuilder {
       selectionColor: const Color(0x00000000),
       style: styleFor(node.getMetadataValue('styleId') as String?),
       refLabel: ref == null ? (node.getMetadataValue('refText') as String? ?? '') : formatVerseRef(ref, languageCode),
+      scale: (node.getMetadataValue('verseScale') as num?)?.toDouble() ?? 1,
+      width: (node.getMetadataValue('verseWidth') as num?)?.toDouble() ?? 1,
+      align: node.getMetadataValue('verseAlign') as String? ?? 'start',
     );
   }
 
@@ -49,10 +52,17 @@ class VerseComponentViewModel extends ParagraphComponentViewModel {
     super.opacity,
     required this.style,
     required this.refLabel,
+    this.scale = 1,
+    this.width = 1,
+    this.align = 'start',
   }) : super(blockType: verseAttribution);
 
   VerseStyle style;
   String refLabel;
+
+  /// Text size (1 = normal), share of the page width, and 'start' | 'center' | 'end'.
+  double scale, width;
+  String align;
 
   @override
   VerseComponentViewModel copy() => internalCopy(
@@ -64,15 +74,24 @@ class VerseComponentViewModel extends ParagraphComponentViewModel {
       opacity: opacity,
       style: style,
       refLabel: refLabel,
+      scale: scale,
+      width: width,
+      align: align,
     ),
   ) as VerseComponentViewModel;
 
   @override
   bool operator ==(Object other) =>
-      super == other && other is VerseComponentViewModel && identical(style, other.style) && refLabel == other.refLabel;
+      super == other &&
+      other is VerseComponentViewModel &&
+      identical(style, other.style) &&
+      refLabel == other.refLabel &&
+      scale == other.scale &&
+      width == other.width &&
+      align == other.align;
 
   @override
-  int get hashCode => Object.hash(super.hashCode, style, refLabel);
+  int get hashCode => Object.hash(super.hashCode, style, refLabel, scale, width, align);
 }
 
 class VerseComponent extends StatefulWidget {
@@ -93,6 +112,20 @@ class _VerseComponentState extends State<VerseComponent>
 
   @override
   TextComposable get childTextComposable => childDocumentComponentKey.currentState as TextComposable;
+
+  /// A tap anywhere in the verse (frame, reference, margins) lands in its text: nearest line, else its end.
+  @override
+  NodePosition? getPositionAtOffset(Offset localOffset) {
+    final box = _textKey.currentContext?.findRenderObject() as RenderBox?;
+    final me = context.findRenderObject() as RenderBox?;
+    if (box == null || me == null) return super.getPositionAtOffset(localOffset);
+    final r = box.localToGlobal(Offset.zero, ancestor: me) & box.size;
+    final clamped = Offset(
+      localOffset.dx.clamp(r.left + 1, r.right - 1),
+      localOffset.dy.clamp(r.top + 1, r.bottom - 1),
+    );
+    return super.getPositionAtOffset(clamped) ?? getEndPosition();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -118,14 +151,31 @@ class _VerseComponentState extends State<VerseComponent>
     // shape in both modes so the text layout is never rebuilt from scratch.
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Stack(
-        children: [
-          Opacity(opacity: selected ? 1 : 0, child: editing),
-          if (!selected)
-            IgnorePointer(
-              child: VerseView(style: vm.style, refLabel: vm.refLabel, text: vm.text.toPlainText()),
+      child: Align(
+        alignment: switch (vm.align) {
+          'center' => Alignment.center,
+          'end' => Alignment.centerRight,
+          _ => Alignment.centerLeft,
+        },
+        child: FractionallySizedBox(
+          key: Key('verseBox-${vm.nodeId}'),
+          widthFactor: vm.width.clamp(.3, 1),
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(vm.scale.clamp(.5, 2))),
+            child: Stack(
+              children: [
+                // Taps go to the editor, which places the caret through getPositionAtOffset.
+                IgnorePointer(
+                  child: Opacity(opacity: selected ? 1 : 0, child: editing),
+                ),
+                if (!selected)
+                  IgnorePointer(
+                    child: VerseView(style: vm.style, refLabel: vm.refLabel, text: vm.text.toPlainText()),
+                  ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
     );
   }

@@ -249,5 +249,12 @@
   "secRuler": "Règle et favoris",
   "secSelection": "Sélection",
   "secBackground": "Fond",
-  "secPattern": "Motif"
+  "secPattern": "Motif",
+  "verseSizePlace": "Taille et place",
+  "verseTextSize": "Taille du texte",
+  "verseWidthFull": "Pleine",
+  "verseFloat": "Placer librement sur la page",
+  "verseInline": "Remettre dans le texte",
+  "verseItemEdit": "Modifier le verset",
+  "verseText": "Texte du verset"
 }

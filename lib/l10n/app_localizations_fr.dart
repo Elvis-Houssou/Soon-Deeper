@@ -656,4 +656,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get secPattern => 'Motif';
+
+  @override
+  String get verseSizePlace => 'Taille et place';
+
+  @override
+  String get verseTextSize => 'Taille du texte';
+
+  @override
+  String get verseWidthFull => 'Pleine';
+
+  @override
+  String get verseFloat => 'Placer librement sur la page';
+
+  @override
+  String get verseInline => 'Remettre dans le texte';
+
+  @override
+  String get verseItemEdit => 'Modifier le verset';
+
+  @override
+  String get verseText => 'Texte du verset';
 }

@@ -360,13 +360,6 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                 style: TextStyle(fontSize: 13, color: outer.colorScheme.onSurfaceVariant),
               ),
         actions: [
-          if (_verseNodeId != null && !wide)
-            IconButton(
-              key: const Key('verseStyleButton'),
-              tooltip: l.verseStyle,
-              icon: const Icon(LucideIcons.palette),
-              onPressed: _openVersePanel,
-            ),
           IconButton(
             tooltip: l.bookmark,
             icon: Icon(LucideIcons.bookmark, color: noteMarks.isEmpty ? null : SdColors.coral)
@@ -640,6 +633,21 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                     ),
                   ),
                 ),
+                // Phone: the caret is in a verse — its style and size panel is one tap away.
+                if (_verseNodeId != null && !wide && !_sheetOpen)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 90 + MediaQuery.paddingOf(context).bottom,
+                    child: Center(
+                      child: FilledButton.tonalIcon(
+                        key: const Key('verseStyleButton'),
+                        icon: const Icon(LucideIcons.palette, size: 18),
+                        label: Text(l.verseStyle),
+                        onPressed: _openVersePanel,
+                      ),
+                    ),
+                  ),
                 Positioned(
                   left: 0,
                   right: 0,

@@ -633,4 +633,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get secPattern => 'Pattern';
+
+  @override
+  String get verseSizePlace => 'Size and place';
+
+  @override
+  String get verseTextSize => 'Text size';
+
+  @override
+  String get verseWidthFull => 'Full';
+
+  @override
+  String get verseFloat => 'Place freely on the page';
+
+  @override
+  String get verseInline => 'Put back in the text';
+
+  @override
+  String get verseItemEdit => 'Edit the verse';
+
+  @override
+  String get verseText => 'Verse text';
 }

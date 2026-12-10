@@ -250,5 +250,12 @@
   "secRuler": "Ruler and favorites",
   "secSelection": "Selection",
   "secBackground": "Background",
-  "secPattern": "Pattern"
+  "secPattern": "Pattern",
+  "verseSizePlace": "Size and place",
+  "verseTextSize": "Text size",
+  "verseWidthFull": "Full",
+  "verseFloat": "Place freely on the page",
+  "verseInline": "Put back in the text",
+  "verseItemEdit": "Edit the verse",
+  "verseText": "Verse text"
 }
