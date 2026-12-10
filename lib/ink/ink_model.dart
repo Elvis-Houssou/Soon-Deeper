@@ -54,7 +54,10 @@ class InkStroke {
     shape: shape,
   );
 
-  Rect get bounds {
+  Rect get bounds => _bounds[this] ??= _computeBounds();
+  static final _bounds = Expando<Rect>();
+
+  Rect _computeBounds() {
     if (points.isEmpty) return Rect.zero;
     var l = points.first.x, t = points.first.y, r = l, b = t;
     for (final p in points) {
@@ -128,6 +131,17 @@ String? inkToJson(InkLayer layer) {
 }
 
 /// Reads ink JSON; anything unreadable or of another version gives an empty layer.
+/// False when stored ink exists but cannot be read (damaged, or written by a
+/// newer version): the note must then never overwrite it.
+bool inkReadable(String? json) {
+  if (json == null || json.isEmpty) return true;
+  try {
+    return (jsonDecode(json) as Map<String, dynamic>)['v'] == 1;
+  } catch (_) {
+    return false;
+  }
+}
+
 InkLayer inkFromJson(String? json) {
   if (json == null || json.isEmpty) return const InkLayer();
   try {
@@ -135,23 +149,26 @@ InkLayer inkFromJson(String? json) {
     if (j['v'] != 1) return const InkLayer();
     final strokes = <InkStroke>[];
     for (final s in (j['strokes'] as List? ?? const [])) {
-      final m = s as Map<String, dynamic>;
-      final pts = (m['pts'] as List).cast<num>();
-      strokes.add(
-        InkStroke(
-          id: m['id'] as String,
-          tool: InkTool.values.byName(m['t'] as String),
-          color: Color(int.parse(m['c'] as String, radix: 16)),
-          width: (m['w'] as num).toDouble(),
-          opacity: (m['o'] as num).toDouble(),
-          realPressure: m['rp'] == true,
-          shape: m['s'] == null ? null : ShapeKind.values.byName(m['s'] as String),
-          points: [
-            for (var i = 0; i + 2 < pts.length; i += 3)
-              InkPoint(pts[i].toDouble(), pts[i + 1].toDouble(), pts[i + 2].toDouble()),
-          ],
-        ),
-      );
+      // One damaged stroke is skipped, not the whole drawing.
+      try {
+        final m = s as Map<String, dynamic>;
+        final pts = (m['pts'] as List).cast<num>();
+        strokes.add(
+          InkStroke(
+            id: m['id'] as String,
+            tool: InkTool.values.byName(m['t'] as String),
+            color: Color(int.parse(m['c'] as String, radix: 16)),
+            width: (m['w'] as num).toDouble(),
+            opacity: (m['o'] as num).toDouble(),
+            realPressure: m['rp'] == true,
+            shape: m['s'] == null ? null : ShapeKind.values.byName(m['s'] as String),
+            points: [
+              for (var i = 0; i + 2 < pts.length; i += 3)
+                InkPoint(pts[i].toDouble(), pts[i + 1].toDouble(), pts[i + 2].toDouble()),
+            ],
+          ),
+        );
+      } catch (_) {}
     }
     return InkLayer(strokes: strokes, frameWidth: (j['fw'] as num?)?.toDouble());
   } catch (_) {

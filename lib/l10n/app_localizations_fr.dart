@@ -411,4 +411,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteSelection => 'Supprimer la sélection';
+
+  @override
+  String get inkNewerVersion =>
+      'Dessin créé par une version plus récente de l\'appli';
 }

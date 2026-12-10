@@ -157,5 +157,6 @@
   "inkOpacity": "Opacité",
   "pinTool": "Épingler l'outil",
   "unpinTool": "Retirer des favoris",
-  "deleteSelection": "Supprimer la sélection"
+  "deleteSelection": "Supprimer la sélection",
+  "inkNewerVersion": "Dessin créé par une version plus récente de l'appli"
 }

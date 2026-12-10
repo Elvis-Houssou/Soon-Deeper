@@ -14,6 +14,20 @@ InkStroke line(List<Offset> pts, {double width = 2}) => InkStroke(
 );
 
 void main() {
+  test('geste annulé : le calque revient tel quel, sans étape', () {
+    final c = InkController();
+    c.addStroke(line([const Offset(0, 0), const Offset(100, 0)]), viewWidth: 800);
+    final before = c.layer;
+    c.beginTransform();
+    c.erase([const Offset(50, 0)], 5);
+    expect(c.layer.strokes, isEmpty);
+    c.cancelTransform();
+    expect(c.layer, same(before));
+    c.undo();
+    expect(c.layer.strokes, isEmpty);
+    expect(c.canUndo, isFalse);
+  });
+
   test('ajouter puis annuler puis rétablir', () {
     final c = InkController();
     c.addStroke(line([Offset.zero, const Offset(10, 0)]), viewWidth: 400);

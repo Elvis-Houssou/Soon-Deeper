@@ -118,7 +118,80 @@ Future<void> extendPage(WidgetTester t) async {
   await t.pumpAndSettle();
 }
 
+Future<void> pickTool(WidgetTester t, String tool) async {
+  await t.ensureVisible(find.byKey(Key('tool-$tool')));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(Key('tool-$tool')));
+  await t.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('gomme interrompue par un deuxième doigt : rien n’est effacé', (t) async {
+    await newNote(t);
+    await stylusMode(t);
+    final r = bodyRect(t);
+    await draw(t, r.topLeft + const Offset(200, 150), r.topLeft + const Offset(400, 150));
+    await pickTool(t, 'eraser');
+    final a = r.topLeft + const Offset(300, 100);
+    ptr(t, 'down', 1, a);
+    ptr(t, 'move', 1, a + const Offset(0, 100), delta: const Offset(0, 100));
+    ptr(t, 'down', 2, a + const Offset(100, 0));
+    ptr(t, 'up', 1, a);
+    ptr(t, 'up', 2, a);
+    await t.pump();
+    expect(inkOf(t).layer.strokes, hasLength(1));
+    expect(inkOf(t).canRedo, isFalse);
+    await unmountApp(t);
+  });
+
+  testWidgets('doigt : la pression n’est pas prise pour une vraie pression', (t) async {
+    await newNote(t);
+    await stylusMode(t);
+    final r = bodyRect(t);
+    await draw(t, r.topLeft + const Offset(200, 150), r.topLeft + const Offset(400, 200), pressures: [0.2, 0.9]);
+    expect(inkOf(t).layer.strokes.single.realPressure, isFalse);
+    await unmountApp(t);
+  });
+
+  testWidgets('note neuve dessinée puis tout annulé : jetée comme vide', (t) async {
+    final app = await newNote(t);
+    await stylusMode(t);
+    final id = noteIdOf(t);
+    final r = bodyRect(t);
+    await draw(t, r.topLeft + const Offset(200, 150), r.topLeft + const Offset(400, 200));
+    await t.ensureVisible(find.byKey(const Key('inkUndo')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('inkUndo')));
+    await t.pump(const Duration(milliseconds: 700));
+    await unmountApp(t); // closes the note: dispose decides trash or keep
+    final n = await t.runAsync(
+      () => containerOf(app).read(noteRepositoryProvider).watchNotes(const NoteFilter()).first,
+    );
+    expect(n!.map((e) => e.id), isNot(contains(id)));
+  });
+
+  testWidgets('dessin d’une version future : mode Stylet bloqué, dessin jamais écrasé', (t) async {
+    size(t, 1280, 900);
+    final app = testApp(locale: const Locale('fr'));
+    const future = '{"v":2,"strokes":[{"nouveau":true}]}';
+    final repo = containerOf(app).read(noteRepositoryProvider);
+    final id = (await t.runAsync(() async {
+      final id = await repo.createNote();
+      await repo.saveContent(id, title: 'Futur', plainText: 'texte', inkJson: future);
+      return id;
+    }))!;
+    await t.pumpWidget(app);
+    await t.pumpAndSettle();
+    await openNote(t, id);
+    await t.tap(find.byKey(const Key('mode-stylus')));
+    await t.pumpAndSettle();
+    expect(t.widget<InkCanvas>(find.byType(InkCanvas)).active, isFalse);
+    await typeInBody(t, 'x');
+    await t.pump(const Duration(milliseconds: 700));
+    await unmountApp(t);
+    expect((await saved(t, app, id)).inkJson, future);
+  });
+
   testWidgets('défilement à deux doigts puis tracé : le dessin repart', (t) async {
     await newNote(t);
     await stylusMode(t);
@@ -307,13 +380,11 @@ void main() {
     final id = noteIdOf(t);
     final r = bodyRect(t);
     await draw(t, r.topLeft + const Offset(200, 150), r.topLeft + const Offset(400, 200));
-    await goTo(t, '/');
-    await t.pump(const Duration(milliseconds: 100));
+    await unmountApp(t);
     final n = await t.runAsync(
       () => containerOf(app).read(noteRepositoryProvider).watchNotes(const NoteFilter()).first,
     );
     expect(n!.map((e) => e.id), contains(id));
-    await unmountApp(t);
   });
 
   testWidgets('annuler suit le mode', (t) async {

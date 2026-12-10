@@ -3,6 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soon_deeper/ink/ink_model.dart';
 
 void main() {
+  test('un trait abîmé est ignoré, les autres restent', () {
+    const json =
+        '{"v":1,"fw":800,"strokes":['
+        '{"id":"a","t":"pen","c":"FF000000","w":2,"o":1,"pts":[0,0,0.5,10,10,0.5]},'
+        '{"id":"b","t":"crayonMagique","c":"FF000000","w":2,"o":1,"pts":[0,0,0.5]},'
+        '{"id":"c","t":"pen","c":"FF000000","w":2,"o":1,"pts":[5,5,0.5,9,9,0.5]}]}';
+    expect(inkFromJson(json).strokes.map((s) => s.id), ['a', 'c']);
+    expect(inkReadable(json), isTrue);
+  });
+
+  test('encre lisible ou non', () {
+    expect(inkReadable(null), isTrue);
+    expect(inkReadable(''), isTrue);
+    expect(inkReadable('{"v":1,"strokes":[]}'), isTrue);
+    expect(inkReadable('{"v":2,"strokes":[]}'), isFalse);
+    expect(inkReadable('pas du json'), isFalse);
+  });
+
   test('aller-retour JSON', () {
     const l = InkLayer(
       frameWidth: 900,

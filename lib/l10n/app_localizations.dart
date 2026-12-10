@@ -874,6 +874,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete selection'**
   String get deleteSelection;
+
+  /// No description provided for @inkNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing made with a newer version of the app'**
+  String get inkNewerVersion;
 }
 
 class _AppLocalizationsDelegate

@@ -59,9 +59,14 @@ class InkController extends ChangeNotifier {
   /// Removes every stroke the eraser path touches (whole strokes, one step).
   void erase(List<Offset> path, double radius) {
     if (path.isEmpty) return;
+    var area = Rect.fromPoints(path.first, path.first);
+    for (final p in path) {
+      area = area.expandToInclude(Rect.fromPoints(p, p));
+    }
     final kept = [
       for (final s in _layer.strokes)
-        if (!_touches(s, path, radius + s.width / 2)) s,
+        // Bounding-box check first: only nearby strokes get the segment test.
+        if (!s.bounds.overlaps(area.inflate(radius + s.width / 2 + 1)) || !_touches(s, path, radius + s.width / 2)) s,
     ];
     if (kept.length != _layer.strokes.length) _commit(_layer.withStrokes(kept));
   }
@@ -131,6 +136,15 @@ class InkController extends ChangeNotifier {
   void _mapSelection(InkStroke Function(InkStroke) f) {
     if (selection.isEmpty) return;
     _commit(_layer.withStrokes([for (final s in _layer.strokes) selection.contains(s.id) ? f(s) : s]));
+  }
+
+  /// Undoes everything since [beginTransform] and leaves no undo step.
+  void cancelTransform() {
+    if (!_inTransform) return;
+    _inTransform = false;
+    _layer = _undo.removeLast();
+    _dropStaleSelection();
+    notifyListeners();
   }
 
   /// Groups the moves/scales of one drag into a single undo step.

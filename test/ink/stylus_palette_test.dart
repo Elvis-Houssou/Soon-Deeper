@@ -56,6 +56,19 @@ Future<void> setSlider(WidgetTester t, String key, double fraction) async {
 }
 
 void main() {
+  testWidgets('règle éteinte puis rallumée : revient au centre', (t) async {
+    await openStylus(t);
+    await tapKey(t, 'tool-ruler');
+    final start = t.widget<InkCanvas>(find.byType(InkCanvas)).ruler!.center;
+    final c = bodyRect(t).topLeft + start;
+    await trace(t, line(c, c + const Offset(0, 150), 6));
+    expect(t.widget<InkCanvas>(find.byType(InkCanvas)).ruler!.center, isNot(start));
+    await tapKey(t, 'tool-ruler');
+    await tapKey(t, 'tool-ruler');
+    expect(t.widget<InkCanvas>(find.byType(InkCanvas)).ruler!.center, start);
+    await unmountApp(t);
+  });
+
   testWidgets('stylet vu : le doigt déplace encore la règle', (t) async {
     await openStylus(t);
     await tapKey(t, 'tool-ruler');

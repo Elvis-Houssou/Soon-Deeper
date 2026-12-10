@@ -67,6 +67,9 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
   /// Once the note has had ink, an empty layer is saved as '' (cleared).
   bool _hadInk = false;
 
+  /// Stored ink this version cannot read: shown as nothing, never overwritten.
+  bool _inkLocked = false;
+
   /// Verse block holding the caret, if any: its panel is shown.
   String? _verseNodeId;
   late final NoteRepository _repo = ref.read(noteRepositoryProvider);
@@ -99,6 +102,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     _autoFormat = VerseAutoFormatter(_ed!);
     final ink = InkController(inkFromJson(n.inkJson));
     _hadInk = !ink.layer.isEmpty;
+    _inkLocked = !inkReadable(n.inkJson);
     ink.addListener(_inkChanged);
     _ink = ink;
     _updatePad();
@@ -152,7 +156,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
         title: _title.text,
         plainText: plainTextOf(doc),
         documentJson: documentToJson(doc),
-        inkJson: _ink?.toJson() ?? (_hadInk ? '' : null),
+        inkJson: _inkLocked ? null : _ink?.toJson() ?? (_hadInk ? '' : null),
       ),
     );
     _selectionChanged(); // the block under the caret may have stopped being a verse
@@ -220,8 +224,11 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
     WidgetsBinding.instance.removeObserver(this);
     _exitListener.dispose();
     _editor.dispose();
-    // A new note left without typing anything goes to the trash, not the library.
-    if (widget.isNew && !_editor.hasEdits) _repo.trashNote(widget.noteId);
+    // A new note left empty (nothing typed or drawn, or all of it undone) goes to the trash.
+    final doc = _doc;
+    final empty =
+        _title.text.trim().isEmpty && (doc == null || plainTextOf(doc).trim().isEmpty) && (_ink?.layer.isEmpty ?? true);
+    if (widget.isNew && (!_editor.hasEdits || empty)) _repo.trashNote(widget.noteId);
     _title.dispose();
     _detectTimer?.cancel();
     _composer.selectionNotifier.removeListener(_selectionChanged);
@@ -321,7 +328,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                           ButtonSegment(
                             value: NoteMode.stylus,
                             icon: const Icon(Icons.draw_outlined, key: Key('mode-stylus')),
-                            tooltip: l.modeStylus,
+                            enabled: !_inkLocked,
+                            tooltip: _inkLocked ? l.inkNewerVersion : l.modeStylus,
                           ),
                         ],
                         selected: {_mode},
@@ -423,7 +431,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> with WidgetsBindingObse
                                                           center: Offset(_bodyWidth / 2, 220),
                                                           length: math.min(600, _bodyWidth - 80),
                                                         ))
-                                                      : null,
+                                                      : (_ruler = null), // off: comes back centered next time
                                                   onRulerChanged: (r) => setState(() => _ruler = r),
                                                   active: _mode == NoteMode.stylus,
                                                 ),

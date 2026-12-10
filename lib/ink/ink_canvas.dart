@@ -140,7 +140,9 @@ class InkCanvasState extends State<InkCanvas> {
   }
 
   double _pressure(PointerEvent e) {
-    if (e.pressureMax > e.pressureMin) {
+    // Fingers report a pressure range too, but it is not pen pressure.
+    final pen = e.kind == PointerDeviceKind.stylus || e.kind == PointerDeviceKind.invertedStylus;
+    if (pen && e.pressureMax > e.pressureMin) {
       _realPressure = true;
       return ((e.pressure - e.pressureMin) / (e.pressureMax - e.pressureMin)).clamp(0.0, 1.0);
     }
@@ -169,7 +171,7 @@ class InkCanvasState extends State<InkCanvas> {
   void _cancelGesture() {
     switch (_g) {
       case _Gesture.erase || _Gesture.move || _Gesture.scale:
-        _c.endTransform();
+        _c.cancelTransform();
       default:
         break;
     }
@@ -252,11 +254,11 @@ class InkCanvasState extends State<InkCanvas> {
     if (e.pointer != _pointer) return;
     switch (_g) {
       case _Gesture.draw:
-        _live = [..._live, InkPoint(p.dx, p.dy, _pressure(e))];
+        _live.add(InkPoint(p.dx, p.dy, _pressure(e)));
       case _Gesture.erase:
         _c.erase([_toFrame(_last), _toFrame(p)], _eraserRadius);
       case _Gesture.lasso:
-        _lasso = [..._lasso, p];
+        _lasso.add(p);
       case _Gesture.move:
         _c.moveSelection((p - _last) / _scale);
       case _Gesture.scale:
