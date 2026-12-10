@@ -80,6 +80,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/stickers/
+    - assets/brand/
   uses-material-design: true
   generate: true
   fonts:
@@ -115,3 +116,19 @@ flutter:
     - family: Abril Fatface
       fonts:
         - asset: assets/fonts/AbrilFatface-Regular.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "docs/brand/icone-app-1024.png"
+  adaptive_icon_background: "#0B1530"
+  adaptive_icon_foreground: "docs/brand/icone-app-premier-plan-1024.png"
+  adaptive_icon_monochrome: "docs/brand/icone-app-monochrome-1024.png"
+  windows:
+    generate: true
+    image_path: "docs/brand/icone-app-1024.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "docs/brand/icone-app-1024.png"

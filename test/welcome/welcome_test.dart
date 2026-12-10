@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:soon_deeper/app/settings.dart';
 import 'package:soon_deeper/data/models.dart';
+import 'package:soon_deeper/app/logo.dart';
 import 'package:soon_deeper/library/library_screen.dart';
 
 import '../helpers.dart';
@@ -28,6 +29,12 @@ Future<void> next(WidgetTester t) async {
 }
 
 void main() {
+  testWidgets('l’accueil montre la goutte et le nom', (t) async {
+    await firstLaunch(t);
+    expect(find.byType(AnimatedDrop), findsOneWidget);
+    expect(find.text('deeper'), findsOneWidget);
+  });
+
   testWidgets('premier lancement : accueil puis bibliothèque', (t) async {
     final app = await firstLaunch(t);
     expect(find.text('Écrivez librement'), findsOneWidget);

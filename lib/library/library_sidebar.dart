@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../app/logo.dart';
 import '../data/models.dart';
 import '../data/taxonomy_repository.dart';
 import '../l10n/app_localizations.dart';
@@ -50,7 +51,7 @@ class LibrarySidebar extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
           children: [
-            const Padding(padding: EdgeInsets.fromLTRB(10, 0, 10, 8), child: _Wordmark()),
+            const Padding(padding: EdgeInsets.fromLTRB(10, 0, 10, 8), child: Align(alignment: Alignment.centerLeft, child: SdLogo(wordmark: true))),
             item(l.allNotes, null, filter.isEmpty, () => pick(const NoteFilter(), null), icon: LucideIcons.notebookText),
             if (cats.isNotEmpty) ...[
               _Header(l.categories),
@@ -96,28 +97,6 @@ class LibrarySidebar extends ConsumerWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Wordmark extends StatelessWidget {
-  const _Wordmark();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme.onSurface;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'soon',
-          style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w300, fontSize: 11, letterSpacing: 4, color: c),
-        ),
-        Text(
-          'deeper',
-          style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w300, fontSize: 22, color: c),
-        ),
-      ],
     );
   }
 }

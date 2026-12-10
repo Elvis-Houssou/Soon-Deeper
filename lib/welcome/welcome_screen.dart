@@ -1,9 +1,11 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../app/logo.dart';
 import '../app/settings.dart';
 import '../app/theme.dart';
 import '../l10n/app_localizations.dart';
@@ -59,7 +61,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             child: SafeArea(
               child: Column(
                 children: [
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 28),
+                  const AnimatedDrop(size: 76),
+                  const SizedBox(height: 14),
                   const _WordMark(),
                   Expanded(
                     child: PageView(
@@ -133,9 +137,10 @@ class _WordMark extends StatelessWidget {
   const _WordMark();
 
   @override
-  Widget build(BuildContext context) => const Column(
-    children: [
-      Text(
+  Widget build(BuildContext context) {
+    final still = sdDur(context, SdMotion.base) == Duration.zero;
+    final lines = [
+      const Text(
         'soon',
         style: TextStyle(
           fontFamily: 'Outfit',
@@ -145,7 +150,7 @@ class _WordMark extends StatelessWidget {
           color: SdColors.aqua,
         ),
       ),
-      Text(
+      const Text(
         'deeper',
         style: TextStyle(
           fontFamily: 'Outfit',
@@ -155,8 +160,15 @@ class _WordMark extends StatelessWidget {
           color: Colors.white,
         ),
       ),
-    ],
-  );
+    ];
+    if (still) return Column(children: lines);
+    return Column(
+      children: lines
+          .animate(interval: 120.ms, delay: 900.ms)
+          .fadeIn(duration: 700.ms, curve: SdMotion.enter)
+          .slideY(begin: .25, duration: 800.ms, curve: SdMotion.enter),
+    );
+  }
 }
 
 class _IntroPage extends StatelessWidget {
@@ -173,7 +185,7 @@ class _IntroPage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 72, color: SdColors.aqua),
+          Icon(icon, size: 44, color: SdColors.aqua),
           const SizedBox(height: 24),
           Text(title, style: t.headlineSmall, textAlign: TextAlign.center),
           const SizedBox(height: 12),
