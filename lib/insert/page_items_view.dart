@@ -4,7 +4,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
@@ -15,6 +14,7 @@ import '../l10n/app_localizations.dart';
 import '../verses/verse_style.dart';
 import '../verses/verse_view.dart';
 import 'free_verse.dart';
+import 'sticker_picker.dart';
 import 'image_filters.dart';
 
 /// Photos and stickers of the free layer, under the ink and over the text.
@@ -239,7 +239,7 @@ class PageItemContent extends ConsumerWidget {
     }
     if (item.kind == PageItemKind.emoji) return FittedBox(child: Text(item.ref, style: const TextStyle(fontSize: 96)));
     if (item.kind == PageItemKind.sticker) {
-      return SvgPicture.asset('assets/stickers/${item.ref}.svg', fit: BoxFit.contain);
+      return stickerImage(item.ref);
     }
     final file = store.fileFor(item.ref);
     if (!file.existsSync()) return _Missing(id: item.id);

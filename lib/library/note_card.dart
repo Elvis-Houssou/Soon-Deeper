@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/settings.dart';
@@ -99,7 +98,7 @@ class _NoteCardState extends State<NoteCard> {
                         key: const Key('cardSticker'),
                         dimension: 28,
                         child: stickerIds.contains(s)
-                            ? SvgPicture.asset('assets/stickers/$s.svg')
+                            ? stickerImage(s)
                             : FittedBox(child: Text(s, style: const TextStyle(fontSize: 40))),
                       ),
                   ],

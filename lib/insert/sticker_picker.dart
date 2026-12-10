@@ -9,7 +9,17 @@ import '../l10n/app_localizations.dart';
 const stickerIds = [
   'cross', 'dove', 'flame', 'crown', 'heart', 'star', 'olive', //
   'fish', 'anchor', 'lamp', 'wheat', 'bible', 'chalice', 'sunrise',
+  // Microsoft Fluent 3D emoji (MIT, see assets/stickers/fluent/LICENSE).
+  'fluent/dove', 'fluent/candle', 'fluent/folded_hands', 'fluent/red_heart', 'fluent/sparkles', //
+  'fluent/glowing_star', 'fluent/sunrise', 'fluent/fire', 'fluent/crown', 'fluent/open_book',
+  'fluent/rainbow', 'fluent/seedling', 'fluent/sheaf_of_rice', 'fluent/fish', 'fluent/blossom',
+  'fluent/musical_notes',
 ];
+
+/// A built-in sticker: flat SVG, or a 3D PNG for `fluent/…` ids.
+Widget stickerImage(String id) => id.startsWith('fluent/')
+    ? Image.asset('assets/stickers/$id.png', fit: BoxFit.contain)
+    : SvgPicture.asset('assets/stickers/$id.svg', fit: BoxFit.contain);
 
 /// A sticker or an emoji (with search and recents), or null.
 Future<(PageItemKind, String)?> pickSticker(BuildContext context) {
@@ -43,10 +53,7 @@ Future<(PageItemKind, String)?> pickSticker(BuildContext context) {
                           key: Key('sticker-$id'),
                           borderRadius: BorderRadius.circular(12),
                           onTap: () => Navigator.pop(sheet, (PageItemKind.sticker, id)),
-                          child: Padding(
-                            padding: const EdgeInsets.all(10),
-                            child: SvgPicture.asset('assets/stickers/$id.svg'),
-                          ),
+                          child: Padding(padding: const EdgeInsets.all(10), child: stickerImage(id)),
                         ),
                     ],
                   ),

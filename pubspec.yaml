@@ -82,6 +82,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/stickers/
+    - assets/stickers/fluent/
     - assets/brand/
   uses-material-design: true
   generate: true

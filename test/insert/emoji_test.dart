@@ -22,4 +22,18 @@ void main() {
     expect(find.byKey(const Key('cardSticker')), findsOneWidget);
     await unmountApp(t);
   });
+
+  testWidgets('un autocollant 3D se pose comme les autres', (t) async {
+    final app = appWithPhoto(null);
+    await openInsert(t, app, w: 420, h: 900);
+    await tapKey(t, 'insert-sticker');
+    await tapKey(t, 'sticker-fluent/dove');
+    final i = inkOf(t).layer.items.single;
+    expect((i.kind, i.ref), (PageItemKind.sticker, 'fluent/dove'));
+    expect(
+      find.descendant(of: find.byKey(Key('item-${i.id}')), matching: find.byType(Image)),
+      findsOneWidget,
+    );
+    await unmountApp(t);
+  });
 }
