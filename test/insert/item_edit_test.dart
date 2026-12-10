@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soon_deeper/ink/ink_model.dart';
+import 'package:super_editor/super_editor.dart';
 
 import '../helpers.dart';
 import 'insert_test_helpers.dart';
@@ -104,6 +105,35 @@ void main() {
     await t.pumpAndSettle();
     expect(inkOf(t).layer.strokes, hasLength(1));
     expect(current(t).rect, item.rect);
+    await unmountApp(t);
+  });
+
+  testWidgets('en mode Insérer, glisser le fond fait défiler la note', (t) async {
+    await openInsert(t, appWithPhoto(null));
+    final ed = editorOf(t);
+    ed.execute([
+      for (var i = 0; i < 80; i++)
+        InsertNodeAtEndOfDocumentRequest(ParagraphNode(id: 'p$i', text: AttributedText('Ligne $i'))),
+    ]);
+    await t.pumpAndSettle();
+    final scroll = t.widget<SuperEditor>(find.byKey(const Key('noteBody')).last).scrollController!;
+    expect(scroll.offset, 0);
+    await t.dragFrom(const Offset(640, 700), const Offset(0, -300));
+    await t.pumpAndSettle();
+    expect(scroll.offset, greaterThan(100));
+    await unmountApp(t);
+  });
+
+  testWidgets('redimensionner une photo garde le même décodage, sans clignoter', (t) async {
+    final (_, item) = await withPhoto(t);
+    Image img() =>
+        t.widget<Image>(find.descendant(of: find.byKey(Key('item-${item.id}')), matching: find.byType(Image)));
+    final before = (img().image as ResizeImage).width;
+    expect(img().gaplessPlayback, isTrue);
+    await t.dragFrom(t.getCenter(find.byKey(const Key('itemResize'))), const Offset(20, 0));
+    await t.pumpAndSettle();
+    expect(current(t).rect.width, greaterThan(item.rect.width + 10));
+    expect((img().image as ResizeImage).width, before);
     await unmountApp(t);
   });
 }

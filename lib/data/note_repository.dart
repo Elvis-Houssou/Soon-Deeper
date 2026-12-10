@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'dart:ui' show Color;
 
 import 'package:drift/drift.dart';
@@ -112,11 +114,26 @@ class NoteRepository {
   );
 
   /// Every image file a note uses (page items and photo backgrounds), trash included.
+  static int _itemCount(String? json) {
+    try {
+      return ((jsonDecode(json!) as Map<String, dynamic>)['items'] as List?)?.length ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   Future<Set<String>> allImageRefs() async {
     final rows = await db.select(db.notes).get();
-    return {
-      for (final n in rows) ...[...imageRefs(inkFromJson(n.inkJson)), ?n.paperPhoto],
-    };
+    final refs = <String>{};
+    for (final n in rows) {
+      final layer = inkFromJson(n.inkJson);
+      refs.addAll([...imageRefs(layer), ?n.paperPhoto]);
+      // Ink this version cannot fully read keeps every name it mentions: never delete its photos.
+      if (!inkReadable(n.inkJson) || _itemCount(n.inkJson) != layer.items.length) {
+        refs.addAll(RegExp(r'"([^"\\]+)"').allMatches(n.inkJson!).map((m) => m[1]!));
+      }
+    }
+    return refs;
   }
 
   Future<void> setThemes(String id, List<String> themeIds) => db.transaction(() async {

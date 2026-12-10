@@ -63,6 +63,12 @@ class _PageItemsViewState extends State<PageItemsView> {
     _c.beginTransform();
   }
 
+  void _scrollBy(double dy) {
+    final s = widget.scroll;
+    if (!s.hasClients) return;
+    s.jumpTo((s.offset - dy).clamp(0.0, s.position.maxScrollExtent));
+  }
+
   void _end() {
     if (_start == null) return;
     _start = null;
@@ -105,7 +111,18 @@ class _PageItemsViewState extends State<PageItemsView> {
             children: [
               if (widget.active)
                 Positioned.fill(
-                  child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => _c.selectItem(null)),
+                  // The items layer covers the editor: it scrolls the note itself.
+                  child: Listener(
+                    onPointerSignal: (s) {
+                      if (s is PointerScrollEvent) _scrollBy(-s.scrollDelta.dy);
+                    },
+                    onPointerPanZoomUpdate: (e) => _scrollBy(e.panDelta.dy),
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _c.selectItem(null),
+                      onVerticalDragUpdate: (d) => _scrollBy(d.delta.dy),
+                    ),
+                  ),
                 ),
               for (final i in _c.layer.items)
                 Positioned.fromRect(
@@ -205,7 +222,9 @@ class PageItemContent extends StatelessWidget {
                   height: h,
                   fit: BoxFit.fill,
                   // Decoded at display size, never at full resolution.
-                  cacheWidth: (w * dpr).ceil(),
+                  // Decode steps of 256 px: a resize does not re-decode every frame.
+                  cacheWidth: ((w * dpr) / 256).ceil() * 256,
+                  gaplessPlayback: true,
                   errorBuilder: (_, _, _) => _Missing(id: item.id),
                 ),
               ),

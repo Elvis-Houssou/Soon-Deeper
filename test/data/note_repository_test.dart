@@ -123,6 +123,25 @@ void main() {
     expect(await notes.allImageRefs(), {'a.png', 'p.jpg'});
   });
 
+  test('encre illisible ou d’une version plus récente : ses images restent référencées', () async {
+    final a = await notes.createNote();
+    await notes.saveContent(
+      a,
+      title: 'Future',
+      plainText: '',
+      inkJson: '{"v":2,"items":[{"k":"image","r":"futur.jpg"}]}',
+    );
+    final b = await notes.createNote();
+    // v1, but one item this version cannot parse.
+    await notes.saveContent(
+      b,
+      title: 'Abîmé',
+      plainText: '',
+      inkJson: '{"v":1,"strokes":[],"items":[{"k":"video","r":"clip.jpg"}]}',
+    );
+    expect(await notes.allImageRefs(), containsAll(['futur.jpg', 'clip.jpg']));
+  });
+
   test('migration 3 → 4 garde les notes', () async {
     final dir = await Directory.systemTemp.createTemp('sd_mig');
     addTearDown(() => dir.delete(recursive: true));
