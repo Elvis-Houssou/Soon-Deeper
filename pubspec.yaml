@@ -47,6 +47,7 @@ dependencies:
   flex_color_picker: ^4.0.0
   super_editor: ^0.3.0-dev.52
   perfect_freehand: ^2.5.2+1
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:

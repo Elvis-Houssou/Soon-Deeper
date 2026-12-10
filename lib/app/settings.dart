@@ -2,7 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum Paper { grid, blank }
+/// Page backgrounds. Stored by name: keep existing names.
+enum Paper { blank, grid, lined, dotted, parchment, abyss, dawn, photo, color }
 
 class AppSettings {
   const AppSettings({

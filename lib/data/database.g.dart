@@ -27,7 +27,9 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
-  static const VerificationMeta _plainTextMeta = const VerificationMeta('plainText');
+  static const VerificationMeta _plainTextMeta = const VerificationMeta(
+    'plainText',
+  );
   @override
   late final GeneratedColumn<String> plainText = GeneratedColumn<String>(
     'plain_text',
@@ -37,7 +39,9 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
-  static const VerificationMeta _documentJsonMeta = const VerificationMeta('documentJson');
+  static const VerificationMeta _documentJsonMeta = const VerificationMeta(
+    'documentJson',
+  );
   @override
   late final GeneratedColumn<String> documentJson = GeneratedColumn<String>(
     'document_json',
@@ -46,7 +50,9 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _inkJsonMeta = const VerificationMeta('inkJson');
+  static const VerificationMeta _inkJsonMeta = const VerificationMeta(
+    'inkJson',
+  );
   @override
   late final GeneratedColumn<String> inkJson = GeneratedColumn<String>(
     'ink_json',
@@ -64,7 +70,31 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _categoryIdMeta = const VerificationMeta('categoryId');
+  static const VerificationMeta _paperColorMeta = const VerificationMeta(
+    'paperColor',
+  );
+  @override
+  late final GeneratedColumn<int> paperColor = GeneratedColumn<int>(
+    'paper_color',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paperPhotoMeta = const VerificationMeta(
+    'paperPhoto',
+  );
+  @override
+  late final GeneratedColumn<String> paperPhoto = GeneratedColumn<String>(
+    'paper_photo',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
   @override
   late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
     'category_id',
@@ -73,7 +103,9 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _eventLabelMeta = const VerificationMeta('eventLabel');
+  static const VerificationMeta _eventLabelMeta = const VerificationMeta(
+    'eventLabel',
+  );
   @override
   late final GeneratedColumn<String> eventLabel = GeneratedColumn<String>(
     'event_label',
@@ -82,7 +114,9 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -91,7 +125,9 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -100,7 +136,9 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _trashedAtMeta = const VerificationMeta('trashedAt');
+  static const VerificationMeta _trashedAtMeta = const VerificationMeta(
+    'trashedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> trashedAt = GeneratedColumn<DateTime>(
     'trashed_at',
@@ -117,6 +155,8 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     documentJson,
     inkJson,
     paper,
+    paperColor,
+    paperPhoto,
     categoryId,
     eventLabel,
     createdAt,
@@ -129,7 +169,10 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
   String get actualTableName => $name;
   static const String $name = 'notes';
   @override
-  VerificationContext validateIntegrity(Insertable<Note> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Note> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -138,40 +181,85 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
       context.missing(_idMeta);
     }
     if (data.containsKey('title')) {
-      context.handle(_titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
     }
     if (data.containsKey('plain_text')) {
-      context.handle(_plainTextMeta, plainText.isAcceptableOrUnknown(data['plain_text']!, _plainTextMeta));
+      context.handle(
+        _plainTextMeta,
+        plainText.isAcceptableOrUnknown(data['plain_text']!, _plainTextMeta),
+      );
     }
     if (data.containsKey('document_json')) {
-      context.handle(_documentJsonMeta, documentJson.isAcceptableOrUnknown(data['document_json']!, _documentJsonMeta));
+      context.handle(
+        _documentJsonMeta,
+        documentJson.isAcceptableOrUnknown(
+          data['document_json']!,
+          _documentJsonMeta,
+        ),
+      );
     }
     if (data.containsKey('ink_json')) {
-      context.handle(_inkJsonMeta, inkJson.isAcceptableOrUnknown(data['ink_json']!, _inkJsonMeta));
+      context.handle(
+        _inkJsonMeta,
+        inkJson.isAcceptableOrUnknown(data['ink_json']!, _inkJsonMeta),
+      );
     }
     if (data.containsKey('paper')) {
-      context.handle(_paperMeta, paper.isAcceptableOrUnknown(data['paper']!, _paperMeta));
+      context.handle(
+        _paperMeta,
+        paper.isAcceptableOrUnknown(data['paper']!, _paperMeta),
+      );
     } else if (isInserting) {
       context.missing(_paperMeta);
     }
+    if (data.containsKey('paper_color')) {
+      context.handle(
+        _paperColorMeta,
+        paperColor.isAcceptableOrUnknown(data['paper_color']!, _paperColorMeta),
+      );
+    }
+    if (data.containsKey('paper_photo')) {
+      context.handle(
+        _paperPhotoMeta,
+        paperPhoto.isAcceptableOrUnknown(data['paper_photo']!, _paperPhotoMeta),
+      );
+    }
     if (data.containsKey('category_id')) {
-      context.handle(_categoryIdMeta, categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta));
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
     }
     if (data.containsKey('event_label')) {
-      context.handle(_eventLabelMeta, eventLabel.isAcceptableOrUnknown(data['event_label']!, _eventLabelMeta));
+      context.handle(
+        _eventLabelMeta,
+        eventLabel.isAcceptableOrUnknown(data['event_label']!, _eventLabelMeta),
+      );
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('trashed_at')) {
-      context.handle(_trashedAtMeta, trashedAt.isAcceptableOrUnknown(data['trashed_at']!, _trashedAtMeta));
+      context.handle(
+        _trashedAtMeta,
+        trashedAt.isAcceptableOrUnknown(data['trashed_at']!, _trashedAtMeta),
+      );
     }
     return context;
   }
@@ -182,17 +270,58 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
   Note map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Note(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      title: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}title'])!,
-      plainText: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}plain_text'])!,
-      documentJson: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}document_json']),
-      inkJson: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}ink_json']),
-      paper: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}paper'])!,
-      categoryId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}category_id']),
-      eventLabel: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}event_label']),
-      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
-      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
-      trashedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}trashed_at']),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      plainText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plain_text'],
+      )!,
+      documentJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_json'],
+      ),
+      inkJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ink_json'],
+      ),
+      paper: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}paper'],
+      )!,
+      paperColor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paper_color'],
+      ),
+      paperPhoto: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}paper_photo'],
+      ),
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      ),
+      eventLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_label'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      trashedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}trashed_at'],
+      ),
     );
   }
 
@@ -211,6 +340,8 @@ class Note extends DataClass implements Insertable<Note> {
   /// Free layer (stylus strokes), JSON v1 — docs/formats/encre-v1.md.
   final String? inkJson;
   final String paper;
+  final int? paperColor;
+  final String? paperPhoto;
   final String? categoryId;
   final String? eventLabel;
   final DateTime createdAt;
@@ -223,6 +354,8 @@ class Note extends DataClass implements Insertable<Note> {
     this.documentJson,
     this.inkJson,
     required this.paper,
+    this.paperColor,
+    this.paperPhoto,
     this.categoryId,
     this.eventLabel,
     required this.createdAt,
@@ -242,6 +375,12 @@ class Note extends DataClass implements Insertable<Note> {
       map['ink_json'] = Variable<String>(inkJson);
     }
     map['paper'] = Variable<String>(paper);
+    if (!nullToAbsent || paperColor != null) {
+      map['paper_color'] = Variable<int>(paperColor);
+    }
+    if (!nullToAbsent || paperPhoto != null) {
+      map['paper_photo'] = Variable<String>(paperPhoto);
+    }
     if (!nullToAbsent || categoryId != null) {
       map['category_id'] = Variable<String>(categoryId);
     }
@@ -261,18 +400,37 @@ class Note extends DataClass implements Insertable<Note> {
       id: Value(id),
       title: Value(title),
       plainText: Value(plainText),
-      documentJson: documentJson == null && nullToAbsent ? const Value.absent() : Value(documentJson),
-      inkJson: inkJson == null && nullToAbsent ? const Value.absent() : Value(inkJson),
+      documentJson: documentJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(documentJson),
+      inkJson: inkJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(inkJson),
       paper: Value(paper),
-      categoryId: categoryId == null && nullToAbsent ? const Value.absent() : Value(categoryId),
-      eventLabel: eventLabel == null && nullToAbsent ? const Value.absent() : Value(eventLabel),
+      paperColor: paperColor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paperColor),
+      paperPhoto: paperPhoto == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paperPhoto),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+      eventLabel: eventLabel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(eventLabel),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
-      trashedAt: trashedAt == null && nullToAbsent ? const Value.absent() : Value(trashedAt),
+      trashedAt: trashedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(trashedAt),
     );
   }
 
-  factory Note.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory Note.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Note(
       id: serializer.fromJson<String>(json['id']),
@@ -281,6 +439,8 @@ class Note extends DataClass implements Insertable<Note> {
       documentJson: serializer.fromJson<String?>(json['documentJson']),
       inkJson: serializer.fromJson<String?>(json['inkJson']),
       paper: serializer.fromJson<String>(json['paper']),
+      paperColor: serializer.fromJson<int?>(json['paperColor']),
+      paperPhoto: serializer.fromJson<String?>(json['paperPhoto']),
       categoryId: serializer.fromJson<String?>(json['categoryId']),
       eventLabel: serializer.fromJson<String?>(json['eventLabel']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -298,6 +458,8 @@ class Note extends DataClass implements Insertable<Note> {
       'documentJson': serializer.toJson<String?>(documentJson),
       'inkJson': serializer.toJson<String?>(inkJson),
       'paper': serializer.toJson<String>(paper),
+      'paperColor': serializer.toJson<int?>(paperColor),
+      'paperPhoto': serializer.toJson<String?>(paperPhoto),
       'categoryId': serializer.toJson<String?>(categoryId),
       'eventLabel': serializer.toJson<String?>(eventLabel),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -313,6 +475,8 @@ class Note extends DataClass implements Insertable<Note> {
     Value<String?> documentJson = const Value.absent(),
     Value<String?> inkJson = const Value.absent(),
     String? paper,
+    Value<int?> paperColor = const Value.absent(),
+    Value<String?> paperPhoto = const Value.absent(),
     Value<String?> categoryId = const Value.absent(),
     Value<String?> eventLabel = const Value.absent(),
     DateTime? createdAt,
@@ -325,6 +489,8 @@ class Note extends DataClass implements Insertable<Note> {
     documentJson: documentJson.present ? documentJson.value : this.documentJson,
     inkJson: inkJson.present ? inkJson.value : this.inkJson,
     paper: paper ?? this.paper,
+    paperColor: paperColor.present ? paperColor.value : this.paperColor,
+    paperPhoto: paperPhoto.present ? paperPhoto.value : this.paperPhoto,
     categoryId: categoryId.present ? categoryId.value : this.categoryId,
     eventLabel: eventLabel.present ? eventLabel.value : this.eventLabel,
     createdAt: createdAt ?? this.createdAt,
@@ -336,11 +502,23 @@ class Note extends DataClass implements Insertable<Note> {
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       plainText: data.plainText.present ? data.plainText.value : this.plainText,
-      documentJson: data.documentJson.present ? data.documentJson.value : this.documentJson,
+      documentJson: data.documentJson.present
+          ? data.documentJson.value
+          : this.documentJson,
       inkJson: data.inkJson.present ? data.inkJson.value : this.inkJson,
       paper: data.paper.present ? data.paper.value : this.paper,
-      categoryId: data.categoryId.present ? data.categoryId.value : this.categoryId,
-      eventLabel: data.eventLabel.present ? data.eventLabel.value : this.eventLabel,
+      paperColor: data.paperColor.present
+          ? data.paperColor.value
+          : this.paperColor,
+      paperPhoto: data.paperPhoto.present
+          ? data.paperPhoto.value
+          : this.paperPhoto,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      eventLabel: data.eventLabel.present
+          ? data.eventLabel.value
+          : this.eventLabel,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       trashedAt: data.trashedAt.present ? data.trashedAt.value : this.trashedAt,
@@ -356,6 +534,8 @@ class Note extends DataClass implements Insertable<Note> {
           ..write('documentJson: $documentJson, ')
           ..write('inkJson: $inkJson, ')
           ..write('paper: $paper, ')
+          ..write('paperColor: $paperColor, ')
+          ..write('paperPhoto: $paperPhoto, ')
           ..write('categoryId: $categoryId, ')
           ..write('eventLabel: $eventLabel, ')
           ..write('createdAt: $createdAt, ')
@@ -373,6 +553,8 @@ class Note extends DataClass implements Insertable<Note> {
     documentJson,
     inkJson,
     paper,
+    paperColor,
+    paperPhoto,
     categoryId,
     eventLabel,
     createdAt,
@@ -389,6 +571,8 @@ class Note extends DataClass implements Insertable<Note> {
           other.documentJson == this.documentJson &&
           other.inkJson == this.inkJson &&
           other.paper == this.paper &&
+          other.paperColor == this.paperColor &&
+          other.paperPhoto == this.paperPhoto &&
           other.categoryId == this.categoryId &&
           other.eventLabel == this.eventLabel &&
           other.createdAt == this.createdAt &&
@@ -403,6 +587,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
   final Value<String?> documentJson;
   final Value<String?> inkJson;
   final Value<String> paper;
+  final Value<int?> paperColor;
+  final Value<String?> paperPhoto;
   final Value<String?> categoryId;
   final Value<String?> eventLabel;
   final Value<DateTime> createdAt;
@@ -416,6 +602,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.documentJson = const Value.absent(),
     this.inkJson = const Value.absent(),
     this.paper = const Value.absent(),
+    this.paperColor = const Value.absent(),
+    this.paperPhoto = const Value.absent(),
     this.categoryId = const Value.absent(),
     this.eventLabel = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -430,6 +618,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.documentJson = const Value.absent(),
     this.inkJson = const Value.absent(),
     required String paper,
+    this.paperColor = const Value.absent(),
+    this.paperPhoto = const Value.absent(),
     this.categoryId = const Value.absent(),
     this.eventLabel = const Value.absent(),
     required DateTime createdAt,
@@ -447,6 +637,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Expression<String>? documentJson,
     Expression<String>? inkJson,
     Expression<String>? paper,
+    Expression<int>? paperColor,
+    Expression<String>? paperPhoto,
     Expression<String>? categoryId,
     Expression<String>? eventLabel,
     Expression<DateTime>? createdAt,
@@ -461,6 +653,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
       if (documentJson != null) 'document_json': documentJson,
       if (inkJson != null) 'ink_json': inkJson,
       if (paper != null) 'paper': paper,
+      if (paperColor != null) 'paper_color': paperColor,
+      if (paperPhoto != null) 'paper_photo': paperPhoto,
       if (categoryId != null) 'category_id': categoryId,
       if (eventLabel != null) 'event_label': eventLabel,
       if (createdAt != null) 'created_at': createdAt,
@@ -477,6 +671,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Value<String?>? documentJson,
     Value<String?>? inkJson,
     Value<String>? paper,
+    Value<int?>? paperColor,
+    Value<String?>? paperPhoto,
     Value<String?>? categoryId,
     Value<String?>? eventLabel,
     Value<DateTime>? createdAt,
@@ -491,6 +687,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
       documentJson: documentJson ?? this.documentJson,
       inkJson: inkJson ?? this.inkJson,
       paper: paper ?? this.paper,
+      paperColor: paperColor ?? this.paperColor,
+      paperPhoto: paperPhoto ?? this.paperPhoto,
       categoryId: categoryId ?? this.categoryId,
       eventLabel: eventLabel ?? this.eventLabel,
       createdAt: createdAt ?? this.createdAt,
@@ -520,6 +718,12 @@ class NotesCompanion extends UpdateCompanion<Note> {
     }
     if (paper.present) {
       map['paper'] = Variable<String>(paper.value);
+    }
+    if (paperColor.present) {
+      map['paper_color'] = Variable<int>(paperColor.value);
+    }
+    if (paperPhoto.present) {
+      map['paper_photo'] = Variable<String>(paperPhoto.value);
     }
     if (categoryId.present) {
       map['category_id'] = Variable<String>(categoryId.value);
@@ -551,6 +755,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
           ..write('documentJson: $documentJson, ')
           ..write('inkJson: $inkJson, ')
           ..write('paper: $paper, ')
+          ..write('paperColor: $paperColor, ')
+          ..write('paperPhoto: $paperPhoto, ')
           ..write('categoryId: $categoryId, ')
           ..write('eventLabel: $eventLabel, ')
           ..write('createdAt: $createdAt, ')
@@ -562,7 +768,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
   }
 }
 
-class $CategoriesTable extends Categories with TableInfo<$CategoriesTable, Category> {
+class $CategoriesTable extends Categories
+    with TableInfo<$CategoriesTable, Category> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -585,7 +792,9 @@ class $CategoriesTable extends Categories with TableInfo<$CategoriesTable, Categ
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _parentIdMeta = const VerificationMeta('parentId');
+  static const VerificationMeta _parentIdMeta = const VerificationMeta(
+    'parentId',
+  );
   @override
   late final GeneratedColumn<String> parentId = GeneratedColumn<String>(
     'parent_id',
@@ -594,7 +803,9 @@ class $CategoriesTable extends Categories with TableInfo<$CategoriesTable, Categ
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _positionMeta = const VerificationMeta('position');
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
   @override
   late final GeneratedColumn<int> position = GeneratedColumn<int>(
     'position',
@@ -612,7 +823,10 @@ class $CategoriesTable extends Categories with TableInfo<$CategoriesTable, Categ
   String get actualTableName => $name;
   static const String $name = 'categories';
   @override
-  VerificationContext validateIntegrity(Insertable<Category> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Category> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -621,15 +835,24 @@ class $CategoriesTable extends Categories with TableInfo<$CategoriesTable, Categ
       context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('parent_id')) {
-      context.handle(_parentIdMeta, parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta));
+      context.handle(
+        _parentIdMeta,
+        parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
+      );
     }
     if (data.containsKey('position')) {
-      context.handle(_positionMeta, position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
     }
     return context;
   }
@@ -640,10 +863,22 @@ class $CategoriesTable extends Categories with TableInfo<$CategoriesTable, Categ
   Category map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Category(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
-      parentId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}parent_id']),
-      position: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      parentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_id'],
+      ),
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
     );
   }
 
@@ -658,7 +893,12 @@ class Category extends DataClass implements Insertable<Category> {
   final String name;
   final String? parentId;
   final int position;
-  const Category({required this.id, required this.name, this.parentId, required this.position});
+  const Category({
+    required this.id,
+    required this.name,
+    this.parentId,
+    required this.position,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -675,12 +915,17 @@ class Category extends DataClass implements Insertable<Category> {
     return CategoriesCompanion(
       id: Value(id),
       name: Value(name),
-      parentId: parentId == null && nullToAbsent ? const Value.absent() : Value(parentId),
+      parentId: parentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentId),
       position: Value(position),
     );
   }
 
-  factory Category.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory Category.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Category(
       id: serializer.fromJson<String>(json['id']),
@@ -700,13 +945,17 @@ class Category extends DataClass implements Insertable<Category> {
     };
   }
 
-  Category copyWith({String? id, String? name, Value<String?> parentId = const Value.absent(), int? position}) =>
-      Category(
-        id: id ?? this.id,
-        name: name ?? this.name,
-        parentId: parentId.present ? parentId.value : this.parentId,
-        position: position ?? this.position,
-      );
+  Category copyWith({
+    String? id,
+    String? name,
+    Value<String?> parentId = const Value.absent(),
+    int? position,
+  }) => Category(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    parentId: parentId.present ? parentId.value : this.parentId,
+    position: position ?? this.position,
+  );
   Category copyWithCompanion(CategoriesCompanion data) {
     return Category(
       id: data.id.present ? data.id.value : this.id,
@@ -849,7 +1098,9 @@ class $ThemesTable extends Themes with TableInfo<$ThemesTable, Theme> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _parentIdMeta = const VerificationMeta('parentId');
+  static const VerificationMeta _parentIdMeta = const VerificationMeta(
+    'parentId',
+  );
   @override
   late final GeneratedColumn<String> parentId = GeneratedColumn<String>(
     'parent_id',
@@ -866,7 +1117,10 @@ class $ThemesTable extends Themes with TableInfo<$ThemesTable, Theme> {
   String get actualTableName => $name;
   static const String $name = 'themes';
   @override
-  VerificationContext validateIntegrity(Insertable<Theme> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Theme> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -875,12 +1129,18 @@ class $ThemesTable extends Themes with TableInfo<$ThemesTable, Theme> {
       context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('parent_id')) {
-      context.handle(_parentIdMeta, parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta));
+      context.handle(
+        _parentIdMeta,
+        parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
+      );
     }
     return context;
   }
@@ -891,9 +1151,18 @@ class $ThemesTable extends Themes with TableInfo<$ThemesTable, Theme> {
   Theme map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Theme(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
-      parentId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}parent_id']),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      parentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_id'],
+      ),
     );
   }
 
@@ -923,11 +1192,16 @@ class Theme extends DataClass implements Insertable<Theme> {
     return ThemesCompanion(
       id: Value(id),
       name: Value(name),
-      parentId: parentId == null && nullToAbsent ? const Value.absent() : Value(parentId),
+      parentId: parentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentId),
     );
   }
 
-  factory Theme.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory Theme.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Theme(
       id: serializer.fromJson<String>(json['id']),
@@ -945,8 +1219,15 @@ class Theme extends DataClass implements Insertable<Theme> {
     };
   }
 
-  Theme copyWith({String? id, String? name, Value<String?> parentId = const Value.absent()}) =>
-      Theme(id: id ?? this.id, name: name ?? this.name, parentId: parentId.present ? parentId.value : this.parentId);
+  Theme copyWith({
+    String? id,
+    String? name,
+    Value<String?> parentId = const Value.absent(),
+  }) => Theme(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    parentId: parentId.present ? parentId.value : this.parentId,
+  );
   Theme copyWithCompanion(ThemesCompanion data) {
     return Theme(
       id: data.id.present ? data.id.value : this.id,
@@ -970,7 +1251,10 @@ class Theme extends DataClass implements Insertable<Theme> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Theme && other.id == this.id && other.name == this.name && other.parentId == this.parentId);
+      (other is Theme &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.parentId == this.parentId);
 }
 
 class ThemesCompanion extends UpdateCompanion<Theme> {
@@ -1005,7 +1289,12 @@ class ThemesCompanion extends UpdateCompanion<Theme> {
     });
   }
 
-  ThemesCompanion copyWith({Value<String>? id, Value<String>? name, Value<String?>? parentId, Value<int>? rowid}) {
+  ThemesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String?>? parentId,
+    Value<int>? rowid,
+  }) {
     return ThemesCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -1075,7 +1364,10 @@ class $SpeakersTable extends Speakers with TableInfo<$SpeakersTable, Speaker> {
   String get actualTableName => $name;
   static const String $name = 'speakers';
   @override
-  VerificationContext validateIntegrity(Insertable<Speaker> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Speaker> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -1084,7 +1376,10 @@ class $SpeakersTable extends Speakers with TableInfo<$SpeakersTable, Speaker> {
       context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
@@ -1097,8 +1392,14 @@ class $SpeakersTable extends Speakers with TableInfo<$SpeakersTable, Speaker> {
   Speaker map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Speaker(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
     );
   }
 
@@ -1124,17 +1425,27 @@ class Speaker extends DataClass implements Insertable<Speaker> {
     return SpeakersCompanion(id: Value(id), name: Value(name));
   }
 
-  factory Speaker.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory Speaker.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Speaker(id: serializer.fromJson<String>(json['id']), name: serializer.fromJson<String>(json['name']));
+    return Speaker(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+    );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{'id': serializer.toJson<String>(id), 'name': serializer.toJson<String>(name)};
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+    };
   }
 
-  Speaker copyWith({String? id, String? name}) => Speaker(id: id ?? this.id, name: name ?? this.name);
+  Speaker copyWith({String? id, String? name}) =>
+      Speaker(id: id ?? this.id, name: name ?? this.name);
   Speaker copyWithCompanion(SpeakersCompanion data) {
     return Speaker(
       id: data.id.present ? data.id.value : this.id,
@@ -1155,7 +1466,8 @@ class Speaker extends DataClass implements Insertable<Speaker> {
   int get hashCode => Object.hash(id, name);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || (other is Speaker && other.id == this.id && other.name == this.name);
+      identical(this, other) ||
+      (other is Speaker && other.id == this.id && other.name == this.name);
 }
 
 class SpeakersCompanion extends UpdateCompanion<Speaker> {
@@ -1167,10 +1479,17 @@ class SpeakersCompanion extends UpdateCompanion<Speaker> {
     this.name = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  SpeakersCompanion.insert({required String id, required String name, this.rowid = const Value.absent()})
-    : id = Value(id),
-      name = Value(name);
-  static Insertable<Speaker> custom({Expression<String>? id, Expression<String>? name, Expression<int>? rowid}) {
+  SpeakersCompanion.insert({
+    required String id,
+    required String name,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name);
+  static Insertable<Speaker> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? rowid,
+  }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
@@ -1178,8 +1497,16 @@ class SpeakersCompanion extends UpdateCompanion<Speaker> {
     });
   }
 
-  SpeakersCompanion copyWith({Value<String>? id, Value<String>? name, Value<int>? rowid}) {
-    return SpeakersCompanion(id: id ?? this.id, name: name ?? this.name, rowid: rowid ?? this.rowid);
+  SpeakersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? rowid,
+  }) {
+    return SpeakersCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      rowid: rowid ?? this.rowid,
+    );
   }
 
   @override
@@ -1208,7 +1535,8 @@ class SpeakersCompanion extends UpdateCompanion<Speaker> {
   }
 }
 
-class $NoteThemesTable extends NoteThemes with TableInfo<$NoteThemesTable, NoteTheme> {
+class $NoteThemesTable extends NoteThemes
+    with TableInfo<$NoteThemesTable, NoteTheme> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1221,9 +1549,13 @@ class $NoteThemesTable extends NoteThemes with TableInfo<$NoteThemesTable, NoteT
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES notes (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
   );
-  static const VerificationMeta _themeIdMeta = const VerificationMeta('themeId');
+  static const VerificationMeta _themeIdMeta = const VerificationMeta(
+    'themeId',
+  );
   @override
   late final GeneratedColumn<String> themeId = GeneratedColumn<String>(
     'theme_id',
@@ -1231,7 +1563,9 @@ class $NoteThemesTable extends NoteThemes with TableInfo<$NoteThemesTable, NoteT
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES themes (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES themes (id) ON DELETE CASCADE',
+    ),
   );
   @override
   List<GeneratedColumn> get $columns => [noteId, themeId];
@@ -1241,16 +1575,25 @@ class $NoteThemesTable extends NoteThemes with TableInfo<$NoteThemesTable, NoteT
   String get actualTableName => $name;
   static const String $name = 'note_themes';
   @override
-  VerificationContext validateIntegrity(Insertable<NoteTheme> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<NoteTheme> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('note_id')) {
-      context.handle(_noteIdMeta, noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta));
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_noteIdMeta);
     }
     if (data.containsKey('theme_id')) {
-      context.handle(_themeIdMeta, themeId.isAcceptableOrUnknown(data['theme_id']!, _themeIdMeta));
+      context.handle(
+        _themeIdMeta,
+        themeId.isAcceptableOrUnknown(data['theme_id']!, _themeIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_themeIdMeta);
     }
@@ -1263,8 +1606,14 @@ class $NoteThemesTable extends NoteThemes with TableInfo<$NoteThemesTable, NoteT
   NoteTheme map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return NoteTheme(
-      noteId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}note_id'])!,
-      themeId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}theme_id'])!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      themeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme_id'],
+      )!,
     );
   }
 
@@ -1290,7 +1639,10 @@ class NoteTheme extends DataClass implements Insertable<NoteTheme> {
     return NoteThemesCompanion(noteId: Value(noteId), themeId: Value(themeId));
   }
 
-  factory NoteTheme.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory NoteTheme.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return NoteTheme(
       noteId: serializer.fromJson<String>(json['noteId']),
@@ -1306,8 +1658,10 @@ class NoteTheme extends DataClass implements Insertable<NoteTheme> {
     };
   }
 
-  NoteTheme copyWith({String? noteId, String? themeId}) =>
-      NoteTheme(noteId: noteId ?? this.noteId, themeId: themeId ?? this.themeId);
+  NoteTheme copyWith({String? noteId, String? themeId}) => NoteTheme(
+    noteId: noteId ?? this.noteId,
+    themeId: themeId ?? this.themeId,
+  );
   NoteTheme copyWithCompanion(NoteThemesCompanion data) {
     return NoteTheme(
       noteId: data.noteId.present ? data.noteId.value : this.noteId,
@@ -1328,7 +1682,10 @@ class NoteTheme extends DataClass implements Insertable<NoteTheme> {
   int get hashCode => Object.hash(noteId, themeId);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || (other is NoteTheme && other.noteId == this.noteId && other.themeId == this.themeId);
+      identical(this, other) ||
+      (other is NoteTheme &&
+          other.noteId == this.noteId &&
+          other.themeId == this.themeId);
 }
 
 class NoteThemesCompanion extends UpdateCompanion<NoteTheme> {
@@ -1340,9 +1697,12 @@ class NoteThemesCompanion extends UpdateCompanion<NoteTheme> {
     this.themeId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  NoteThemesCompanion.insert({required String noteId, required String themeId, this.rowid = const Value.absent()})
-    : noteId = Value(noteId),
-      themeId = Value(themeId);
+  NoteThemesCompanion.insert({
+    required String noteId,
+    required String themeId,
+    this.rowid = const Value.absent(),
+  }) : noteId = Value(noteId),
+       themeId = Value(themeId);
   static Insertable<NoteTheme> custom({
     Expression<String>? noteId,
     Expression<String>? themeId,
@@ -1355,7 +1715,11 @@ class NoteThemesCompanion extends UpdateCompanion<NoteTheme> {
     });
   }
 
-  NoteThemesCompanion copyWith({Value<String>? noteId, Value<String>? themeId, Value<int>? rowid}) {
+  NoteThemesCompanion copyWith({
+    Value<String>? noteId,
+    Value<String>? themeId,
+    Value<int>? rowid,
+  }) {
     return NoteThemesCompanion(
       noteId: noteId ?? this.noteId,
       themeId: themeId ?? this.themeId,
@@ -1389,7 +1753,8 @@ class NoteThemesCompanion extends UpdateCompanion<NoteTheme> {
   }
 }
 
-class $NoteSpeakersTable extends NoteSpeakers with TableInfo<$NoteSpeakersTable, NoteSpeaker> {
+class $NoteSpeakersTable extends NoteSpeakers
+    with TableInfo<$NoteSpeakersTable, NoteSpeaker> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1402,9 +1767,13 @@ class $NoteSpeakersTable extends NoteSpeakers with TableInfo<$NoteSpeakersTable,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES notes (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
   );
-  static const VerificationMeta _speakerIdMeta = const VerificationMeta('speakerId');
+  static const VerificationMeta _speakerIdMeta = const VerificationMeta(
+    'speakerId',
+  );
   @override
   late final GeneratedColumn<String> speakerId = GeneratedColumn<String>(
     'speaker_id',
@@ -1412,7 +1781,9 @@ class $NoteSpeakersTable extends NoteSpeakers with TableInfo<$NoteSpeakersTable,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES speakers (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES speakers (id) ON DELETE CASCADE',
+    ),
   );
   @override
   List<GeneratedColumn> get $columns => [noteId, speakerId];
@@ -1422,16 +1793,25 @@ class $NoteSpeakersTable extends NoteSpeakers with TableInfo<$NoteSpeakersTable,
   String get actualTableName => $name;
   static const String $name = 'note_speakers';
   @override
-  VerificationContext validateIntegrity(Insertable<NoteSpeaker> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<NoteSpeaker> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('note_id')) {
-      context.handle(_noteIdMeta, noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta));
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_noteIdMeta);
     }
     if (data.containsKey('speaker_id')) {
-      context.handle(_speakerIdMeta, speakerId.isAcceptableOrUnknown(data['speaker_id']!, _speakerIdMeta));
+      context.handle(
+        _speakerIdMeta,
+        speakerId.isAcceptableOrUnknown(data['speaker_id']!, _speakerIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_speakerIdMeta);
     }
@@ -1444,8 +1824,14 @@ class $NoteSpeakersTable extends NoteSpeakers with TableInfo<$NoteSpeakersTable,
   NoteSpeaker map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return NoteSpeaker(
-      noteId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}note_id'])!,
-      speakerId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}speaker_id'])!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      speakerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}speaker_id'],
+      )!,
     );
   }
 
@@ -1468,10 +1854,16 @@ class NoteSpeaker extends DataClass implements Insertable<NoteSpeaker> {
   }
 
   NoteSpeakersCompanion toCompanion(bool nullToAbsent) {
-    return NoteSpeakersCompanion(noteId: Value(noteId), speakerId: Value(speakerId));
+    return NoteSpeakersCompanion(
+      noteId: Value(noteId),
+      speakerId: Value(speakerId),
+    );
   }
 
-  factory NoteSpeaker.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory NoteSpeaker.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return NoteSpeaker(
       noteId: serializer.fromJson<String>(json['noteId']),
@@ -1487,8 +1879,10 @@ class NoteSpeaker extends DataClass implements Insertable<NoteSpeaker> {
     };
   }
 
-  NoteSpeaker copyWith({String? noteId, String? speakerId}) =>
-      NoteSpeaker(noteId: noteId ?? this.noteId, speakerId: speakerId ?? this.speakerId);
+  NoteSpeaker copyWith({String? noteId, String? speakerId}) => NoteSpeaker(
+    noteId: noteId ?? this.noteId,
+    speakerId: speakerId ?? this.speakerId,
+  );
   NoteSpeaker copyWithCompanion(NoteSpeakersCompanion data) {
     return NoteSpeaker(
       noteId: data.noteId.present ? data.noteId.value : this.noteId,
@@ -1510,7 +1904,9 @@ class NoteSpeaker extends DataClass implements Insertable<NoteSpeaker> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is NoteSpeaker && other.noteId == this.noteId && other.speakerId == this.speakerId);
+      (other is NoteSpeaker &&
+          other.noteId == this.noteId &&
+          other.speakerId == this.speakerId);
 }
 
 class NoteSpeakersCompanion extends UpdateCompanion<NoteSpeaker> {
@@ -1522,9 +1918,12 @@ class NoteSpeakersCompanion extends UpdateCompanion<NoteSpeaker> {
     this.speakerId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  NoteSpeakersCompanion.insert({required String noteId, required String speakerId, this.rowid = const Value.absent()})
-    : noteId = Value(noteId),
-      speakerId = Value(speakerId);
+  NoteSpeakersCompanion.insert({
+    required String noteId,
+    required String speakerId,
+    this.rowid = const Value.absent(),
+  }) : noteId = Value(noteId),
+       speakerId = Value(speakerId);
   static Insertable<NoteSpeaker> custom({
     Expression<String>? noteId,
     Expression<String>? speakerId,
@@ -1537,7 +1936,11 @@ class NoteSpeakersCompanion extends UpdateCompanion<NoteSpeaker> {
     });
   }
 
-  NoteSpeakersCompanion copyWith({Value<String>? noteId, Value<String>? speakerId, Value<int>? rowid}) {
+  NoteSpeakersCompanion copyWith({
+    Value<String>? noteId,
+    Value<String>? speakerId,
+    Value<int>? rowid,
+  }) {
     return NoteSpeakersCompanion(
       noteId: noteId ?? this.noteId,
       speakerId: speakerId ?? this.speakerId,
@@ -1571,7 +1974,8 @@ class NoteSpeakersCompanion extends UpdateCompanion<NoteSpeaker> {
   }
 }
 
-class $NoteVersesTable extends NoteVerses with TableInfo<$NoteVersesTable, NoteVerse> {
+class $NoteVersesTable extends NoteVerses
+    with TableInfo<$NoteVersesTable, NoteVerse> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1584,9 +1988,13 @@ class $NoteVersesTable extends NoteVerses with TableInfo<$NoteVersesTable, NoteV
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES notes (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
   );
-  static const VerificationMeta _positionMeta = const VerificationMeta('position');
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
   @override
   late final GeneratedColumn<int> position = GeneratedColumn<int>(
     'position',
@@ -1604,7 +2012,9 @@ class $NoteVersesTable extends NoteVerses with TableInfo<$NoteVersesTable, NoteV
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _chapterMeta = const VerificationMeta('chapter');
+  static const VerificationMeta _chapterMeta = const VerificationMeta(
+    'chapter',
+  );
   @override
   late final GeneratedColumn<int> chapter = GeneratedColumn<int>(
     'chapter',
@@ -1613,7 +2023,9 @@ class $NoteVersesTable extends NoteVerses with TableInfo<$NoteVersesTable, NoteV
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _verseStartMeta = const VerificationMeta('verseStart');
+  static const VerificationMeta _verseStartMeta = const VerificationMeta(
+    'verseStart',
+  );
   @override
   late final GeneratedColumn<int> verseStart = GeneratedColumn<int>(
     'verse_start',
@@ -1622,7 +2034,9 @@ class $NoteVersesTable extends NoteVerses with TableInfo<$NoteVersesTable, NoteV
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _verseEndMeta = const VerificationMeta('verseEnd');
+  static const VerificationMeta _verseEndMeta = const VerificationMeta(
+    'verseEnd',
+  );
   @override
   late final GeneratedColumn<int> verseEnd = GeneratedColumn<int>(
     'verse_end',
@@ -1632,41 +2046,69 @@ class $NoteVersesTable extends NoteVerses with TableInfo<$NoteVersesTable, NoteV
     requiredDuringInsert: false,
   );
   @override
-  List<GeneratedColumn> get $columns => [noteId, position, book, chapter, verseStart, verseEnd];
+  List<GeneratedColumn> get $columns => [
+    noteId,
+    position,
+    book,
+    chapter,
+    verseStart,
+    verseEnd,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'note_verses';
   @override
-  VerificationContext validateIntegrity(Insertable<NoteVerse> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<NoteVerse> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('note_id')) {
-      context.handle(_noteIdMeta, noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta));
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_noteIdMeta);
     }
     if (data.containsKey('position')) {
-      context.handle(_positionMeta, position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
     } else if (isInserting) {
       context.missing(_positionMeta);
     }
     if (data.containsKey('book')) {
-      context.handle(_bookMeta, book.isAcceptableOrUnknown(data['book']!, _bookMeta));
+      context.handle(
+        _bookMeta,
+        book.isAcceptableOrUnknown(data['book']!, _bookMeta),
+      );
     } else if (isInserting) {
       context.missing(_bookMeta);
     }
     if (data.containsKey('chapter')) {
-      context.handle(_chapterMeta, chapter.isAcceptableOrUnknown(data['chapter']!, _chapterMeta));
+      context.handle(
+        _chapterMeta,
+        chapter.isAcceptableOrUnknown(data['chapter']!, _chapterMeta),
+      );
     } else if (isInserting) {
       context.missing(_chapterMeta);
     }
     if (data.containsKey('verse_start')) {
-      context.handle(_verseStartMeta, verseStart.isAcceptableOrUnknown(data['verse_start']!, _verseStartMeta));
+      context.handle(
+        _verseStartMeta,
+        verseStart.isAcceptableOrUnknown(data['verse_start']!, _verseStartMeta),
+      );
     }
     if (data.containsKey('verse_end')) {
-      context.handle(_verseEndMeta, verseEnd.isAcceptableOrUnknown(data['verse_end']!, _verseEndMeta));
+      context.handle(
+        _verseEndMeta,
+        verseEnd.isAcceptableOrUnknown(data['verse_end']!, _verseEndMeta),
+      );
     }
     return context;
   }
@@ -1677,12 +2119,30 @@ class $NoteVersesTable extends NoteVerses with TableInfo<$NoteVersesTable, NoteV
   NoteVerse map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return NoteVerse(
-      noteId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}note_id'])!,
-      position: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}position'])!,
-      book: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}book'])!,
-      chapter: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}chapter'])!,
-      verseStart: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}verse_start']),
-      verseEnd: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}verse_end']),
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      book: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}book'],
+      )!,
+      chapter: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}chapter'],
+      )!,
+      verseStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}verse_start'],
+      ),
+      verseEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}verse_end'],
+      ),
     );
   }
 
@@ -1731,12 +2191,19 @@ class NoteVerse extends DataClass implements Insertable<NoteVerse> {
       position: Value(position),
       book: Value(book),
       chapter: Value(chapter),
-      verseStart: verseStart == null && nullToAbsent ? const Value.absent() : Value(verseStart),
-      verseEnd: verseEnd == null && nullToAbsent ? const Value.absent() : Value(verseEnd),
+      verseStart: verseStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(verseStart),
+      verseEnd: verseEnd == null && nullToAbsent
+          ? const Value.absent()
+          : Value(verseEnd),
     );
   }
 
-  factory NoteVerse.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory NoteVerse.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return NoteVerse(
       noteId: serializer.fromJson<String>(json['noteId']),
@@ -1781,7 +2248,9 @@ class NoteVerse extends DataClass implements Insertable<NoteVerse> {
       position: data.position.present ? data.position.value : this.position,
       book: data.book.present ? data.book.value : this.book,
       chapter: data.chapter.present ? data.chapter.value : this.chapter,
-      verseStart: data.verseStart.present ? data.verseStart.value : this.verseStart,
+      verseStart: data.verseStart.present
+          ? data.verseStart.value
+          : this.verseStart,
       verseEnd: data.verseEnd.present ? data.verseEnd.value : this.verseEnd,
     );
   }
@@ -1800,7 +2269,8 @@ class NoteVerse extends DataClass implements Insertable<NoteVerse> {
   }
 
   @override
-  int get hashCode => Object.hash(noteId, position, book, chapter, verseStart, verseEnd);
+  int get hashCode =>
+      Object.hash(noteId, position, book, chapter, verseStart, verseEnd);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1924,7 +2394,8 @@ class NoteVersesCompanion extends UpdateCompanion<NoteVerse> {
   }
 }
 
-class $BookmarksTable extends Bookmarks with TableInfo<$BookmarksTable, Bookmark> {
+class $BookmarksTable extends Bookmarks
+    with TableInfo<$BookmarksTable, Bookmark> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1946,7 +2417,9 @@ class $BookmarksTable extends Bookmarks with TableInfo<$BookmarksTable, Bookmark
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES notes (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
   );
   static const VerificationMeta _offsetMeta = const VerificationMeta('offset');
   @override
@@ -1966,7 +2439,9 @@ class $BookmarksTable extends Bookmarks with TableInfo<$BookmarksTable, Bookmark
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -1983,7 +2458,10 @@ class $BookmarksTable extends Bookmarks with TableInfo<$BookmarksTable, Bookmark
   String get actualTableName => $name;
   static const String $name = 'bookmarks';
   @override
-  VerificationContext validateIntegrity(Insertable<Bookmark> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Bookmark> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -1992,18 +2470,30 @@ class $BookmarksTable extends Bookmarks with TableInfo<$BookmarksTable, Bookmark
       context.missing(_idMeta);
     }
     if (data.containsKey('note_id')) {
-      context.handle(_noteIdMeta, noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta));
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_noteIdMeta);
     }
     if (data.containsKey('offset')) {
-      context.handle(_offsetMeta, offset.isAcceptableOrUnknown(data['offset']!, _offsetMeta));
+      context.handle(
+        _offsetMeta,
+        offset.isAcceptableOrUnknown(data['offset']!, _offsetMeta),
+      );
     }
     if (data.containsKey('label')) {
-      context.handle(_labelMeta, label.isAcceptableOrUnknown(data['label']!, _labelMeta));
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
@@ -2016,11 +2506,26 @@ class $BookmarksTable extends Bookmarks with TableInfo<$BookmarksTable, Bookmark
   Bookmark map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Bookmark(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      noteId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}note_id'])!,
-      offset: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}offset']),
-      label: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}label']),
-      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      offset: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}offset'],
+      ),
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
     );
   }
 
@@ -2036,7 +2541,13 @@ class Bookmark extends DataClass implements Insertable<Bookmark> {
   final int? offset;
   final String? label;
   final DateTime createdAt;
-  const Bookmark({required this.id, required this.noteId, this.offset, this.label, required this.createdAt});
+  const Bookmark({
+    required this.id,
+    required this.noteId,
+    this.offset,
+    this.label,
+    required this.createdAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2056,13 +2567,20 @@ class Bookmark extends DataClass implements Insertable<Bookmark> {
     return BookmarksCompanion(
       id: Value(id),
       noteId: Value(noteId),
-      offset: offset == null && nullToAbsent ? const Value.absent() : Value(offset),
-      label: label == null && nullToAbsent ? const Value.absent() : Value(label),
+      offset: offset == null && nullToAbsent
+          ? const Value.absent()
+          : Value(offset),
+      label: label == null && nullToAbsent
+          ? const Value.absent()
+          : Value(label),
       createdAt: Value(createdAt),
     );
   }
 
-  factory Bookmark.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory Bookmark.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Bookmark(
       id: serializer.fromJson<String>(json['id']),
@@ -2231,7 +2749,8 @@ class BookmarksCompanion extends UpdateCompanion<Bookmark> {
   }
 }
 
-class $VerseStylesTable extends VerseStyles with TableInfo<$VerseStylesTable, VerseStyleRow> {
+class $VerseStylesTable extends VerseStyles
+    with TableInfo<$VerseStylesTable, VerseStyleRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2263,7 +2782,9 @@ class $VerseStylesTable extends VerseStyles with TableInfo<$VerseStylesTable, Ve
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -2280,7 +2801,10 @@ class $VerseStylesTable extends VerseStyles with TableInfo<$VerseStylesTable, Ve
   String get actualTableName => $name;
   static const String $name = 'verse_styles';
   @override
-  VerificationContext validateIntegrity(Insertable<VerseStyleRow> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<VerseStyleRow> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -2289,17 +2813,26 @@ class $VerseStylesTable extends VerseStyles with TableInfo<$VerseStylesTable, Ve
       context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('json')) {
-      context.handle(_jsonMeta, json.isAcceptableOrUnknown(data['json']!, _jsonMeta));
+      context.handle(
+        _jsonMeta,
+        json.isAcceptableOrUnknown(data['json']!, _jsonMeta),
+      );
     } else if (isInserting) {
       context.missing(_jsonMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
@@ -2312,10 +2845,22 @@ class $VerseStylesTable extends VerseStyles with TableInfo<$VerseStylesTable, Ve
   VerseStyleRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return VerseStyleRow(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
-      json: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}json'])!,
-      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      json: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
     );
   }
 
@@ -2330,7 +2875,12 @@ class VerseStyleRow extends DataClass implements Insertable<VerseStyleRow> {
   final String name;
   final String json;
   final DateTime createdAt;
-  const VerseStyleRow({required this.id, required this.name, required this.json, required this.createdAt});
+  const VerseStyleRow({
+    required this.id,
+    required this.name,
+    required this.json,
+    required this.createdAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2342,10 +2892,18 @@ class VerseStyleRow extends DataClass implements Insertable<VerseStyleRow> {
   }
 
   VerseStylesCompanion toCompanion(bool nullToAbsent) {
-    return VerseStylesCompanion(id: Value(id), name: Value(name), json: Value(json), createdAt: Value(createdAt));
+    return VerseStylesCompanion(
+      id: Value(id),
+      name: Value(name),
+      json: Value(json),
+      createdAt: Value(createdAt),
+    );
   }
 
-  factory VerseStyleRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory VerseStyleRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return VerseStyleRow(
       id: serializer.fromJson<String>(json['id']),
@@ -2365,7 +2923,12 @@ class VerseStyleRow extends DataClass implements Insertable<VerseStyleRow> {
     };
   }
 
-  VerseStyleRow copyWith({String? id, String? name, String? json, DateTime? createdAt}) => VerseStyleRow(
+  VerseStyleRow copyWith({
+    String? id,
+    String? name,
+    String? json,
+    DateTime? createdAt,
+  }) => VerseStyleRow(
     id: id ?? this.id,
     name: name ?? this.name,
     json: json ?? this.json,
@@ -2505,7 +3068,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BookmarksTable bookmarks = $BookmarksTable(this);
   late final $VerseStylesTable verseStyles = $VerseStylesTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     notes,
@@ -2521,27 +3085,45 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
     WritePropagation(
-      on: TableUpdateQuery.onTableName('notes', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('note_themes', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('themes', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'themes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('note_themes', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('notes', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('note_speakers', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('speakers', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'speakers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('note_speakers', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('notes', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('note_verses', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('notes', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('bookmarks', kind: UpdateKind.delete)],
     ),
   ]);
@@ -2554,6 +3136,8 @@ typedef $$NotesTableCreateCompanionBuilder = NotesCompanion Function({
   Value<String?> documentJson,
   Value<String?> inkJson,
   required String paper,
+  Value<int?> paperColor,
+  Value<String?> paperPhoto,
   Value<String?> categoryId,
   Value<String?> eventLabel,
   required DateTime createdAt,
@@ -2568,6 +3152,8 @@ typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<String?> documentJson,
   Value<String?> inkJson,
   Value<String> paper,
+  Value<int?> paperColor,
+  Value<String?> paperPhoto,
   Value<String?> categoryId,
   Value<String?> eventLabel,
   Value<DateTime> createdAt,
@@ -2576,11 +3162,15 @@ typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<int> rowid,
 });
 
-final class $$NotesTableReferences extends BaseReferences<_$AppDatabase, $NotesTable, Note> {
+final class $$NotesTableReferences
+    extends BaseReferences<_$AppDatabase, $NotesTable, Note> {
   $$NotesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$NoteThemesTable, List<NoteTheme>> _noteThemesRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.noteThemes, aliasName: 'notes__id__note_themes__note_id');
+  static MultiTypedResultKey<$NoteThemesTable, List<NoteTheme>>
+  _noteThemesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteThemes,
+    aliasName: 'notes__id__note_themes__note_id',
+  );
 
   $$NoteThemesTableProcessedTableManager get noteThemesRefs {
     final manager = $$NoteThemesTableTableManager(
@@ -2589,11 +3179,16 @@ final class $$NotesTableReferences extends BaseReferences<_$AppDatabase, $NotesT
     ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_noteThemesRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 
-  static MultiTypedResultKey<$NoteSpeakersTable, List<NoteSpeaker>> _noteSpeakersRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.noteSpeakers, aliasName: 'notes__id__note_speakers__note_id');
+  static MultiTypedResultKey<$NoteSpeakersTable, List<NoteSpeaker>>
+  _noteSpeakersRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteSpeakers,
+    aliasName: 'notes__id__note_speakers__note_id',
+  );
 
   $$NoteSpeakersTableProcessedTableManager get noteSpeakersRefs {
     final manager = $$NoteSpeakersTableTableManager(
@@ -2602,11 +3197,16 @@ final class $$NotesTableReferences extends BaseReferences<_$AppDatabase, $NotesT
     ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_noteSpeakersRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 
-  static MultiTypedResultKey<$NoteVersesTable, List<NoteVerse>> _noteVersesRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.noteVerses, aliasName: 'notes__id__note_verses__note_id');
+  static MultiTypedResultKey<$NoteVersesTable, List<NoteVerse>>
+  _noteVersesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteVerses,
+    aliasName: 'notes__id__note_verses__note_id',
+  );
 
   $$NoteVersesTableProcessedTableManager get noteVersesRefs {
     final manager = $$NoteVersesTableTableManager(
@@ -2615,11 +3215,16 @@ final class $$NotesTableReferences extends BaseReferences<_$AppDatabase, $NotesT
     ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_noteVersesRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 
-  static MultiTypedResultKey<$BookmarksTable, List<Bookmark>> _bookmarksRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.bookmarks, aliasName: 'notes__id__bookmarks__note_id');
+  static MultiTypedResultKey<$BookmarksTable, List<Bookmark>>
+  _bookmarksRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.bookmarks,
+    aliasName: 'notes__id__bookmarks__note_id',
+  );
 
   $$BookmarksTableProcessedTableManager get bookmarksRefs {
     final manager = $$BookmarksTableTableManager(
@@ -2628,7 +3233,9 @@ final class $$NotesTableReferences extends BaseReferences<_$AppDatabase, $NotesT
     ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_bookmarksRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 }
 
@@ -2640,112 +3247,174 @@ class $$NotesTableFilterComposer extends Composer<_$AppDatabase, $NotesTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get title =>
-      $composableBuilder(column: $table.title, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get plainText =>
-      $composableBuilder(column: $table.plainText, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get plainText => $composableBuilder(
+    column: $table.plainText,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get documentJson =>
-      $composableBuilder(column: $table.documentJson, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get inkJson =>
-      $composableBuilder(column: $table.inkJson, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get inkJson => $composableBuilder(
+    column: $table.inkJson,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get paper =>
-      $composableBuilder(column: $table.paper, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get paper => $composableBuilder(
+    column: $table.paper,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get categoryId =>
-      $composableBuilder(column: $table.categoryId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get paperColor => $composableBuilder(
+    column: $table.paperColor,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get eventLabel =>
-      $composableBuilder(column: $table.eventLabel, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get paperPhoto => $composableBuilder(
+    column: $table.paperPhoto,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get eventLabel => $composableBuilder(
+    column: $table.eventLabel,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get trashedAt =>
-      $composableBuilder(column: $table.trashedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  Expression<bool> noteThemesRefs(Expression<bool> Function($$NoteThemesTableFilterComposer f) f) {
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get trashedAt => $composableBuilder(
+    column: $table.trashedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> noteThemesRefs(
+    Expression<bool> Function($$NoteThemesTableFilterComposer f) f,
+  ) {
     final $$NoteThemesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteThemes,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteThemesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteThemesTableFilterComposer(
             $db: $db,
             $table: $db.noteThemes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> noteSpeakersRefs(Expression<bool> Function($$NoteSpeakersTableFilterComposer f) f) {
+  Expression<bool> noteSpeakersRefs(
+    Expression<bool> Function($$NoteSpeakersTableFilterComposer f) f,
+  ) {
     final $$NoteSpeakersTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteSpeakers,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteSpeakersTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteSpeakersTableFilterComposer(
             $db: $db,
             $table: $db.noteSpeakers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> noteVersesRefs(Expression<bool> Function($$NoteVersesTableFilterComposer f) f) {
+  Expression<bool> noteVersesRefs(
+    Expression<bool> Function($$NoteVersesTableFilterComposer f) f,
+  ) {
     final $$NoteVersesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteVerses,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteVersesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteVersesTableFilterComposer(
             $db: $db,
             $table: $db.noteVerses,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> bookmarksRefs(Expression<bool> Function($$BookmarksTableFilterComposer f) f) {
+  Expression<bool> bookmarksRefs(
+    Expression<bool> Function($$BookmarksTableFilterComposer f) f,
+  ) {
     final $$BookmarksTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.bookmarks,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$BookmarksTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BookmarksTableFilterComposer(
             $db: $db,
             $table: $db.bookmarks,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$NotesTableOrderingComposer extends Composer<_$AppDatabase, $NotesTable> {
+class $$NotesTableOrderingComposer
+    extends Composer<_$AppDatabase, $NotesTable> {
   $$NotesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2753,40 +3422,74 @@ class $$NotesTableOrderingComposer extends Composer<_$AppDatabase, $NotesTable> 
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get title =>
-      $composableBuilder(column: $table.title, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get plainText =>
-      $composableBuilder(column: $table.plainText, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get plainText => $composableBuilder(
+    column: $table.plainText,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get documentJson =>
-      $composableBuilder(column: $table.documentJson, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get inkJson =>
-      $composableBuilder(column: $table.inkJson, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get inkJson => $composableBuilder(
+    column: $table.inkJson,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get paper =>
-      $composableBuilder(column: $table.paper, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get paper => $composableBuilder(
+    column: $table.paper,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get categoryId =>
-      $composableBuilder(column: $table.categoryId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get paperColor => $composableBuilder(
+    column: $table.paperColor,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get eventLabel =>
-      $composableBuilder(column: $table.eventLabel, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get paperPhoto => $composableBuilder(
+    column: $table.paperPhoto,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get eventLabel => $composableBuilder(
+    column: $table.eventLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get trashedAt =>
-      $composableBuilder(column: $table.trashedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get trashedAt => $composableBuilder(
+    column: $table.trashedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$NotesTableAnnotationComposer extends Composer<_$AppDatabase, $NotesTable> {
+class $$NotesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NotesTable> {
   $$NotesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2794,96 +3497,150 @@ class $$NotesTableAnnotationComposer extends Composer<_$AppDatabase, $NotesTable
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumn<String> get plainText => $composableBuilder(column: $table.plainText, builder: (column) => column);
+  GeneratedColumn<String> get plainText =>
+      $composableBuilder(column: $table.plainText, builder: (column) => column);
 
-  GeneratedColumn<String> get documentJson =>
-      $composableBuilder(column: $table.documentJson, builder: (column) => column);
+  GeneratedColumn<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get inkJson => $composableBuilder(column: $table.inkJson, builder: (column) => column);
+  GeneratedColumn<String> get inkJson =>
+      $composableBuilder(column: $table.inkJson, builder: (column) => column);
 
-  GeneratedColumn<String> get paper => $composableBuilder(column: $table.paper, builder: (column) => column);
+  GeneratedColumn<String> get paper =>
+      $composableBuilder(column: $table.paper, builder: (column) => column);
 
-  GeneratedColumn<String> get categoryId => $composableBuilder(column: $table.categoryId, builder: (column) => column);
+  GeneratedColumn<int> get paperColor => $composableBuilder(
+    column: $table.paperColor,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get eventLabel => $composableBuilder(column: $table.eventLabel, builder: (column) => column);
+  GeneratedColumn<String> get paperPhoto => $composableBuilder(
+    column: $table.paperPhoto,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<String> get eventLabel => $composableBuilder(
+    column: $table.eventLabel,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get trashedAt => $composableBuilder(column: $table.trashedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  Expression<T> noteThemesRefs<T extends Object>(Expression<T> Function($$NoteThemesTableAnnotationComposer a) f) {
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get trashedAt =>
+      $composableBuilder(column: $table.trashedAt, builder: (column) => column);
+
+  Expression<T> noteThemesRefs<T extends Object>(
+    Expression<T> Function($$NoteThemesTableAnnotationComposer a) f,
+  ) {
     final $$NoteThemesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteThemes,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteThemesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteThemesTableAnnotationComposer(
             $db: $db,
             $table: $db.noteThemes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> noteSpeakersRefs<T extends Object>(Expression<T> Function($$NoteSpeakersTableAnnotationComposer a) f) {
+  Expression<T> noteSpeakersRefs<T extends Object>(
+    Expression<T> Function($$NoteSpeakersTableAnnotationComposer a) f,
+  ) {
     final $$NoteSpeakersTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteSpeakers,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteSpeakersTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteSpeakersTableAnnotationComposer(
             $db: $db,
             $table: $db.noteSpeakers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> noteVersesRefs<T extends Object>(Expression<T> Function($$NoteVersesTableAnnotationComposer a) f) {
+  Expression<T> noteVersesRefs<T extends Object>(
+    Expression<T> Function($$NoteVersesTableAnnotationComposer a) f,
+  ) {
     final $$NoteVersesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteVerses,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteVersesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteVersesTableAnnotationComposer(
             $db: $db,
             $table: $db.noteVerses,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> bookmarksRefs<T extends Object>(Expression<T> Function($$BookmarksTableAnnotationComposer a) f) {
+  Expression<T> bookmarksRefs<T extends Object>(
+    Expression<T> Function($$BookmarksTableAnnotationComposer a) f,
+  ) {
     final $$BookmarksTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.bookmarks,
       getReferencedColumn: (t) => t.noteId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$BookmarksTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BookmarksTableAnnotationComposer(
             $db: $db,
             $table: $db.bookmarks,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -2903,16 +3660,24 @@ class $$NotesTableTableManager
           $$NotesTableUpdateCompanionBuilder,
           (Note, $$NotesTableReferences),
           Note,
-          PrefetchHooks Function({bool noteThemesRefs, bool noteSpeakersRefs, bool noteVersesRefs, bool bookmarksRefs})
+          PrefetchHooks Function({
+            bool noteThemesRefs,
+            bool noteSpeakersRefs,
+            bool noteVersesRefs,
+            bool bookmarksRefs,
+          })
         > {
   $$NotesTableTableManager(_$AppDatabase db, $NotesTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$NotesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$NotesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$NotesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$NotesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NotesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NotesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -2921,6 +3686,8 @@ class $$NotesTableTableManager
                 Value<String?> documentJson = const Value.absent(),
                 Value<String?> inkJson = const Value.absent(),
                 Value<String> paper = const Value.absent(),
+                Value<int?> paperColor = const Value.absent(),
+                Value<String?> paperPhoto = const Value.absent(),
                 Value<String?> categoryId = const Value.absent(),
                 Value<String?> eventLabel = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -2934,6 +3701,8 @@ class $$NotesTableTableManager
                 documentJson: documentJson,
                 inkJson: inkJson,
                 paper: paper,
+                paperColor: paperColor,
+                paperPhoto: paperPhoto,
                 categoryId: categoryId,
                 eventLabel: eventLabel,
                 createdAt: createdAt,
@@ -2949,6 +3718,8 @@ class $$NotesTableTableManager
                 Value<String?> documentJson = const Value.absent(),
                 Value<String?> inkJson = const Value.absent(),
                 required String paper,
+                Value<int?> paperColor = const Value.absent(),
+                Value<String?> paperPhoto = const Value.absent(),
                 Value<String?> categoryId = const Value.absent(),
                 Value<String?> eventLabel = const Value.absent(),
                 required DateTime createdAt,
@@ -2962,6 +3733,8 @@ class $$NotesTableTableManager
                 documentJson: documentJson,
                 inkJson: inkJson,
                 paper: paper,
+                paperColor: paperColor,
+                paperPhoto: paperPhoto,
                 categoryId: categoryId,
                 eventLabel: eventLabel,
                 createdAt: createdAt,
@@ -2969,10 +3742,21 @@ class $$NotesTableTableManager
                 trashedAt: trashedAt,
                 rowid: rowid,
               ),
-          withReferenceMapper: (p0) =>
-              p0.map((e) => (e.readTable<$NotesTable, Note>(table), $$NotesTableReferences(db, table, e))).toList(),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NotesTable, Note>(table),
+                  $$NotesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
           prefetchHooksCallback:
-              ({noteThemesRefs = false, noteSpeakersRefs = false, noteVersesRefs = false, bookmarksRefs = false}) {
+              ({
+                noteThemesRefs = false,
+                noteSpeakersRefs = false,
+                noteVersesRefs = false,
+                bookmarksRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
@@ -2985,37 +3769,81 @@ class $$NotesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (noteThemesRefs)
-                        await $_getPrefetchedDataByColumns<Note, $NotesTable, NoteTheme, $NoteThemesTable>(
+                        await $_getPrefetchedDataByColumns<
+                          Note,
+                          $NotesTable,
+                          NoteTheme,
+                          $NoteThemesTable
+                        >(
                           currentTable: table,
-                          referencedTable: $$NotesTableReferences._noteThemesRefsTable(db),
-                          managerFromTypedResult: (p0) => $$NotesTableReferences(db, table, p0).noteThemesRefs,
+                          referencedTable: $$NotesTableReferences
+                              ._noteThemesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).noteThemesRefs,
                           currentColumn: 'id',
                           referencedColumn: 'note_id',
                           typedResults: items,
                         ),
                       if (noteSpeakersRefs)
-                        await $_getPrefetchedDataByColumns<Note, $NotesTable, NoteSpeaker, $NoteSpeakersTable>(
+                        await $_getPrefetchedDataByColumns<
+                          Note,
+                          $NotesTable,
+                          NoteSpeaker,
+                          $NoteSpeakersTable
+                        >(
                           currentTable: table,
-                          referencedTable: $$NotesTableReferences._noteSpeakersRefsTable(db),
-                          managerFromTypedResult: (p0) => $$NotesTableReferences(db, table, p0).noteSpeakersRefs,
+                          referencedTable: $$NotesTableReferences
+                              ._noteSpeakersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).noteSpeakersRefs,
                           currentColumn: 'id',
                           referencedColumn: 'note_id',
                           typedResults: items,
                         ),
                       if (noteVersesRefs)
-                        await $_getPrefetchedDataByColumns<Note, $NotesTable, NoteVerse, $NoteVersesTable>(
+                        await $_getPrefetchedDataByColumns<
+                          Note,
+                          $NotesTable,
+                          NoteVerse,
+                          $NoteVersesTable
+                        >(
                           currentTable: table,
-                          referencedTable: $$NotesTableReferences._noteVersesRefsTable(db),
-                          managerFromTypedResult: (p0) => $$NotesTableReferences(db, table, p0).noteVersesRefs,
+                          referencedTable: $$NotesTableReferences
+                              ._noteVersesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).noteVersesRefs,
                           currentColumn: 'id',
                           referencedColumn: 'note_id',
                           typedResults: items,
                         ),
                       if (bookmarksRefs)
-                        await $_getPrefetchedDataByColumns<Note, $NotesTable, Bookmark, $BookmarksTable>(
+                        await $_getPrefetchedDataByColumns<
+                          Note,
+                          $NotesTable,
+                          Bookmark,
+                          $BookmarksTable
+                        >(
                           currentTable: table,
-                          referencedTable: $$NotesTableReferences._bookmarksRefsTable(db),
-                          managerFromTypedResult: (p0) => $$NotesTableReferences(db, table, p0).bookmarksRefs,
+                          referencedTable: $$NotesTableReferences
+                              ._bookmarksRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).bookmarksRefs,
                           currentColumn: 'id',
                           referencedColumn: 'note_id',
                           typedResults: items,
@@ -3040,7 +3868,12 @@ typedef $$NotesTableProcessedTableManager =
       $$NotesTableUpdateCompanionBuilder,
       (Note, $$NotesTableReferences),
       Note,
-      PrefetchHooks Function({bool noteThemesRefs, bool noteSpeakersRefs, bool noteVersesRefs, bool bookmarksRefs})
+      PrefetchHooks Function({
+        bool noteThemesRefs,
+        bool noteSpeakersRefs,
+        bool noteVersesRefs,
+        bool bookmarksRefs,
+      })
     >;
 typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
   required String id,
@@ -3057,7 +3890,8 @@ typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
   Value<int> rowid,
 });
 
-class $$CategoriesTableFilterComposer extends Composer<_$AppDatabase, $CategoriesTable> {
+class $$CategoriesTableFilterComposer
+    extends Composer<_$AppDatabase, $CategoriesTable> {
   $$CategoriesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3065,18 +3899,29 @@ class $$CategoriesTableFilterComposer extends Composer<_$AppDatabase, $Categorie
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get parentId =>
-      $composableBuilder(column: $table.parentId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get parentId => $composableBuilder(
+    column: $table.parentId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get position =>
-      $composableBuilder(column: $table.position, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
-class $$CategoriesTableOrderingComposer extends Composer<_$AppDatabase, $CategoriesTable> {
+class $$CategoriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CategoriesTable> {
   $$CategoriesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3084,19 +3929,29 @@ class $$CategoriesTableOrderingComposer extends Composer<_$AppDatabase, $Categor
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get parentId =>
-      $composableBuilder(column: $table.parentId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get parentId => $composableBuilder(
+    column: $table.parentId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get position =>
-      $composableBuilder(column: $table.position, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$CategoriesTableAnnotationComposer extends Composer<_$AppDatabase, $CategoriesTable> {
+class $$CategoriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CategoriesTable> {
   $$CategoriesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3104,13 +3959,17 @@ class $$CategoriesTableAnnotationComposer extends Composer<_$AppDatabase, $Categ
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get parentId => $composableBuilder(column: $table.parentId, builder: (column) => column);
+  GeneratedColumn<String> get parentId =>
+      $composableBuilder(column: $table.parentId, builder: (column) => column);
 
-  GeneratedColumn<int> get position => $composableBuilder(column: $table.position, builder: (column) => column);
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
 }
 
 class $$CategoriesTableTableManager
@@ -3133,28 +3992,49 @@ class $$CategoriesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$CategoriesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$CategoriesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$CategoriesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> name = const Value.absent(),
-            Value<String?> parentId = const Value.absent(),
-            Value<int> position = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => CategoriesCompanion(id: id, name: name, parentId: parentId, position: position, rowid: rowid),
-          createCompanionCallback: ({
-            required String id,
-            required String name,
-            Value<String?> parentId = const Value.absent(),
-            Value<int> position = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => CategoriesCompanion.insert(id: id, name: name, parentId: parentId, position: position, rowid: rowid),
+          createFilteringComposer: () =>
+              $$CategoriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CategoriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CategoriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CategoriesCompanion(
+                id: id,
+                name: name,
+                parentId: parentId,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String?> parentId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CategoriesCompanion.insert(
+                id: id,
+                name: name,
+                parentId: parentId,
+                position: position,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$CategoriesTable, Category>(table),
-                  BaseReferences<_$AppDatabase, $CategoriesTable, Category>(db, table, e),
+                  BaseReferences<_$AppDatabase, $CategoriesTable, Category>(
+                    db,
+                    table,
+                    e,
+                  ),
                 ),
               )
               .toList(),
@@ -3190,11 +4070,15 @@ typedef $$ThemesTableUpdateCompanionBuilder = ThemesCompanion Function({
   Value<int> rowid,
 });
 
-final class $$ThemesTableReferences extends BaseReferences<_$AppDatabase, $ThemesTable, Theme> {
+final class $$ThemesTableReferences
+    extends BaseReferences<_$AppDatabase, $ThemesTable, Theme> {
   $$ThemesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$NoteThemesTable, List<NoteTheme>> _noteThemesRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.noteThemes, aliasName: 'themes__id__note_themes__theme_id');
+  static MultiTypedResultKey<$NoteThemesTable, List<NoteTheme>>
+  _noteThemesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteThemes,
+    aliasName: 'themes__id__note_themes__theme_id',
+  );
 
   $$NoteThemesTableProcessedTableManager get noteThemesRefs {
     final manager = $$NoteThemesTableTableManager(
@@ -3203,11 +4087,14 @@ final class $$ThemesTableReferences extends BaseReferences<_$AppDatabase, $Theme
     ).filter((f) => f.themeId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_noteThemesRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 }
 
-class $$ThemesTableFilterComposer extends Composer<_$AppDatabase, $ThemesTable> {
+class $$ThemesTableFilterComposer
+    extends Composer<_$AppDatabase, $ThemesTable> {
   $$ThemesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3215,33 +4102,49 @@ class $$ThemesTableFilterComposer extends Composer<_$AppDatabase, $ThemesTable> 
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get parentId =>
-      $composableBuilder(column: $table.parentId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get parentId => $composableBuilder(
+    column: $table.parentId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  Expression<bool> noteThemesRefs(Expression<bool> Function($$NoteThemesTableFilterComposer f) f) {
+  Expression<bool> noteThemesRefs(
+    Expression<bool> Function($$NoteThemesTableFilterComposer f) f,
+  ) {
     final $$NoteThemesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteThemes,
       getReferencedColumn: (t) => t.themeId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteThemesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteThemesTableFilterComposer(
             $db: $db,
             $table: $db.noteThemes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$ThemesTableOrderingComposer extends Composer<_$AppDatabase, $ThemesTable> {
+class $$ThemesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ThemesTable> {
   $$ThemesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3249,16 +4152,24 @@ class $$ThemesTableOrderingComposer extends Composer<_$AppDatabase, $ThemesTable
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get parentId =>
-      $composableBuilder(column: $table.parentId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get parentId => $composableBuilder(
+    column: $table.parentId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$ThemesTableAnnotationComposer extends Composer<_$AppDatabase, $ThemesTable> {
+class $$ThemesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ThemesTable> {
   $$ThemesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3266,25 +4177,35 @@ class $$ThemesTableAnnotationComposer extends Composer<_$AppDatabase, $ThemesTab
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get parentId => $composableBuilder(column: $table.parentId, builder: (column) => column);
+  GeneratedColumn<String> get parentId =>
+      $composableBuilder(column: $table.parentId, builder: (column) => column);
 
-  Expression<T> noteThemesRefs<T extends Object>(Expression<T> Function($$NoteThemesTableAnnotationComposer a) f) {
+  Expression<T> noteThemesRefs<T extends Object>(
+    Expression<T> Function($$NoteThemesTableAnnotationComposer a) f,
+  ) {
     final $$NoteThemesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteThemes,
       getReferencedColumn: (t) => t.themeId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteThemesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteThemesTableAnnotationComposer(
             $db: $db,
             $table: $db.noteThemes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -3311,23 +4232,44 @@ class $$ThemesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$ThemesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$ThemesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$ThemesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> name = const Value.absent(),
-            Value<String?> parentId = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => ThemesCompanion(id: id, name: name, parentId: parentId, rowid: rowid),
-          createCompanionCallback: ({
-            required String id,
-            required String name,
-            Value<String?> parentId = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => ThemesCompanion.insert(id: id, name: name, parentId: parentId, rowid: rowid),
-          withReferenceMapper: (p0) =>
-              p0.map((e) => (e.readTable<$ThemesTable, Theme>(table), $$ThemesTableReferences(db, table, e))).toList(),
+          createFilteringComposer: () =>
+              $$ThemesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ThemesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ThemesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ThemesCompanion(
+                id: id,
+                name: name,
+                parentId: parentId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String?> parentId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ThemesCompanion.insert(
+                id: id,
+                name: name,
+                parentId: parentId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ThemesTable, Theme>(table),
+                  $$ThemesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
           prefetchHooksCallback: ({noteThemesRefs = false}) {
             return PrefetchHooks(
               db: db,
@@ -3336,10 +4278,17 @@ class $$ThemesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (noteThemesRefs)
-                    await $_getPrefetchedDataByColumns<Theme, $ThemesTable, NoteTheme, $NoteThemesTable>(
+                    await $_getPrefetchedDataByColumns<
+                      Theme,
+                      $ThemesTable,
+                      NoteTheme,
+                      $NoteThemesTable
+                    >(
                       currentTable: table,
-                      referencedTable: $$ThemesTableReferences._noteThemesRefsTable(db),
-                      managerFromTypedResult: (p0) => $$ThemesTableReferences(db, table, p0).noteThemesRefs,
+                      referencedTable: $$ThemesTableReferences
+                          ._noteThemesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ThemesTableReferences(db, table, p0).noteThemesRefs,
                       currentColumn: 'id',
                       referencedColumn: 'theme_id',
                       typedResults: items,
@@ -3377,11 +4326,15 @@ typedef $$SpeakersTableUpdateCompanionBuilder = SpeakersCompanion Function({
   Value<int> rowid,
 });
 
-final class $$SpeakersTableReferences extends BaseReferences<_$AppDatabase, $SpeakersTable, Speaker> {
+final class $$SpeakersTableReferences
+    extends BaseReferences<_$AppDatabase, $SpeakersTable, Speaker> {
   $$SpeakersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$NoteSpeakersTable, List<NoteSpeaker>> _noteSpeakersRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.noteSpeakers, aliasName: 'speakers__id__note_speakers__speaker_id');
+  static MultiTypedResultKey<$NoteSpeakersTable, List<NoteSpeaker>>
+  _noteSpeakersRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteSpeakers,
+    aliasName: 'speakers__id__note_speakers__speaker_id',
+  );
 
   $$NoteSpeakersTableProcessedTableManager get noteSpeakersRefs {
     final manager = $$NoteSpeakersTableTableManager(
@@ -3390,11 +4343,14 @@ final class $$SpeakersTableReferences extends BaseReferences<_$AppDatabase, $Spe
     ).filter((f) => f.speakerId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_noteSpeakersRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 }
 
-class $$SpeakersTableFilterComposer extends Composer<_$AppDatabase, $SpeakersTable> {
+class $$SpeakersTableFilterComposer
+    extends Composer<_$AppDatabase, $SpeakersTable> {
   $$SpeakersTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3402,30 +4358,44 @@ class $$SpeakersTableFilterComposer extends Composer<_$AppDatabase, $SpeakersTab
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  Expression<bool> noteSpeakersRefs(Expression<bool> Function($$NoteSpeakersTableFilterComposer f) f) {
+  Expression<bool> noteSpeakersRefs(
+    Expression<bool> Function($$NoteSpeakersTableFilterComposer f) f,
+  ) {
     final $$NoteSpeakersTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteSpeakers,
       getReferencedColumn: (t) => t.speakerId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteSpeakersTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteSpeakersTableFilterComposer(
             $db: $db,
             $table: $db.noteSpeakers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$SpeakersTableOrderingComposer extends Composer<_$AppDatabase, $SpeakersTable> {
+class $$SpeakersTableOrderingComposer
+    extends Composer<_$AppDatabase, $SpeakersTable> {
   $$SpeakersTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3433,13 +4403,19 @@ class $$SpeakersTableOrderingComposer extends Composer<_$AppDatabase, $SpeakersT
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$SpeakersTableAnnotationComposer extends Composer<_$AppDatabase, $SpeakersTable> {
+class $$SpeakersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SpeakersTable> {
   $$SpeakersTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3447,23 +4423,32 @@ class $$SpeakersTableAnnotationComposer extends Composer<_$AppDatabase, $Speaker
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
 
-  Expression<T> noteSpeakersRefs<T extends Object>(Expression<T> Function($$NoteSpeakersTableAnnotationComposer a) f) {
+  Expression<T> noteSpeakersRefs<T extends Object>(
+    Expression<T> Function($$NoteSpeakersTableAnnotationComposer a) f,
+  ) {
     final $$NoteSpeakersTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.noteSpeakers,
       getReferencedColumn: (t) => t.speakerId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NoteSpeakersTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteSpeakersTableAnnotationComposer(
             $db: $db,
             $table: $db.noteSpeakers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -3490,9 +4475,12 @@ class $$SpeakersTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$SpeakersTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$SpeakersTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$SpeakersTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$SpeakersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SpeakersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SpeakersTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> id = const Value.absent(),
             Value<String> name = const Value.absent(),
@@ -3504,7 +4492,12 @@ class $$SpeakersTableTableManager
             Value<int> rowid = const Value.absent(),
           }) => SpeakersCompanion.insert(id: id, name: name, rowid: rowid),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable<$SpeakersTable, Speaker>(table), $$SpeakersTableReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$SpeakersTable, Speaker>(table),
+                  $$SpeakersTableReferences(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: ({noteSpeakersRefs = false}) {
             return PrefetchHooks(
@@ -3514,10 +4507,20 @@ class $$SpeakersTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (noteSpeakersRefs)
-                    await $_getPrefetchedDataByColumns<Speaker, $SpeakersTable, NoteSpeaker, $NoteSpeakersTable>(
+                    await $_getPrefetchedDataByColumns<
+                      Speaker,
+                      $SpeakersTable,
+                      NoteSpeaker,
+                      $NoteSpeakersTable
+                    >(
                       currentTable: table,
-                      referencedTable: $$SpeakersTableReferences._noteSpeakersRefsTable(db),
-                      managerFromTypedResult: (p0) => $$SpeakersTableReferences(db, table, p0).noteSpeakersRefs,
+                      referencedTable: $$SpeakersTableReferences
+                          ._noteSpeakersRefsTable(db),
+                      managerFromTypedResult: (p0) => $$SpeakersTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).noteSpeakersRefs,
                       currentColumn: 'id',
                       referencedColumn: 'speaker_id',
                       typedResults: items,
@@ -3555,33 +4558,47 @@ typedef $$NoteThemesTableUpdateCompanionBuilder = NoteThemesCompanion Function({
   Value<int> rowid,
 });
 
-final class $$NoteThemesTableReferences extends BaseReferences<_$AppDatabase, $NoteThemesTable, NoteTheme> {
+final class $$NoteThemesTableReferences
+    extends BaseReferences<_$AppDatabase, $NoteThemesTable, NoteTheme> {
   $$NoteThemesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $NotesTable _noteIdTable(_$AppDatabase db) => db.notes.createAlias('note_themes__note_id__notes__id');
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('note_themes__note_id__notes__id');
 
   $$NotesTableProcessedTableManager get noteId {
     final $_column = $_itemColumn<String>('note_id')!;
 
-    final manager = $$NotesTableTableManager($_db, $_db.notes).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 
-  static $ThemesTable _themeIdTable(_$AppDatabase db) => db.themes.createAlias('note_themes__theme_id__themes__id');
+  static $ThemesTable _themeIdTable(_$AppDatabase db) =>
+      db.themes.createAlias('note_themes__theme_id__themes__id');
 
   $$ThemesTableProcessedTableManager get themeId {
     final $_column = $_itemColumn<String>('theme_id')!;
 
-    final manager = $$ThemesTableTableManager($_db, $_db.themes).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$ThemesTableTableManager(
+      $_db,
+      $_db.themes,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_themeIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$NoteThemesTableFilterComposer extends Composer<_$AppDatabase, $NoteThemesTable> {
+class $$NoteThemesTableFilterComposer
+    extends Composer<_$AppDatabase, $NoteThemesTable> {
   $$NoteThemesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3595,13 +4612,18 @@ class $$NoteThemesTableFilterComposer extends Composer<_$AppDatabase, $NoteTheme
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3613,20 +4635,26 @@ class $$NoteThemesTableFilterComposer extends Composer<_$AppDatabase, $NoteTheme
       getCurrentColumn: (t) => t.themeId,
       referencedTable: $db.themes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$ThemesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ThemesTableFilterComposer(
             $db: $db,
             $table: $db.themes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$NoteThemesTableOrderingComposer extends Composer<_$AppDatabase, $NoteThemesTable> {
+class $$NoteThemesTableOrderingComposer
+    extends Composer<_$AppDatabase, $NoteThemesTable> {
   $$NoteThemesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3640,13 +4668,18 @@ class $$NoteThemesTableOrderingComposer extends Composer<_$AppDatabase, $NoteThe
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableOrderingComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3658,20 +4691,26 @@ class $$NoteThemesTableOrderingComposer extends Composer<_$AppDatabase, $NoteThe
       getCurrentColumn: (t) => t.themeId,
       referencedTable: $db.themes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$ThemesTableOrderingComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ThemesTableOrderingComposer(
             $db: $db,
             $table: $db.themes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$NoteThemesTableAnnotationComposer extends Composer<_$AppDatabase, $NoteThemesTable> {
+class $$NoteThemesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NoteThemesTable> {
   $$NoteThemesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3685,13 +4724,18 @@ class $$NoteThemesTableAnnotationComposer extends Composer<_$AppDatabase, $NoteT
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3703,13 +4747,18 @@ class $$NoteThemesTableAnnotationComposer extends Composer<_$AppDatabase, $NoteT
       getCurrentColumn: (t) => t.themeId,
       referencedTable: $db.themes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$ThemesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ThemesTableAnnotationComposer(
             $db: $db,
             $table: $db.themes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3736,21 +4785,39 @@ class $$NoteThemesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$NoteThemesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$NoteThemesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$NoteThemesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> noteId = const Value.absent(),
-            Value<String> themeId = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => NoteThemesCompanion(noteId: noteId, themeId: themeId, rowid: rowid),
-          createCompanionCallback: ({
-            required String noteId,
-            required String themeId,
-            Value<int> rowid = const Value.absent(),
-          }) => NoteThemesCompanion.insert(noteId: noteId, themeId: themeId, rowid: rowid),
+          createFilteringComposer: () =>
+              $$NoteThemesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NoteThemesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NoteThemesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> noteId = const Value.absent(),
+                Value<String> themeId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NoteThemesCompanion(
+                noteId: noteId,
+                themeId: themeId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String noteId,
+                required String themeId,
+                Value<int> rowid = const Value.absent(),
+              }) => NoteThemesCompanion.insert(
+                noteId: noteId,
+                themeId: themeId,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable<$NoteThemesTable, NoteTheme>(table), $$NoteThemesTableReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$NoteThemesTable, NoteTheme>(table),
+                  $$NoteThemesTableReferences(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: ({noteId = false, themeId = false}) {
             return PrefetchHooks(
@@ -3776,16 +4843,22 @@ class $$NoteThemesTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.noteId,
-                        referencedTable: $$NoteThemesTableReferences._noteIdTable(db),
-                        referencedColumn: $$NoteThemesTableReferences._noteIdTable(db).id,
+                        referencedTable: $$NoteThemesTableReferences
+                            ._noteIdTable(db),
+                        referencedColumn: $$NoteThemesTableReferences
+                            ._noteIdTable(db)
+                            .id,
                       ) as T;
                     }
                     if (themeId) {
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.themeId,
-                        referencedTable: $$NoteThemesTableReferences._themeIdTable(db),
-                        referencedColumn: $$NoteThemesTableReferences._themeIdTable(db).id,
+                        referencedTable: $$NoteThemesTableReferences
+                            ._themeIdTable(db),
+                        referencedColumn: $$NoteThemesTableReferences
+                            ._themeIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -3814,29 +4887,38 @@ typedef $$NoteThemesTableProcessedTableManager =
       NoteTheme,
       PrefetchHooks Function({bool noteId, bool themeId})
     >;
-typedef $$NoteSpeakersTableCreateCompanionBuilder = NoteSpeakersCompanion Function({
-  required String noteId,
-  required String speakerId,
-  Value<int> rowid,
-});
-typedef $$NoteSpeakersTableUpdateCompanionBuilder = NoteSpeakersCompanion Function({
-  Value<String> noteId,
-  Value<String> speakerId,
-  Value<int> rowid,
-});
+typedef $$NoteSpeakersTableCreateCompanionBuilder =
+    NoteSpeakersCompanion Function({
+      required String noteId,
+      required String speakerId,
+      Value<int> rowid,
+    });
+typedef $$NoteSpeakersTableUpdateCompanionBuilder =
+    NoteSpeakersCompanion Function({
+      Value<String> noteId,
+      Value<String> speakerId,
+      Value<int> rowid,
+    });
 
-final class $$NoteSpeakersTableReferences extends BaseReferences<_$AppDatabase, $NoteSpeakersTable, NoteSpeaker> {
+final class $$NoteSpeakersTableReferences
+    extends BaseReferences<_$AppDatabase, $NoteSpeakersTable, NoteSpeaker> {
   $$NoteSpeakersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $NotesTable _noteIdTable(_$AppDatabase db) => db.notes.createAlias('note_speakers__note_id__notes__id');
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('note_speakers__note_id__notes__id');
 
   $$NotesTableProcessedTableManager get noteId {
     final $_column = $_itemColumn<String>('note_id')!;
 
-    final manager = $$NotesTableTableManager($_db, $_db.notes).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 
   static $SpeakersTable _speakerIdTable(_$AppDatabase db) =>
@@ -3845,14 +4927,20 @@ final class $$NoteSpeakersTableReferences extends BaseReferences<_$AppDatabase, 
   $$SpeakersTableProcessedTableManager get speakerId {
     final $_column = $_itemColumn<String>('speaker_id')!;
 
-    final manager = $$SpeakersTableTableManager($_db, $_db.speakers).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$SpeakersTableTableManager(
+      $_db,
+      $_db.speakers,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_speakerIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$NoteSpeakersTableFilterComposer extends Composer<_$AppDatabase, $NoteSpeakersTable> {
+class $$NoteSpeakersTableFilterComposer
+    extends Composer<_$AppDatabase, $NoteSpeakersTable> {
   $$NoteSpeakersTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3866,13 +4954,18 @@ class $$NoteSpeakersTableFilterComposer extends Composer<_$AppDatabase, $NoteSpe
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3884,20 +4977,26 @@ class $$NoteSpeakersTableFilterComposer extends Composer<_$AppDatabase, $NoteSpe
       getCurrentColumn: (t) => t.speakerId,
       referencedTable: $db.speakers,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$SpeakersTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SpeakersTableFilterComposer(
             $db: $db,
             $table: $db.speakers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$NoteSpeakersTableOrderingComposer extends Composer<_$AppDatabase, $NoteSpeakersTable> {
+class $$NoteSpeakersTableOrderingComposer
+    extends Composer<_$AppDatabase, $NoteSpeakersTable> {
   $$NoteSpeakersTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3911,13 +5010,18 @@ class $$NoteSpeakersTableOrderingComposer extends Composer<_$AppDatabase, $NoteS
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableOrderingComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3929,20 +5033,26 @@ class $$NoteSpeakersTableOrderingComposer extends Composer<_$AppDatabase, $NoteS
       getCurrentColumn: (t) => t.speakerId,
       referencedTable: $db.speakers,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$SpeakersTableOrderingComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SpeakersTableOrderingComposer(
             $db: $db,
             $table: $db.speakers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$NoteSpeakersTableAnnotationComposer extends Composer<_$AppDatabase, $NoteSpeakersTable> {
+class $$NoteSpeakersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NoteSpeakersTable> {
   $$NoteSpeakersTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3956,13 +5066,18 @@ class $$NoteSpeakersTableAnnotationComposer extends Composer<_$AppDatabase, $Not
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3974,13 +5089,18 @@ class $$NoteSpeakersTableAnnotationComposer extends Composer<_$AppDatabase, $Not
       getCurrentColumn: (t) => t.speakerId,
       referencedTable: $db.speakers,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$SpeakersTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SpeakersTableAnnotationComposer(
             $db: $db,
             $table: $db.speakers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -4007,23 +5127,38 @@ class $$NoteSpeakersTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$NoteSpeakersTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$NoteSpeakersTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$NoteSpeakersTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> noteId = const Value.absent(),
-            Value<String> speakerId = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => NoteSpeakersCompanion(noteId: noteId, speakerId: speakerId, rowid: rowid),
-          createCompanionCallback: ({
-            required String noteId,
-            required String speakerId,
-            Value<int> rowid = const Value.absent(),
-          }) => NoteSpeakersCompanion.insert(noteId: noteId, speakerId: speakerId, rowid: rowid),
+          createFilteringComposer: () =>
+              $$NoteSpeakersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NoteSpeakersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NoteSpeakersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> noteId = const Value.absent(),
+                Value<String> speakerId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NoteSpeakersCompanion(
+                noteId: noteId,
+                speakerId: speakerId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String noteId,
+                required String speakerId,
+                Value<int> rowid = const Value.absent(),
+              }) => NoteSpeakersCompanion.insert(
+                noteId: noteId,
+                speakerId: speakerId,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable<$NoteSpeakersTable, NoteSpeaker>(table), $$NoteSpeakersTableReferences(db, table, e)),
+                (e) => (
+                  e.readTable<$NoteSpeakersTable, NoteSpeaker>(table),
+                  $$NoteSpeakersTableReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback: ({noteId = false, speakerId = false}) {
@@ -4050,16 +5185,22 @@ class $$NoteSpeakersTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.noteId,
-                        referencedTable: $$NoteSpeakersTableReferences._noteIdTable(db),
-                        referencedColumn: $$NoteSpeakersTableReferences._noteIdTable(db).id,
+                        referencedTable: $$NoteSpeakersTableReferences
+                            ._noteIdTable(db),
+                        referencedColumn: $$NoteSpeakersTableReferences
+                            ._noteIdTable(db)
+                            .id,
                       ) as T;
                     }
                     if (speakerId) {
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.speakerId,
-                        referencedTable: $$NoteSpeakersTableReferences._speakerIdTable(db),
-                        referencedColumn: $$NoteSpeakersTableReferences._speakerIdTable(db).id,
+                        referencedTable: $$NoteSpeakersTableReferences
+                            ._speakerIdTable(db),
+                        referencedColumn: $$NoteSpeakersTableReferences
+                            ._speakerIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -4107,22 +5248,30 @@ typedef $$NoteVersesTableUpdateCompanionBuilder = NoteVersesCompanion Function({
   Value<int> rowid,
 });
 
-final class $$NoteVersesTableReferences extends BaseReferences<_$AppDatabase, $NoteVersesTable, NoteVerse> {
+final class $$NoteVersesTableReferences
+    extends BaseReferences<_$AppDatabase, $NoteVersesTable, NoteVerse> {
   $$NoteVersesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $NotesTable _noteIdTable(_$AppDatabase db) => db.notes.createAlias('note_verses__note_id__notes__id');
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('note_verses__note_id__notes__id');
 
   $$NotesTableProcessedTableManager get noteId {
     final $_column = $_itemColumn<String>('note_id')!;
 
-    final manager = $$NotesTableTableManager($_db, $_db.notes).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$NoteVersesTableFilterComposer extends Composer<_$AppDatabase, $NoteVersesTable> {
+class $$NoteVersesTableFilterComposer
+    extends Composer<_$AppDatabase, $NoteVersesTable> {
   $$NoteVersesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4130,19 +5279,30 @@ class $$NoteVersesTableFilterComposer extends Composer<_$AppDatabase, $NoteVerse
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get position =>
-      $composableBuilder(column: $table.position, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get book => $composableBuilder(column: $table.book, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get book => $composableBuilder(
+    column: $table.book,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get chapter =>
-      $composableBuilder(column: $table.chapter, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get chapter => $composableBuilder(
+    column: $table.chapter,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get verseStart =>
-      $composableBuilder(column: $table.verseStart, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get verseStart => $composableBuilder(
+    column: $table.verseStart,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get verseEnd =>
-      $composableBuilder(column: $table.verseEnd, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get verseEnd => $composableBuilder(
+    column: $table.verseEnd,
+    builder: (column) => ColumnFilters(column),
+  );
 
   $$NotesTableFilterComposer get noteId {
     final $$NotesTableFilterComposer composer = $composerBuilder(
@@ -4150,20 +5310,26 @@ class $$NoteVersesTableFilterComposer extends Composer<_$AppDatabase, $NoteVerse
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$NoteVersesTableOrderingComposer extends Composer<_$AppDatabase, $NoteVersesTable> {
+class $$NoteVersesTableOrderingComposer
+    extends Composer<_$AppDatabase, $NoteVersesTable> {
   $$NoteVersesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4171,20 +5337,30 @@ class $$NoteVersesTableOrderingComposer extends Composer<_$AppDatabase, $NoteVer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get position =>
-      $composableBuilder(column: $table.position, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get book =>
-      $composableBuilder(column: $table.book, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get book => $composableBuilder(
+    column: $table.book,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get chapter =>
-      $composableBuilder(column: $table.chapter, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get chapter => $composableBuilder(
+    column: $table.chapter,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get verseStart =>
-      $composableBuilder(column: $table.verseStart, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get verseStart => $composableBuilder(
+    column: $table.verseStart,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get verseEnd =>
-      $composableBuilder(column: $table.verseEnd, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get verseEnd => $composableBuilder(
+    column: $table.verseEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$NotesTableOrderingComposer get noteId {
     final $$NotesTableOrderingComposer composer = $composerBuilder(
@@ -4192,20 +5368,26 @@ class $$NoteVersesTableOrderingComposer extends Composer<_$AppDatabase, $NoteVer
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableOrderingComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$NoteVersesTableAnnotationComposer extends Composer<_$AppDatabase, $NoteVersesTable> {
+class $$NoteVersesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NoteVersesTable> {
   $$NoteVersesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4213,15 +5395,22 @@ class $$NoteVersesTableAnnotationComposer extends Composer<_$AppDatabase, $NoteV
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get position => $composableBuilder(column: $table.position, builder: (column) => column);
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
 
-  GeneratedColumn<String> get book => $composableBuilder(column: $table.book, builder: (column) => column);
+  GeneratedColumn<String> get book =>
+      $composableBuilder(column: $table.book, builder: (column) => column);
 
-  GeneratedColumn<int> get chapter => $composableBuilder(column: $table.chapter, builder: (column) => column);
+  GeneratedColumn<int> get chapter =>
+      $composableBuilder(column: $table.chapter, builder: (column) => column);
 
-  GeneratedColumn<int> get verseStart => $composableBuilder(column: $table.verseStart, builder: (column) => column);
+  GeneratedColumn<int> get verseStart => $composableBuilder(
+    column: $table.verseStart,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<int> get verseEnd => $composableBuilder(column: $table.verseEnd, builder: (column) => column);
+  GeneratedColumn<int> get verseEnd =>
+      $composableBuilder(column: $table.verseEnd, builder: (column) => column);
 
   $$NotesTableAnnotationComposer get noteId {
     final $$NotesTableAnnotationComposer composer = $composerBuilder(
@@ -4229,13 +5418,18 @@ class $$NoteVersesTableAnnotationComposer extends Composer<_$AppDatabase, $NoteV
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -4262,9 +5456,12 @@ class $$NoteVersesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$NoteVersesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$NoteVersesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$NoteVersesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$NoteVersesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NoteVersesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NoteVersesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> noteId = const Value.absent(),
@@ -4302,7 +5499,12 @@ class $$NoteVersesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable<$NoteVersesTable, NoteVerse>(table), $$NoteVersesTableReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$NoteVersesTable, NoteVerse>(table),
+                  $$NoteVersesTableReferences(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: ({noteId = false}) {
             return PrefetchHooks(
@@ -4328,8 +5530,11 @@ class $$NoteVersesTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.noteId,
-                        referencedTable: $$NoteVersesTableReferences._noteIdTable(db),
-                        referencedColumn: $$NoteVersesTableReferences._noteIdTable(db).id,
+                        referencedTable: $$NoteVersesTableReferences
+                            ._noteIdTable(db),
+                        referencedColumn: $$NoteVersesTableReferences
+                            ._noteIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -4375,22 +5580,30 @@ typedef $$BookmarksTableUpdateCompanionBuilder = BookmarksCompanion Function({
   Value<int> rowid,
 });
 
-final class $$BookmarksTableReferences extends BaseReferences<_$AppDatabase, $BookmarksTable, Bookmark> {
+final class $$BookmarksTableReferences
+    extends BaseReferences<_$AppDatabase, $BookmarksTable, Bookmark> {
   $$BookmarksTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $NotesTable _noteIdTable(_$AppDatabase db) => db.notes.createAlias('bookmarks__note_id__notes__id');
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('bookmarks__note_id__notes__id');
 
   $$NotesTableProcessedTableManager get noteId {
     final $_column = $_itemColumn<String>('note_id')!;
 
-    final manager = $$NotesTableTableManager($_db, $_db.notes).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$BookmarksTableFilterComposer extends Composer<_$AppDatabase, $BookmarksTable> {
+class $$BookmarksTableFilterComposer
+    extends Composer<_$AppDatabase, $BookmarksTable> {
   $$BookmarksTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4398,16 +5611,25 @@ class $$BookmarksTableFilterComposer extends Composer<_$AppDatabase, $BookmarksT
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get offset =>
-      $composableBuilder(column: $table.offset, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get offset => $composableBuilder(
+    column: $table.offset,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get label =>
-      $composableBuilder(column: $table.label, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
   $$NotesTableFilterComposer get noteId {
     final $$NotesTableFilterComposer composer = $composerBuilder(
@@ -4415,20 +5637,26 @@ class $$BookmarksTableFilterComposer extends Composer<_$AppDatabase, $BookmarksT
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableFilterComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$BookmarksTableOrderingComposer extends Composer<_$AppDatabase, $BookmarksTable> {
+class $$BookmarksTableOrderingComposer
+    extends Composer<_$AppDatabase, $BookmarksTable> {
   $$BookmarksTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4436,16 +5664,25 @@ class $$BookmarksTableOrderingComposer extends Composer<_$AppDatabase, $Bookmark
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get offset =>
-      $composableBuilder(column: $table.offset, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get offset => $composableBuilder(
+    column: $table.offset,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get label =>
-      $composableBuilder(column: $table.label, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$NotesTableOrderingComposer get noteId {
     final $$NotesTableOrderingComposer composer = $composerBuilder(
@@ -4453,20 +5690,26 @@ class $$BookmarksTableOrderingComposer extends Composer<_$AppDatabase, $Bookmark
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableOrderingComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$BookmarksTableAnnotationComposer extends Composer<_$AppDatabase, $BookmarksTable> {
+class $$BookmarksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BookmarksTable> {
   $$BookmarksTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4474,13 +5717,17 @@ class $$BookmarksTableAnnotationComposer extends Composer<_$AppDatabase, $Bookma
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<int> get offset => $composableBuilder(column: $table.offset, builder: (column) => column);
+  GeneratedColumn<int> get offset =>
+      $composableBuilder(column: $table.offset, builder: (column) => column);
 
-  GeneratedColumn<String> get label => $composableBuilder(column: $table.label, builder: (column) => column);
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
   $$NotesTableAnnotationComposer get noteId {
     final $$NotesTableAnnotationComposer composer = $composerBuilder(
@@ -4488,13 +5735,18 @@ class $$BookmarksTableAnnotationComposer extends Composer<_$AppDatabase, $Bookma
       getCurrentColumn: (t) => t.noteId,
       referencedTable: $db.notes,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
-          $$NotesTableAnnotationComposer(
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
             $db: $db,
             $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -4521,9 +5773,12 @@ class $$BookmarksTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$BookmarksTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$BookmarksTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$BookmarksTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$BookmarksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BookmarksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BookmarksTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -4557,7 +5812,12 @@ class $$BookmarksTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable<$BookmarksTable, Bookmark>(table), $$BookmarksTableReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$BookmarksTable, Bookmark>(table),
+                  $$BookmarksTableReferences(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: ({noteId = false}) {
             return PrefetchHooks(
@@ -4583,8 +5843,11 @@ class $$BookmarksTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.noteId,
-                        referencedTable: $$BookmarksTableReferences._noteIdTable(db),
-                        referencedColumn: $$BookmarksTableReferences._noteIdTable(db).id,
+                        referencedTable: $$BookmarksTableReferences
+                            ._noteIdTable(db),
+                        referencedColumn: $$BookmarksTableReferences
+                            ._noteIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -4613,22 +5876,25 @@ typedef $$BookmarksTableProcessedTableManager =
       Bookmark,
       PrefetchHooks Function({bool noteId})
     >;
-typedef $$VerseStylesTableCreateCompanionBuilder = VerseStylesCompanion Function({
-  required String id,
-  required String name,
-  required String json,
-  required DateTime createdAt,
-  Value<int> rowid,
-});
-typedef $$VerseStylesTableUpdateCompanionBuilder = VerseStylesCompanion Function({
-  Value<String> id,
-  Value<String> name,
-  Value<String> json,
-  Value<DateTime> createdAt,
-  Value<int> rowid,
-});
+typedef $$VerseStylesTableCreateCompanionBuilder =
+    VerseStylesCompanion Function({
+      required String id,
+      required String name,
+      required String json,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$VerseStylesTableUpdateCompanionBuilder =
+    VerseStylesCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> json,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
 
-class $$VerseStylesTableFilterComposer extends Composer<_$AppDatabase, $VerseStylesTable> {
+class $$VerseStylesTableFilterComposer
+    extends Composer<_$AppDatabase, $VerseStylesTable> {
   $$VerseStylesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4636,17 +5902,29 @@ class $$VerseStylesTableFilterComposer extends Composer<_$AppDatabase, $VerseSty
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get json => $composableBuilder(column: $table.json, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
-class $$VerseStylesTableOrderingComposer extends Composer<_$AppDatabase, $VerseStylesTable> {
+class $$VerseStylesTableOrderingComposer
+    extends Composer<_$AppDatabase, $VerseStylesTable> {
   $$VerseStylesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4654,19 +5932,29 @@ class $$VerseStylesTableOrderingComposer extends Composer<_$AppDatabase, $VerseS
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get json =>
-      $composableBuilder(column: $table.json, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$VerseStylesTableAnnotationComposer extends Composer<_$AppDatabase, $VerseStylesTable> {
+class $$VerseStylesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $VerseStylesTable> {
   $$VerseStylesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4674,13 +5962,17 @@ class $$VerseStylesTableAnnotationComposer extends Composer<_$AppDatabase, $Vers
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get json => $composableBuilder(column: $table.json, builder: (column) => column);
+  GeneratedColumn<String> get json =>
+      $composableBuilder(column: $table.json, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
 class $$VerseStylesTableTableManager
@@ -4694,7 +5986,10 @@ class $$VerseStylesTableTableManager
           $$VerseStylesTableAnnotationComposer,
           $$VerseStylesTableCreateCompanionBuilder,
           $$VerseStylesTableUpdateCompanionBuilder,
-          (VerseStyleRow, BaseReferences<_$AppDatabase, $VerseStylesTable, VerseStyleRow>),
+          (
+            VerseStyleRow,
+            BaseReferences<_$AppDatabase, $VerseStylesTable, VerseStyleRow>,
+          ),
           VerseStyleRow,
           PrefetchHooks Function()
         > {
@@ -4703,28 +5998,49 @@ class $$VerseStylesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$VerseStylesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$VerseStylesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$VerseStylesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> name = const Value.absent(),
-            Value<String> json = const Value.absent(),
-            Value<DateTime> createdAt = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => VerseStylesCompanion(id: id, name: name, json: json, createdAt: createdAt, rowid: rowid),
-          createCompanionCallback: ({
-            required String id,
-            required String name,
-            required String json,
-            required DateTime createdAt,
-            Value<int> rowid = const Value.absent(),
-          }) => VerseStylesCompanion.insert(id: id, name: name, json: json, createdAt: createdAt, rowid: rowid),
+          createFilteringComposer: () =>
+              $$VerseStylesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VerseStylesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VerseStylesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> json = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VerseStylesCompanion(
+                id: id,
+                name: name,
+                json: json,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required String json,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => VerseStylesCompanion.insert(
+                id: id,
+                name: name,
+                json: json,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$VerseStylesTable, VerseStyleRow>(table),
-                  BaseReferences<_$AppDatabase, $VerseStylesTable, VerseStyleRow>(db, table, e),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $VerseStylesTable,
+                    VerseStyleRow
+                  >(db, table, e),
                 ),
               )
               .toList(),
@@ -4743,7 +6059,10 @@ typedef $$VerseStylesTableProcessedTableManager =
       $$VerseStylesTableAnnotationComposer,
       $$VerseStylesTableCreateCompanionBuilder,
       $$VerseStylesTableUpdateCompanionBuilder,
-      (VerseStyleRow, BaseReferences<_$AppDatabase, $VerseStylesTable, VerseStyleRow>),
+      (
+        VerseStyleRow,
+        BaseReferences<_$AppDatabase, $VerseStylesTable, VerseStyleRow>,
+      ),
       VerseStyleRow,
       PrefetchHooks Function()
     >;
@@ -4751,13 +6070,22 @@ typedef $$VerseStylesTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$NotesTableTableManager get notes => $$NotesTableTableManager(_db, _db.notes);
-  $$CategoriesTableTableManager get categories => $$CategoriesTableTableManager(_db, _db.categories);
-  $$ThemesTableTableManager get themes => $$ThemesTableTableManager(_db, _db.themes);
-  $$SpeakersTableTableManager get speakers => $$SpeakersTableTableManager(_db, _db.speakers);
-  $$NoteThemesTableTableManager get noteThemes => $$NoteThemesTableTableManager(_db, _db.noteThemes);
-  $$NoteSpeakersTableTableManager get noteSpeakers => $$NoteSpeakersTableTableManager(_db, _db.noteSpeakers);
-  $$NoteVersesTableTableManager get noteVerses => $$NoteVersesTableTableManager(_db, _db.noteVerses);
-  $$BookmarksTableTableManager get bookmarks => $$BookmarksTableTableManager(_db, _db.bookmarks);
-  $$VerseStylesTableTableManager get verseStyles => $$VerseStylesTableTableManager(_db, _db.verseStyles);
+  $$NotesTableTableManager get notes =>
+      $$NotesTableTableManager(_db, _db.notes);
+  $$CategoriesTableTableManager get categories =>
+      $$CategoriesTableTableManager(_db, _db.categories);
+  $$ThemesTableTableManager get themes =>
+      $$ThemesTableTableManager(_db, _db.themes);
+  $$SpeakersTableTableManager get speakers =>
+      $$SpeakersTableTableManager(_db, _db.speakers);
+  $$NoteThemesTableTableManager get noteThemes =>
+      $$NoteThemesTableTableManager(_db, _db.noteThemes);
+  $$NoteSpeakersTableTableManager get noteSpeakers =>
+      $$NoteSpeakersTableTableManager(_db, _db.noteSpeakers);
+  $$NoteVersesTableTableManager get noteVerses =>
+      $$NoteVersesTableTableManager(_db, _db.noteVerses);
+  $$BookmarksTableTableManager get bookmarks =>
+      $$BookmarksTableTableManager(_db, _db.bookmarks);
+  $$VerseStylesTableTableManager get verseStyles =>
+      $$VerseStylesTableTableManager(_db, _db.verseStyles);
 }

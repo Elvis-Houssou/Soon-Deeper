@@ -1,0 +1,22 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:soon_deeper/data/image_store.dart';
+
+void main() {
+  test('importer puis ménage', () async {
+    final tmp = await Directory.systemTemp.createTemp('sd_img');
+    addTearDown(() => tmp.delete(recursive: true));
+    final src = File('${tmp.path}/photo.PNG')..writeAsBytesSync([1, 2, 3]);
+    final store = ImageStore(Directory('${tmp.path}/root'));
+    final ref = await store.importFile(src.path);
+    expect(ref, endsWith('.png'));
+    expect(store.fileFor(ref).existsSync(), isTrue);
+    expect(store.fileFor(ref).readAsBytesSync(), [1, 2, 3]);
+    expect(await store.collectGarbage({ref}), 0);
+    expect(store.fileFor(ref).existsSync(), isTrue);
+    expect(await store.collectGarbage({}), 1);
+    expect(store.fileFor(ref).existsSync(), isFalse);
+    expect(await ImageStore(Directory('${tmp.path}/vide')).collectGarbage({}), 0);
+  });
+}

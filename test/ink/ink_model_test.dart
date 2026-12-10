@@ -3,6 +3,40 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soon_deeper/ink/ink_model.dart';
 
 void main() {
+  test('objets de page : aller-retour JSON', () {
+    const img = PageItem(
+      id: 'i1',
+      kind: PageItemKind.image,
+      ref: 'a.jpg',
+      rect: Rect.fromLTWH(10, 20, 300, 200),
+      rotation: 0.3,
+      crop: Rect.fromLTRB(0.1, 0.2, 0.9, 0.8),
+      filter: ImageFilterKind.sepia,
+    );
+    const st = PageItem(id: 's1', kind: PageItemKind.sticker, ref: 'dove', rect: Rect.fromLTWH(5, 5, 96, 96));
+    final back = inkFromJson(inkToJson(const InkLayer(items: [img, st], frameWidth: 800)));
+    expect(back.isEmpty, isFalse);
+    expect(back.strokes, isEmpty);
+    final a = back.items.first, b = back.items.last;
+    expect(
+      (a.id, a.kind, a.ref, a.rect, a.rotation, a.crop, a.filter),
+      ('i1', PageItemKind.image, 'a.jpg', img.rect, 0.3, img.crop, ImageFilterKind.sepia),
+    );
+    expect(
+      (b.kind, b.ref, b.rect, b.rotation, b.crop, b.filter),
+      (PageItemKind.sticker, 'dove', st.rect, 0.0, const Rect.fromLTWH(0, 0, 1, 1), ImageFilterKind.none),
+    );
+    expect(imageRefs(back), ['a.jpg']);
+    expect(back.bounds, const Rect.fromLTWH(5, 5, 305, 215));
+  });
+
+  test('un objet abîmé est ignoré', () {
+    const json =
+        '{"v":1,"strokes":[],"items":[{"id":"a","k":"image","r":"x.jpg","x":0,"y":0,"w":10,"h":10},'
+        '{"id":"b","k":"hologramme"}]}';
+    expect(inkFromJson(json).items.map((i) => i.id), ['a']);
+  });
+
   test('un trait abîmé est ignoré, les autres restent', () {
     const json =
         '{"v":1,"fw":800,"strokes":['

@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:drift/native.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
@@ -13,6 +14,8 @@ class Notes extends Table {
   /// Free layer (stylus strokes), JSON v1 — docs/formats/encre-v1.md.
   TextColumn get inkJson => text().nullable()();
   TextColumn get paper => text()();
+  IntColumn get paperColor => integer().nullable()();
+  TextColumn get paperPhoto => text().nullable()();
   TextColumn get categoryId => text().nullable()();
   TextColumn get eventLabel => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
@@ -111,10 +114,13 @@ class AppDatabase extends _$AppDatabase {
       AppDatabase._(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
 
   /// The app's database file `soon_deeper.sqlite` in the app documents folder.
+  @visibleForTesting
+  factory AppDatabase.forExecutor(QueryExecutor e) => AppDatabase._(e);
+
   factory AppDatabase.open() => AppDatabase._(driftDatabase(name: 'soon_deeper'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -129,6 +135,10 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(verseStyles);
       if (from < 3) await m.addColumn(notes, notes.inkJson);
+      if (from < 4) {
+        await m.addColumn(notes, notes.paperColor);
+        await m.addColumn(notes, notes.paperPhoto);
+      }
     },
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );

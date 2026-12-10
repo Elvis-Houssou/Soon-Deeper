@@ -1,7 +1,10 @@
+import 'dart:ui' show Color;
+
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 import '../app/settings.dart';
+import '../ink/ink_model.dart';
 import '../verses/verse_parser.dart';
 import '../verses/verse_ref.dart';
 import 'database.dart';
@@ -41,6 +44,8 @@ class NoteRepository {
       documentJson: n.documentJson,
       inkJson: n.inkJson,
       paper: Paper.values.asNameMap()[n.paper] ?? Paper.grid,
+      paperColor: n.paperColor == null ? null : Color(n.paperColor!),
+      paperPhoto: n.paperPhoto,
       categoryId: n.categoryId,
       eventLabel: n.eventLabel,
       themeIds: themeIds,
@@ -96,7 +101,22 @@ class NoteRepository {
 
   Future<void> setEventLabel(String id, String? label) => _touch(id, NotesCompanion(eventLabel: Value(label)));
 
-  Future<void> setPaper(String id, Paper paper) => _touch(id, NotesCompanion(paper: Value(paper.name)));
+  Future<void> setPaper(String id, Paper paper, {Color? color, String? photo}) => _touch(
+    id,
+    NotesCompanion(
+      paper: Value(paper.name),
+      paperColor: Value(paper == Paper.color ? color?.toARGB32() : null),
+      paperPhoto: Value(paper == Paper.photo ? photo : null),
+    ),
+  );
+
+  /// Every image file a note uses (page items and photo backgrounds), trash included.
+  Future<Set<String>> allImageRefs() async {
+    final rows = await db.select(db.notes).get();
+    return {
+      for (final n in rows) ...[...imageRefs(inkFromJson(n.inkJson)), ?n.paperPhoto],
+    };
+  }
 
   Future<void> setThemes(String id, List<String> themeIds) => db.transaction(() async {
     await (db.delete(db.noteThemes)..where((t) => t.noteId.equals(id))).go();

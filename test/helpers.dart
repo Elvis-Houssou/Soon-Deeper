@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ export 'package:soon_deeper/app/providers.dart';
 import 'package:soon_deeper/app/providers.dart';
 import 'package:soon_deeper/app/settings.dart';
 import 'package:soon_deeper/data/database.dart';
+import 'package:soon_deeper/data/image_store.dart';
 import 'package:soon_deeper/data/models.dart';
 import 'package:soon_deeper/data/note_repository.dart';
 import 'package:soon_deeper/editor/note_document.dart';
@@ -21,6 +24,7 @@ UncontrolledProviderScope testApp({Locale? locale}) {
     overrides: [
       settingsProvider.overrideWith(() => SettingsNotifier(initial: AppSettings(locale: locale))),
       databaseProvider.overrideWithValue(db),
+      imageStoreProvider.overrideWithValue(ImageStore(Directory.systemTemp.createTempSync('sd_store'))),
     ],
   );
   return UncontrolledProviderScope(container: container, child: const SoonDeeperApp());
