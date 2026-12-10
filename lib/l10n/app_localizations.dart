@@ -622,6 +622,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove verse style'**
   String get removeVerseStyle;
+
+  /// No description provided for @myVerseStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'My verse styles'**
+  String get myVerseStyles;
+
+  /// No description provided for @newStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'New style'**
+  String get newStyle;
+
+  /// No description provided for @styleCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my style'**
+  String get styleCreator;
+
+  /// No description provided for @startFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting point'**
+  String get startFrom;
+
+  /// No description provided for @baseHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight'**
+  String get baseHighlight;
+
+  /// No description provided for @baseCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get baseCard;
+
+  /// No description provided for @baseBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubble'**
+  String get baseBubble;
+
+  /// No description provided for @baseFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get baseFrame;
+
+  /// No description provided for @basePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get basePlain;
+
+  /// No description provided for @verseFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse font'**
+  String get verseFont;
+
+  /// No description provided for @sizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {size} px'**
+  String sizeLabel(int size);
+
+  /// No description provided for @mainColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Main color'**
+  String get mainColor;
+
+  /// No description provided for @reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get reference;
+
+  /// No description provided for @refTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Above'**
+  String get refTop;
+
+  /// No description provided for @refBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Below'**
+  String get refBottom;
+
+  /// No description provided for @refBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get refBadge;
+
+  /// No description provided for @iconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get iconLabel;
+
+  /// No description provided for @effects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get effects;
+
+  /// No description provided for @fxTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilted'**
+  String get fxTilt;
+
+  /// No description provided for @styleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Style name'**
+  String get styleName;
+
+  /// No description provided for @defaultStyleName.
+  ///
+  /// In en, this message translates to:
+  /// **'My style'**
+  String get defaultStyleName;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @defaultVerseStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default verse style'**
+  String get defaultVerseStyle;
+
+  /// No description provided for @deleteStyleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the style “{name}”? Verses using it will take the default style.'**
+  String deleteStyleConfirm(String name);
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @sampleVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.'**
+  String get sampleVerse;
 }
 
 class _AppLocalizationsDelegate

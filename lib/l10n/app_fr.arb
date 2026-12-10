@@ -101,5 +101,45 @@
       }
     }
   },
-  "removeVerseStyle": "Retirer le style verset"
+  "removeVerseStyle": "Retirer le style verset",
+  "myVerseStyles": "Mes styles de versets",
+  "newStyle": "Nouveau style",
+  "styleCreator": "Créer mon style",
+  "startFrom": "Point de départ",
+  "baseHighlight": "Surligné",
+  "baseCard": "Carte",
+  "baseBubble": "Bulle",
+  "baseFrame": "Cadre",
+  "basePlain": "Simple",
+  "verseFont": "Police du verset",
+  "sizeLabel": "Taille : {size} px",
+  "@sizeLabel": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "mainColor": "Couleur principale",
+  "reference": "Référence",
+  "refTop": "Au-dessus",
+  "refBottom": "En dessous",
+  "refBadge": "Badge",
+  "iconLabel": "Icône",
+  "effects": "Effets",
+  "fxTilt": "Incliné",
+  "styleName": "Nom du style",
+  "defaultStyleName": "Mon style",
+  "save": "Enregistrer",
+  "defaultVerseStyle": "Style de verset par défaut",
+  "deleteStyleConfirm": "Supprimer le style « {name} » ? Les versets qui l’utilisent prendront le style par défaut.",
+  "@deleteStyleConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "edit": "Modifier",
+  "sampleVerse": "Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ."
 }

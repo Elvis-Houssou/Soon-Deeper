@@ -280,4 +280,87 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get removeVerseStyle => 'Retirer le style verset';
+
+  @override
+  String get myVerseStyles => 'Mes styles de versets';
+
+  @override
+  String get newStyle => 'Nouveau style';
+
+  @override
+  String get styleCreator => 'Créer mon style';
+
+  @override
+  String get startFrom => 'Point de départ';
+
+  @override
+  String get baseHighlight => 'Surligné';
+
+  @override
+  String get baseCard => 'Carte';
+
+  @override
+  String get baseBubble => 'Bulle';
+
+  @override
+  String get baseFrame => 'Cadre';
+
+  @override
+  String get basePlain => 'Simple';
+
+  @override
+  String get verseFont => 'Police du verset';
+
+  @override
+  String sizeLabel(int size) {
+    return 'Taille : $size px';
+  }
+
+  @override
+  String get mainColor => 'Couleur principale';
+
+  @override
+  String get reference => 'Référence';
+
+  @override
+  String get refTop => 'Au-dessus';
+
+  @override
+  String get refBottom => 'En dessous';
+
+  @override
+  String get refBadge => 'Badge';
+
+  @override
+  String get iconLabel => 'Icône';
+
+  @override
+  String get effects => 'Effets';
+
+  @override
+  String get fxTilt => 'Incliné';
+
+  @override
+  String get styleName => 'Nom du style';
+
+  @override
+  String get defaultStyleName => 'Mon style';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get defaultVerseStyle => 'Style de verset par défaut';
+
+  @override
+  String deleteStyleConfirm(String name) {
+    return 'Supprimer le style « $name » ? Les versets qui l’utilisent prendront le style par défaut.';
+  }
+
+  @override
+  String get edit => 'Modifier';
+
+  @override
+  String get sampleVerse =>
+      'Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.';
 }

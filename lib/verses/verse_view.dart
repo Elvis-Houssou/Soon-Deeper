@@ -131,11 +131,8 @@ class _Render {
   Widget column(List<Widget> children, {CrossAxisAlignment cross = CrossAxisAlignment.start}) =>
       Column(crossAxisAlignment: cross, mainAxisSize: MainAxisSize.min, children: children);
 
-  Widget surligne() => column([
-    refText(light ? const Color(0xFFC2502F) : SdColors.coral),
-    const SizedBox(height: 2),
-    body(),
-  ]);
+  Widget surligne() =>
+      column([refText(light ? const Color(0xFFC2502F) : SdColors.coral), const SizedBox(height: 2), body()]);
 
   Widget halo() => surface(
     color: const Color(0xFF0E1A36),
@@ -397,12 +394,7 @@ class _Render {
         : refText(refColor, prefix: icon);
     final textWidget = body(
       align: s.align,
-      display: Text(
-        text,
-        key: _verseText,
-        textAlign: s.align,
-        style: main,
-      ),
+      display: Text(text, key: _verseText, textAlign: s.align, style: main),
     );
     final content = column(cross: center ? CrossAxisAlignment.center : CrossAxisAlignment.start, [
       if (s.refPosition != RefPosition.bottom) ...[refWidget, const SizedBox(height: 6)],

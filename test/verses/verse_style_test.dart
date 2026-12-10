@@ -5,8 +5,18 @@ import 'package:soon_deeper/verses/verse_style.dart';
 void main() {
   test('12 styles intégrés, identifiants uniques et attendus', () {
     expect(builtinVerseStyles.map((s) => s.id), [
-      'surligne', 'halo', 'carte', 'parchemin', 'citation', 'postit',
-      'ruban', 'bulle', 'neon', 'cadre', 'machine', 'affiche',
+      'surligne',
+      'halo',
+      'carte',
+      'parchemin',
+      'citation',
+      'postit',
+      'ruban',
+      'bulle',
+      'neon',
+      'cadre',
+      'machine',
+      'affiche',
     ]);
     expect(builtinVerseStyles.every((s) => s.builtin == s.id), isTrue);
   });

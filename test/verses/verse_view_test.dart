@@ -6,12 +6,19 @@ import 'package:soon_deeper/app/theme.dart';
 import 'package:soon_deeper/verses/verse_style.dart';
 import 'package:soon_deeper/verses/verse_view.dart';
 
-Future<void> pumpVerse(WidgetTester t, VerseStyle style,
-        {Brightness b = Brightness.light, String text = 'Et la paix de Dieu gardera vos cœurs'}) =>
-    t.pumpWidget(MaterialApp(
-      theme: b == Brightness.light ? buildLightTheme() : buildDarkTheme(),
-      home: Scaffold(body: VerseView(style: style, refLabel: 'Philippiens 4:7', text: text)),
-    ));
+Future<void> pumpVerse(
+  WidgetTester t,
+  VerseStyle style, {
+  Brightness b = Brightness.light,
+  String text = 'Et la paix de Dieu gardera vos cœurs',
+}) => t.pumpWidget(
+  MaterialApp(
+    theme: b == Brightness.light ? buildLightTheme() : buildDarkTheme(),
+    home: Scaffold(
+      body: VerseView(style: style, refLabel: 'Philippiens 4:7', text: text),
+    ),
+  ),
+);
 
 VerseStyle builtin(String id) => builtinVerseStyles.firstWhere((s) => s.id == id);
 
@@ -59,11 +66,18 @@ void main() {
   });
 
   testWidgets('mode édition : le widget éditable remplace le texte décoré', (t) async {
-    await t.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: VerseView(style: builtin('neon'), refLabel: 'Jean 3:16', text: 'x', editableText: const Text('ÉDITABLE')),
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: VerseView(
+            style: builtin('neon'),
+            refLabel: 'Jean 3:16',
+            text: 'x',
+            editableText: const Text('ÉDITABLE'),
+          ),
+        ),
       ),
-    ));
+    );
     expect(find.text('ÉDITABLE'), findsOneWidget);
     expect(find.textContaining('3:16'), findsWidgets);
     expect(find.byKey(const Key('verseText')), findsNothing);

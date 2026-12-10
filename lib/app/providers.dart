@@ -30,9 +30,11 @@ final verseStyleRepositoryProvider = Provider((ref) => VerseStyleRepository(ref.
 final customVerseStylesProvider = StreamProvider((ref) => ref.watch(verseStyleRepositoryProvider).watchCustomStyles());
 
 /// Deletes a custom style; if it was the default, the default goes back to Surligné.
-final deleteVerseStyleProvider = Provider<Future<void> Function(String id)>((ref) => (id) async {
-      await ref.read(verseStyleRepositoryProvider).deleteStyle(id);
-      if (ref.read(settingsProvider).defaultVerseStyleId == id) {
-        await ref.read(settingsProvider.notifier).setDefaultVerseStyle(defaultVerseStyleId);
-      }
-    });
+final deleteVerseStyleProvider = Provider<Future<void> Function(String id)>(
+  (ref) => (id) async {
+    await ref.read(verseStyleRepositoryProvider).deleteStyle(id);
+    if (ref.read(settingsProvider).defaultVerseStyleId == id) {
+      await ref.read(settingsProvider.notifier).setDefaultVerseStyle(defaultVerseStyleId);
+    }
+  },
+);

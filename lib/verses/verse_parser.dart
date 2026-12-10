@@ -59,7 +59,9 @@ final RegExp _pattern = () {
   final aliases = _aliasToBook.keys.toList()..sort((a, b) => b.length.compareTo(a.length));
   final alt = aliases.map((a) => RegExp.escape(a).replaceAll(' ', r'\s+')).join('|');
   return RegExp(
-    r'(?<![\p{L}\d])(' '$alt' r')\.?\s*(\d{1,3})'
+    r'(?<![\p{L}\d])('
+    '$alt'
+    r')\.?\s*(\d{1,3})'
     r'(?:\s*[:.,]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?)?(?![\p{L}\d])',
     unicode: true,
   );

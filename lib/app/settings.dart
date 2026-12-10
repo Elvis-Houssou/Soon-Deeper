@@ -21,13 +21,17 @@ class AppSettings {
   /// Style of verses that have no style of their own.
   final String defaultVerseStyleId;
 
-  AppSettings copyWith({ThemeMode? themeMode, Locale? Function()? locale, Paper? defaultPaper, String? defaultVerseStyleId}) =>
-      AppSettings(
-        themeMode: themeMode ?? this.themeMode,
-        locale: locale != null ? locale() : this.locale,
-        defaultPaper: defaultPaper ?? this.defaultPaper,
-        defaultVerseStyleId: defaultVerseStyleId ?? this.defaultVerseStyleId,
-      );
+  AppSettings copyWith({
+    ThemeMode? themeMode,
+    Locale? Function()? locale,
+    Paper? defaultPaper,
+    String? defaultVerseStyleId,
+  }) => AppSettings(
+    themeMode: themeMode ?? this.themeMode,
+    locale: locale != null ? locale() : this.locale,
+    defaultPaper: defaultPaper ?? this.defaultPaper,
+    defaultVerseStyleId: defaultVerseStyleId ?? this.defaultVerseStyleId,
+  );
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);

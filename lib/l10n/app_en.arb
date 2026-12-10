@@ -101,5 +101,45 @@
       }
     }
   },
-  "removeVerseStyle": "Remove verse style"
+  "removeVerseStyle": "Remove verse style",
+  "myVerseStyles": "My verse styles",
+  "newStyle": "New style",
+  "styleCreator": "Create my style",
+  "startFrom": "Starting point",
+  "baseHighlight": "Highlight",
+  "baseCard": "Card",
+  "baseBubble": "Bubble",
+  "baseFrame": "Frame",
+  "basePlain": "Plain",
+  "verseFont": "Verse font",
+  "sizeLabel": "Size: {size} px",
+  "@sizeLabel": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "mainColor": "Main color",
+  "reference": "Reference",
+  "refTop": "Above",
+  "refBottom": "Below",
+  "refBadge": "Badge",
+  "iconLabel": "Icon",
+  "effects": "Effects",
+  "fxTilt": "Tilted",
+  "styleName": "Style name",
+  "defaultStyleName": "My style",
+  "save": "Save",
+  "defaultVerseStyle": "Default verse style",
+  "deleteStyleConfirm": "Delete the style “{name}”? Verses using it will take the default style.",
+  "@deleteStyleConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "edit": "Edit",
+  "sampleVerse": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."
 }

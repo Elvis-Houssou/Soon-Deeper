@@ -277,4 +277,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeVerseStyle => 'Remove verse style';
+
+  @override
+  String get myVerseStyles => 'My verse styles';
+
+  @override
+  String get newStyle => 'New style';
+
+  @override
+  String get styleCreator => 'Create my style';
+
+  @override
+  String get startFrom => 'Starting point';
+
+  @override
+  String get baseHighlight => 'Highlight';
+
+  @override
+  String get baseCard => 'Card';
+
+  @override
+  String get baseBubble => 'Bubble';
+
+  @override
+  String get baseFrame => 'Frame';
+
+  @override
+  String get basePlain => 'Plain';
+
+  @override
+  String get verseFont => 'Verse font';
+
+  @override
+  String sizeLabel(int size) {
+    return 'Size: $size px';
+  }
+
+  @override
+  String get mainColor => 'Main color';
+
+  @override
+  String get reference => 'Reference';
+
+  @override
+  String get refTop => 'Above';
+
+  @override
+  String get refBottom => 'Below';
+
+  @override
+  String get refBadge => 'Badge';
+
+  @override
+  String get iconLabel => 'Icon';
+
+  @override
+  String get effects => 'Effects';
+
+  @override
+  String get fxTilt => 'Tilted';
+
+  @override
+  String get styleName => 'Style name';
+
+  @override
+  String get defaultStyleName => 'My style';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get defaultVerseStyle => 'Default verse style';
+
+  @override
+  String deleteStyleConfirm(String name) {
+    return 'Delete the style “$name”? Verses using it will take the default style.';
+  }
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get sampleVerse =>
+      'And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.';
 }
