@@ -68,3 +68,29 @@ jobs:
           path: soon-deeper-ios-simulator.zip
           if-no-files-found: error
           retention-days: 14
+
+  ios-device-unsigned:
+    name: iOS device IPA (unsigned, for sideloading)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # Build for physical iPhone/iPad without Apple signing credentials.
+      # Sideloadly on Windows can sign this IPA for the tester's Apple ID.
+      - run: flutter build ios --release --no-codesign
+      - name: Package unsigned IPA
+        shell: bash
+        run: |
+          mkdir -p Payload
+          ditto build/ios/iphoneos/Runner.app Payload/Runner.app
+          /usr/bin/zip -qry soon-deeper-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soon-deeper-ios-unsigned-ipa
+          path: soon-deeper-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
