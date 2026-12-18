@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - build/ios-desktop-artifacts
   workflow_dispatch:
 
 permissions:
@@ -59,7 +58,9 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build ios --simulator --release --no-codesign
+      # Flutter does not support Release mode for iOS simulators. Debug mode
+      # produces an unsigned Simulator .app that can be launched in Simulator.
+      - run: flutter build ios --simulator --debug --no-codesign
       - run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphonesimulator/Runner.app soon-deeper-ios-simulator.zip
       - uses: actions/upload-artifact@v4
         with:
